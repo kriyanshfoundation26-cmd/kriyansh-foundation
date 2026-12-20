@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>स्नेह धाम एडमिशन एवं पहचान पत्र पोर्टल | क्रियांश फाउंडेशन</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f2c59;
+      --secondary: #15803d;
+      --accent: #d97706;
+      --danger: #b91c1c;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      padding: 16px;
+      margin: 0;
+    }
+    .box {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.08);
+    }
+    h1, h2 { color: var(--primary); margin: 0 0 10px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+
+    /* Divided Form Section Cards */
+    .form-section {
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      background: #f8fafc;
+    }
+    .form-section.sec-photo {
+      border-left-color: var(--accent);
+      background: #fffbeb;
+    }
+    .form-section.sec-family {
+      border-left-color: #0284c7;
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+    }
+    .form-section.sec-health {
+      border-left-color: var(--secondary);
+      background: #f0fdf4;
+    }
+    .sec-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-family .sec-title { color: #0369a1; border-bottom-color: #7dd3fc; }
+    .sec-photo .sec-title { color: #b45309; border-bottom-color: #fcd34d; }
+    .sec-health .sec-title { color: #166534; border-bottom-color: #86efac; }
+
+    .photo-top-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .photo-box-lg {
+      width: 92px;
+      height: 110px;
+      border: 2px dashed var(--accent);
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: #64748b;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .photo-box-lg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    label.flabel {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+    .highlight-label {
+      color: #0369a1 !important;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      color: #0f172a;
+    }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-eye {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: #334155;
+      padding: 4px 8px;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary { background: var(--secondary); }
+    button.gold { background: #f59e0b; color: #0f172a; padding: 6px 11px; font-size: 0.82rem; }
+    button.danger { background: var(--danger); padding: 6px 11px; font-size: 0.82rem; }
+    button.slate { background: #475569; padding: 6px 11px; font-size: 0.82rem; }
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pill-active { background: #dcfce7; color: #166534; }
+    .pill-free { background: #e0f2fe; color: #075985; }
+    .pill-paid { background: #fef3c7; color: #92400e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      min-width: 820px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    thead { background: var(--primary); color: #fff; }
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .st-active { background: #dcfce7; color: #166534; }
+    .st-pending { background: #fef3c7; color: #92400e; }
+    .st-family { background: #e0f2fe; color: #075985; }
+    .st-deceased { background: #fee2e2; color: #991b1b; }
+    .st-other { background: #f3e8ff; color: #6b21a8; }
+    tr.row-exited { background: #f8fafc; opacity: 0.9; }
+
+    details.cred-box {
+      margin-top: 26px;
+      opacity: 0.78;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+    }
+    details.cred-box summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 3000;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    /* A4 Admission Form */
+    .appt-sheet {
+      border: 2.5px double #0f2c59;
+      border-radius: 6px;
+      padding: 18px 22px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      position: relative;
+    }
+    .appt-head {
+      text-align: center;
+      border-bottom: 2px solid #0f2c59;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .appt-head h3 { color: #0f2c59; font-size: 1.45rem; font-weight: 800; margin: 0; }
+    .appt-head .sub { font-size: 0.82rem; font-weight: 700; color: #334155; }
+    .appt-head .proj { font-size: 0.9rem; font-weight: 700; color: #b45309; margin-top: 2px; }
+    .appt-head .badge {
+      display: inline-block;
+      background: #0f2c59;
+      color: #fff;
+      padding: 3px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-top: 6px;
+    }
+    .appt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.81rem;
+      margin: 6px 0 8px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .appt-top-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .appt-info-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+    }
+    .appt-photo-box {
+      width: 78px;
+      height: 94px;
+      border: 2px solid #0f2c59;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #475569;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .appt-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .appt-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .appt-col-box { border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 11px; }
+    .appt-col-box.highlight-box {
+      border: 1.5px solid #0284c7;
+      background: #f0f9ff;
+    }
+    .appt-col-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      color: #0f2c59;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .appt-col-box.highlight-box h4 { color: #0369a1; border-bottom-color: #7dd3fc; }
+    .appt-col-box ul { margin: 0; padding-left: 16px; font-size: 0.77rem; line-height: 1.45; }
+    .appt-oath {
+      border: 1px solid #0f2c59;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      margin: 8px 0 10px;
+    }
+    .appt-signs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+    }
+    .appt-sign-line { border-top: 1px solid #0f172a; padding-top: 4px; margin: 0 8px; }
+    .appt-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: #475569;
+      border-top: 1px solid #cbd5e1;
+      margin-top: 12px;
+      padding-top: 5px;
+    }
+
+    /* Elder Admit / ID Card (ATM Ratio: 118mm x 74.5mm, Larger Readable Font) */
+    .id-card-sheet {
+      width: 118mm;
+      max-width: 100%;
+      height: 74.5mm;
+      min-height: 74.5mm;
+      max-height: 74.5mm;
+      margin: 0 auto;
+      border: 2.2px solid #0f2c59;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 44, 89, 0.16);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      box-sizing: border-box;
+    }
+    .id-card-head {
+      background: linear-gradient(135deg, #0f2c59 0%, #15803d 100%);
+      color: #ffffff;
+      padding: 6px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .id-card-head h3 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .id-card-head span {
+      display: block;
+      font-size: 0.68rem;
+      color: #fde68a;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .id-card-body {
+      display: flex;
+      gap: 11px;
+      padding: 8px 12px;
+      flex: 1;
+      align-items: center;
+      background: #f8fafc;
+      min-height: 0;
+    }
+    .id-photo-wrap {
+      position: relative;
+      width: 72px;
+      height: 88px;
+      flex-shrink: 0;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .id-round-stamp {
+      position: absolute;
+      right: -12px;
+      bottom: -10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(153, 27, 27, 0.78);
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.42rem;
+      font-weight: 800;
+      color: #991b1b;
+      line-height: 1.1;
+      transform: rotate(-10deg);
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .id-round-stamp.has-img { border: none; background: transparent; }
+    .id-round-stamp.has-img img { mix-blend-mode: multiply; opacity: 0.92; }
+    .id-round-stamp img { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .id-auth-sign-img {
+      height: 20px;
+      width: 88px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 3px;
+      padding: 1px 4px;
+      margin-bottom: 1px;
+      display: none;
+    }
+    .id-photo-box {
+      width: 100%;
+      height: 100%;
+      border: 1.8px solid #0f2c59;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #475569;
+      font-weight: 700;
+    }
+    .id-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .id-fields {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.82rem;
+      line-height: 1.38;
+      color: #0f172a;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+      align-content: center;
+    }
+    .id-fields > div {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .id-fields .id-span2 { grid-column: 1 / -1; }
+    .id-fields strong {
+      color: #0f2c59;
+    }
+    .id-role-chip {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #15803d;
+      border-radius: 999px;
+      padding: 0 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+    .id-card-foot {
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f2c59;
+      flex-shrink: 0;
+    }
+    .id-card-foot .id-foot-left {
+      color: #0f2c59;
+      line-height: 1.25;
+      min-width: 0;
+    }
+    .id-auth-text {
+      text-align: right;
+      color: #15803d;
+      font-weight: 800;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+
+    @media print {
+      @page { margin: 0; size: A4 portrait; }
+      body * { visibility: hidden; }
+      .print-target, .print-target * { visibility: visible; }
+      .print-target { position: fixed; left: 0; top: 0; width: 210mm; padding: 10mm; box-sizing: border-box; }
+      .print-target.id-print-mode {
+        position: fixed;
+        left: 12mm;
+        top: 12mm;
+        width: 118mm;
+        height: 74.5mm;
+        padding: 0;
+        transform: scale(0.725);
+        transform-origin: top left;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-target.id-print-mode #idCardPrintArea { padding: 0 !important; }
+      .print-target.id-print-mode .id-card-sheet {
+        width: 118mm !important;
+        min-height: 74.5mm !important;
+        max-width: 118mm !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .modal-bg { position: static; background: none; padding: 0; }
+      .modal-actions, .box { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="topbar">
+      <h1>🏡 स्नेह धाम — वरिष्ठ नागरिक एडमिशन एवं ID कार्ड पोर्टल</h1>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="index.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मुख्य वेबसाइट</a>
+        <a href="appointment.html" style="color:#15803d;font-weight:700;text-decoration:none;">नियुक्ति पत्र</a>
+        <button id="logoutBtn" class="danger" style="display:none;" onclick="logoutAdm()">लॉगआउट</button>
+      </div>
+    </div>
+
+    <!-- Admin Login Section -->
+    <div id="loginSection">
+      <p style="color:#475569;margin-bottom:12px;">
+        केवल अधिकृत एडमिन के लिए — स्नेह धाम एडमिशन पोर्टल का <strong>यूज़र आईडी और पासवर्ड</strong> दर्ज करें।
+      </p>
+      <div class="grid">
+        <input type="text" id="loginUser" placeholder="यूज़रनेम" autocomplete="username" />
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="पासवर्ड" autocomplete="current-password" />
+          <button type="button" class="pw-eye" id="togglePassBtn" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+        <button id="loginBtn" onclick="loginAdm()">लॉगिन करें</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainSection" style="display:none;">
+      <div class="banner">
+        <strong>'स्नेह धाम' वृद्धाश्रम एवं वरिष्ठ नागरिक सेवा सदन — एडमिशन एवं पहचान पत्र प्रबंधन</strong><br />
+        <span style="color:#334155;">प्रवेश फ़ॉर्म को आसान बनाने के लिए अलग-अलग खंडों में बाँटा गया है—फ़ोटो सबसे ऊपर, परिजन विवरण हाइलाइटेड कॉलम में।</span>
+      </div>
+
+      <form id="admForm" onsubmit="submitAdmForm(event)">
+        <!-- Section 0: Photo on Top + Authorized By on Right -->
+        <div class="form-section sec-photo">
+          <div class="sec-title">📷 1. वरिष्ठ नागरिक की फ़ोटो एवं अधिकृत कर्ता (ID कार्ड व फ़ॉर्म हेतु)</div>
+          <div class="photo-top-wrap" style="justify-content:space-between;align-items:flex-start;">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;flex:1;min-width:260px;">
+              <div class="photo-box-lg">
+                <img id="aPhotoPreview" alt="प्रीव्यू" />
+                <span id="aPhotoPlaceholder">फ़ोटो</span>
+              </div>
+              <div style="flex:1;min-width:200px;">
+                <input type="file" id="aPhoto" accept="image/*" style="display:none;" onchange="handleAdmPhoto(this)" />
+                <input type="file" id="aCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleAdmPhoto(this)" />
+                <button type="button" class="gold" style="padding:10px 18px;font-size:0.92rem;" onclick="openPhotoSourceChooser()">📤 फ़ोटो चुनें (गैलरी / कैमरा)</button>
+                <div style="font-size:0.8rem;color:#92400e;margin-top:6px;">साफ़ पासपोर्ट साइज़ फ़ोटो चुनें—यह अपने आप A4 फ़ॉर्म और ID कार्ड दोनों में लग जाएगी।</div>
+              </div>
+            </div>
+            <div style="min-width:250px;max-width:340px;width:100%;background:#fff;border:1.5px solid #fcd34d;border-radius:10px;padding:10px 12px;">
+              <label class="flabel" style="color:#92400e;">✍️ अधिकृत कर्ता (पहले चुनें)</label>
+              <select id="aAuthBy">
+                <option value="दीपक शाक्य (प्रबंध न्यासी)">दीपक शाक्य (प्रबंध न्यासी)</option>
+                <option value="जय प्रकाश (सह-न्यासी)">जय प्रकाश (सह-न्यासी)</option>
+              </select>
+              <div style="font-size:0.75rem;color:#78350f;margin-top:5px;">चुने गए न्यासी के हस्ताक्षर व मोहर एडमिट कार्ड पर आएँगे।</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Registration Details -->
+        <div class="form-section">
+          <div class="sec-title">📝 2. पंजीकरण एवं प्रवेश विवरण</div>
+          <div class="grid">
+            <div><label class="flabel">ट्रस्ट पंजीकरण सं० (लॉक)</label><input type="text" id="aRegNo" value="30/2026" readonly style="background:#f1f5f9;color:#334155;font-weight:700;cursor:not-allowed;" /></div>
+            <div><label class="flabel">एडमिशन संख्या (ऑटो-लॉक)</label><input type="text" id="aAdmissionNo" readonly placeholder="ऑटो बनेगा" style="background:#f1f5f9;color:#334155;font-weight:700;cursor:not-allowed;" /></div>
+            <div><label class="flabel">प्रवेश तिथि *</label><input type="date" id="aDate" required /></div>
+            <div>
+              <label class="flabel">कक्ष / वार्ड श्रेणी *</label>
+              <select id="aRoom" required>
+                <option value="सामान्य वार्ड">सामान्य वार्ड</option>
+                <option value="शेयर्ड रूम">शेयर्ड रूम</option>
+                <option value="विशेष देखभाल कक्ष">विशेष देखभाल कक्ष</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">सहयोग / शुल्क श्रेणी *</label>
+              <select id="aFeeCat" required>
+                <option value="निःशुल्क सेवा">निःशुल्क सेवा</option>
+                <option value="मासिक सहयोग">मासिक सहयोग</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">सत्यापन स्थिति</label>
+              <select id="aVerify">
+                <option value="सत्यापित">सत्यापित</option>
+                <option value="सत्यापन लंबित">सत्यापन लंबित</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Personal Details -->
+        <div class="form-section">
+          <div class="sec-title">👴 3. वरिष्ठ नागरिक की व्यक्तिगत जानकारी</div>
+          <div class="grid">
+            <div><label class="flabel">पूरा नाम *</label><input type="text" id="aName" required placeholder="वरिष्ठ नागरिक का नाम" /></div>
+            <div><label class="flabel">पिता / पति का नाम *</label><input type="text" id="aGuardian" required placeholder="पिता या पति का नाम" /></div>
+            <div><label class="flabel">आयु / जन्मतिथि *</label><input type="text" id="aAge" required placeholder="जैसे: 68 वर्ष" /></div>
+            <div>
+              <label class="flabel">लिंग *</label>
+              <select id="aGender" required>
+                <option value="पुरुष">पुरुष</option>
+                <option value="महिला">महिला</option>
+                <option value="अन्य">अन्य</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">वैवाहिक स्थिति</label>
+              <select id="aMarital">
+                <option value="विवाहित">विवाहित</option>
+                <option value="विधवा / विधुर">विधवा / विधुर</option>
+                <option value="अविवाहित">अविवाहित</option>
+              </select>
+            </div>
+            <div><label class="flabel">आधार नं. (अधिकतम 12 अंक)</label><input type="text" id="aAadhaar" inputmode="numeric" maxlength="12" oninput="sanitizeAadhaarInput(this)" placeholder="12 अंकों का आधार नंबर" /></div>
+            <div>
+              <label class="flabel">पेंशनर स्थिति</label>
+              <select id="aPensioner">
+                <option value="नहीं">नहीं</option>
+                <option value="हाँ (वृद्धावस्था पेंशन)">हाँ (वृद्धावस्था पेंशन)</option>
+                <option value="हाँ (सरकारी/रिटायर्ड पेंशन)">हाँ (सरकारी/रिटायर्ड पेंशन)</option>
+                <option value="हाँ (अन्य पेंशन)">हाँ (अन्य पेंशन)</option>
+              </select>
+            </div>
+            <div><label class="flabel">पेंशन / आयुष्मान कार्ड नं.</label><input type="text" id="aGovtCard" placeholder="वैकल्पिक" /></div>
+            <div class="full"><label class="flabel">स्थाई निवास का पता *</label><input type="text" id="aAddress" required placeholder="ग्राम/मोहल्ला, पोस्ट, जिला" /></div>
+          </div>
+        </div>
+
+        <!-- Section 3: Highlighted Family / Relative Details -->
+        <div class="form-section sec-family">
+          <div class="sec-title">👨‍👩‍👧 4. परिजन एवं आपातकालीन संपर्क विवरण (हाइलाइटेड)</div>
+          <div class="grid">
+            <div>
+              <label class="flabel highlight-label">परिजन / अभिभावक का नाम *</label>
+              <input type="text" id="aFamilyName" required placeholder="परिजन का पूरा नाम" />
+            </div>
+            <div>
+              <label class="flabel highlight-label">परिजन से संबंध *</label>
+              <select id="aRelation" required>
+                <option value="पुत्र">पुत्र</option>
+                <option value="पुत्री">पुत्री</option>
+                <option value="जीवनसाथी">जीवनसाथी</option>
+                <option value="भाई / बहन">भाई / बहन</option>
+                <option value="अन्य रिश्तेदार">अन्य रिश्तेदार</option>
+                <option value="कोई नहीं">कोई नहीं</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel highlight-label">परिजन मोबाइल नंबर (आपातकालीन 1) *</label>
+              <input type="tel" id="aMobile" required inputmode="numeric" maxlength="10" oninput="sanitizePhoneInput(this)" placeholder="10 अंकों का नंबर" />
+            </div>
+            <div>
+              <label class="flabel highlight-label">वैकल्पिक मोबाइल नंबर (आपातकालीन 2)</label>
+              <input type="tel" id="aAltMobile" inputmode="numeric" maxlength="10" oninput="sanitizePhoneInput(this)" placeholder="10 अंकों का नंबर (वैकल्पिक)" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Health & Daily Needs -->
+        <div class="form-section sec-health">
+          <div class="sec-title">🩺 5. स्वास्थ्य, आहार एवं दैनिक ज़रूरतें</div>
+          <div class="grid">
+            <div>
+              <label class="flabel">रक्त समूह (Blood Group)</label>
+              <select id="aBloodGroup">
+                <option value="">चुनें (वैकल्पिक)</option>
+                <option value="अज्ञात">अज्ञात</option>
+                <option value="A+ve">A+ve</option><option value="A-ve">A-ve</option>
+                <option value="B+ve">B+ve</option><option value="B-ve">B-ve</option>
+                <option value="O+ve">O+ve</option><option value="O-ve">O-ve</option>
+                <option value="AB+ve">AB+ve</option><option value="AB-ve">AB-ve</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">चलने-फिरने की स्थिति</label>
+              <select id="aMobility">
+                <option value="सामान्य (स्वयं चलने योग्य)">सामान्य (स्वयं चलने योग्य)</option>
+                <option value="छड़ी / सहारे के साथ">छड़ी / सहारे के साथ</option>
+                <option value="व्हीलचेयर">व्हीलचेयर</option>
+                <option value="बिस्तर पर (पूर्ण देखभाल)">बिस्तर पर (पूर्ण देखभाल)</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">आहार प्राथमिकता</label>
+              <select id="aDiet">
+                <option value="शुद्ध शाकाहारी (सामान्य)">शुद्ध शाकाहारी (सामान्य)</option>
+                <option value="शुगर-फ़्री / कम नमक">शुगर-फ़्री / कम नमक</option>
+                <option value="हल्का / तरल आहार">हल्का / तरल आहार</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">सहायक उपकरण</label>
+              <select id="aAids">
+                <option value="कोई नहीं">कोई नहीं</option>
+                <option value="चश्मा">चश्मा</option>
+                <option value="सुनने की मशीन">सुनने की मशीन</option>
+                <option value="छड़ी / वॉकर">छड़ी / वॉकर</option>
+                <option value="चश्मा एवं सुनने की मशीन">चश्मा एवं सुनने की मशीन</option>
+                <option value="व्हीलचेयर">व्हीलचेयर</option>
+              </select>
+            </div>
+            <div>
+              <label class="flabel">साथ क्या लेकर आए हैं?</label>
+              <select id="aBelongings">
+                <option value="केवल पहनने के कपड़े">केवल पहनने के कपड़े</option>
+                <option value="कपड़े एवं कंबल/बिस्तर">कपड़े एवं कंबल/बिस्तर</option>
+                <option value="कपड़े, कंबल एवं नियमित दवाइयाँ">कपड़े, कंबल एवं नियमित दवाइयाँ</option>
+                <option value="बैग/बक्सा एवं व्यक्तिगत सामान">बैग/बक्सा एवं व्यक्तिगत सामान</option>
+                <option value="कुछ नहीं (आश्रम व्यवस्था)">कुछ नहीं (आश्रम व्यवस्था)</option>
+              </select>
+            </div>
+            <div class="full"><label class="flabel">बीमारियाँ / एलर्जी / चल रही दवाइयाँ (वैकल्पिक)</label><input type="text" id="aMedical" placeholder="BP, शुगर, हृदय रोग आदि" /></div>
+          </div>
+        </div>
+
+        <button type="submit" id="aSubmitBtn" class="secondary" style="width:100%;padding:12px;font-size:0.98rem;">✅ एडमिशन सेव करें और A4 PDF / ID कार्ड बनाएं</button>
+        <div id="admMsg" class="msg"></div>
+      </form>
+
+      <div style="margin-top:24px;">
+        <div class="stats" id="statsBar"></div>
+        <div class="topbar" style="margin-bottom:8px;">
+          <input type="text" id="admSearch" placeholder="🔍 एडमिशन नं., नाम, परिजन या मोबाइल से खोजें..." oninput="renderAdmTable()" style="max-width:420px;" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="statusFilter" onchange="renderAdmTable()" style="width:auto;">
+              <option value="ALL">सभी स्थिति</option>
+              <option value="Active">केवल Active (आश्रम में)</option>
+              <option value="Exited">केवल Exited (चले गए)</option>
+            </select>
+            <select id="feeFilter" onchange="renderAdmTable()" style="width:auto;">
+              <option value="ALL">सभी श्रेणी</option>
+              <option value="निःशुल्क सेवा">निःशुल्क सेवा</option>
+              <option value="मासिक सहयोग">मासिक सहयोग</option>
+            </select>
+            <button class="secondary" onclick="loadAdmissions()">↻ रिफ्रेश</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>एडमिशन नं.</th>
+                <th>नाम / आयु</th>
+                <th>वार्ड / शुल्क</th>
+                <th>परिजन विवरण</th>
+                <th>स्थिति</th>
+                <th>कार्रवाई (फ़ॉर्म / कार्ड / हटाएं)</th>
+              </tr>
+            </thead>
+            <tbody id="admListBody">
+              <tr><td colspan="6">लोड हो रहा है...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- De-highlighted Separate Credential Update -->
+      <details class="cred-box">
+        <summary>⚙️ एडमिशन पोर्टल का यूज़र आईडी / पासवर्ड बदलें (केवल ज़रूरत पड़ने पर खोलें)</summary>
+        <p style="font-size:0.82rem;color:#475569;margin:8px 0;">यह बदलाव केवल इस एडमिशन पोर्टल के लोकल एडमिन लॉगिन पर लागू होगा।</p>
+        <div class="grid">
+          <input type="text" id="newAdmUser" placeholder="नया यूज़रनेम" />
+          <input type="password" id="newAdmPass" placeholder="नया पासवर्ड" />
+          <button type="button" onclick="updateAdmCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
+        </div>
+        <div id="credMsg" class="msg"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- A4 Admission Form Print Modal -->
+  <div class="modal-bg" id="admModal" onclick="if(event.target.id==='admModal') this.style.display='none'">
+    <div class="modal-card">
+      <div id="admPrintArea">
+        <div class="appt-sheet">
+          <div class="appt-head">
+            <h3>क्रियांश फाउंडेशन</h3>
+            <div class="sub">पंजीकृत जन-कल्याणकारी ट्रस्ट | पंजीकरण सं.: <span id="adOutRegNo">30/2026</span></div>
+            <div class="proj">प्रकल्प: 'स्नेह धाम' वृद्धाश्रम एवं वरिष्ठ नागरिक सेवा सदन</div>
+            <div class="badge">वरिष्ठ नागरिक प्रवेश (एडमिशन) पत्र</div>
+          </div>
+
+          <div class="appt-meta-row">
+            <div><strong>कार्यालय / आश्रम परिसर:</strong> जेपी गार्डन, तालग्राम रोड, छिबरामऊ, जिला-कन्नौज (उ.प्र.)</div>
+            <div><strong>हेल्पलाइन:</strong> 9194092232</div>
+          </div>
+
+          <div class="appt-top-wrap">
+            <div class="appt-info-grid">
+              <div><strong>एडमिशन नं.:</strong> <span id="adOutNo">-</span></div>
+              <div><strong>प्रवेश तिथि:</strong> <span id="adOutDate">-</span></div>
+              <div><strong>नाम:</strong> <span id="adOutName">-</span></div>
+              <div><strong>पिता / पति का नाम:</strong> <span id="adOutGuardian">-</span></div>
+              <div><strong>आयु / लिंग:</strong> <span id="adOutAgeGender">-</span></div>
+              <div><strong>कक्ष / वार्ड:</strong> <span id="adOutRoom">-</span></div>
+              <div><strong>शुल्क श्रेणी:</strong> <span id="adOutFee">-</span></div>
+              <div><strong>पेंशनर:</strong> <span id="adOutPensioner">-</span></div>
+              <div><strong>आधार संदर्भ:</strong> <span id="adOutAadhaar">-</span></div>
+              <div><strong>सत्यापन स्थिति:</strong> <span id="adOutVerify">-</span></div>
+              <div style="grid-column:1 / -1;"><strong>स्थाई निवास का पता:</strong> <span id="adOutAddress">-</span></div>
+            </div>
+            <div class="appt-photo-box">
+              <img id="adOutPhotoImg" alt="फ़ोटो" />
+              <span id="adOutPhotoPlaceholder">फ़ोटो</span>
+            </div>
+          </div>
+
+          <div class="appt-two-col">
+            <div class="appt-col-box highlight-box">
+              <h4>👨‍👩‍👧 परिजन एवं आपातकालीन संपर्क</h4>
+              <ul>
+                <li><strong>परिजन का नाम:</strong> <span id="adOutFamilyName">-</span></li>
+                <li><strong>परिजन से संबंध:</strong> <span id="adOutRelation">-</span></li>
+                <li><strong>मोबाइल नं. 1:</strong> <span id="adOutMobile">-</span></li>
+                <li><strong>मोबाइल नं. 2:</strong> <span id="adOutAltMobile">-</span></li>
+              </ul>
+            </div>
+            <div class="appt-col-box">
+              <h4>🩺 स्वास्थ्य, आहार एवं सामान विवरण</h4>
+              <ul>
+                <li><strong>ब्लड ग्रुप:</strong> <span id="adOutBlood">-</span> | <strong>आहार:</strong> <span id="adOutDiet">-</span></li>
+                <li><strong>गतिशीलता:</strong> <span id="adOutMobility">-</span> | <strong>उपकरण:</strong> <span id="adOutAids">-</span></li>
+                <li><strong>साथ लाए सामान:</strong> <span id="adOutBelongings">-</span></li>
+                <li><strong>चिकित्सा टिप्पणी:</strong> <span id="adOutMedical">-</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="appt-oath">
+            <strong>स्वैच्छिक प्रवेश घोषणा:</strong> "मैं/हम घोषणा करते हैं कि उपर्युक्त सभी विवरण सत्य हैं। 'स्नेह धाम' में प्रवेश पूर्णतः स्वैच्छिक और सेवा भावना पर आधारित है तथा इस प्रवेश के साथ किसी चल या अचल संपत्ति का हस्तांतरण संस्था को नहीं किया जा रहा है।"
+          </div>
+
+          <div class="appt-signs">
+            <div><div class="appt-sign-line"><strong>वरिष्ठ नागरिक / अभिभावक</strong><br/>हस्ताक्षर</div></div>
+            <div><div class="appt-sign-line"><strong>जयप्रकाश</strong><br/>सह-न्यासी (8090738083)<br/>क्रियांश फाउंडेशन</div></div>
+            <div><div class="appt-sign-line"><strong>दीपक शाक्य</strong><br/>प्रबंध न्यासी (8181815802)<br/>क्रियांश फाउंडेशन</div></div>
+          </div>
+
+          <div class="appt-foot">
+            <div>क्रियांश फाउंडेशन (पंजीकृत जन-कल्याणकारी ट्रस्ट) — स्नेह धाम वृद्धाश्रम</div>
+            <div>गोपनीय एवं अधिकृत दस्तावेज | पृष्ठ 1 का 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary" onclick="printTarget('admPrintArea', false)">📄 प्रिंट फॉर्म / PDF</button>
+        <button class="gold" onclick="openIdCardFromCurrent()">🪪 आई कार्ड देखें / डाउनलोड</button>
+        <button class="danger" onclick="document.getElementById('admModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ID Card Modal -->
+  <div class="modal-bg" id="idCardModal" onclick="if(event.target.id==='idCardModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:600px;text-align:center;">
+      <h2>🪪 स्नेह धाम — वरिष्ठ नागरिक पहचान पत्र (ID Card)</h2>
+      <div id="idCardPrintArea" style="padding:10px 0;">
+        <div class="id-card-sheet">
+          <div class="id-card-head">
+            <div>
+              <h3>स्नेह धाम — क्रियांश फाउंडेशन</h3>
+              <span>वरिष्ठ नागरिक पहचान एवं प्रवेश कार्ड (Admit Card)</span>
+            </div>
+            <div style="font-size:0.7rem;font-weight:800;color:#fef08a;text-align:right;line-height:1.25;">
+              <div id="idCardNoLabel">ID: -</div>
+              <div id="idDateLabel" style="color:#dcfce7;">प्रवेश: -</div>
+            </div>
+          </div>
+          <div class="id-card-body">
+            <div class="id-photo-wrap">
+              <div class="id-photo-box">
+                <img id="idCardPhotoImg" alt="फ़ोटो" />
+                <span id="idCardPhotoPlaceholder">फ़ोटो</span>
+              </div>
+              <div class="id-round-stamp" id="idRoundStamp">
+                <img id="idRoundStampImg" alt="मोहर" />
+                <span id="idRoundStampText">क्रियांश<br/>मोहर</span>
+              </div>
+            </div>
+            <div class="id-fields">
+              <div class="id-span2"><strong>नाम:</strong> <span id="idName" style="font-weight:800;color:#0f2c59;">-</span></div>
+              <div><strong>एडमिशन नं.:</strong> <span id="idAdmNo">-</span></div>
+              <div style="white-space:normal;word-break:break-word;"><strong>आयु/लिंग/ब्लड:</strong> <span id="idAgeGenderBlood">-</span></div>
+              <div class="id-span2"><strong>वार्ड:</strong> <span class="id-role-chip" id="idRoom">-</span> <span id="idFee" style="font-size:0.65rem;color:#475569;"></span></div>
+              <div><strong>परिजन:</strong> <span id="idFamily">-</span></div>
+              <div><strong>संपर्क:</strong> <span id="idMobile">-</span></div>
+              <div class="id-span2"><strong>पता:</strong> <span id="idAddress">-</span></div>
+            </div>
+          </div>
+          <div class="id-card-foot">
+            <div class="id-foot-left">
+              <div><strong>स्नेह धाम:</strong> जे०पी० गार्डन, तालग्राम रोड, छिबरामऊ (कन्नौज)</div>
+              <div>📞 +91 9194092232</div>
+            </div>
+            <div class="id-auth-text" style="display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;">
+              <img id="idAuthSignImg" class="id-auth-sign-img" alt="हस्ताक्षर" />
+              <span id="idAuthByLabel">दीपक शाक्य (प्रबंध न्यासी)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="secondary" onclick="printTarget('idCardPrintArea', true)">🪪 आई कार्ड डाउनलोड / प्रिंट</button>
+        <button class="danger" onclick="document.getElementById('idCardModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exit / Discharge Status Modal (Record stays preserved) -->
+  <div class="modal-bg" id="exitModal" onclick="if(event.target.id==='exitModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:480px;">
+      <h2>📋 प्रस्थान / स्थिति दर्ज करें (रिकॉर्ड सुरक्षित रहेगा)</h2>
+      <p style="font-size:0.86rem;color:#475569;margin:0 0 12px;">
+        बुजुर्ग का रिकॉर्ड लिस्ट से <strong>डिलीट नहीं होगा</strong>। उनकी पूरी जानकारी सुरक्षित रहेगी और स्थिति <strong>Exited</strong> दिखती रहेगी।
+      </p>
+      <label class="flabel">कारण चुनें *</label>
+      <select id="exitReasonSelect" style="margin-bottom:10px;">
+        <option value="परिजन ले गए (पुनः मिलन)">परिजन ले गए (पुनः मिलन)</option>
+        <option value="स्वर्गवास / निधन">स्वर्गवास / निधन</option>
+        <option value="अन्य आश्रम / अस्पताल स्थानांतरण">अन्य आश्रम / अस्पताल स्थानांतरण</option>
+        <option value="स्वैच्छिक प्रस्थान">स्वैच्छिक प्रस्थान</option>
+      </select>
+      <label class="flabel">दिनांक *</label>
+      <input type="date" id="exitDateInput" style="margin-bottom:10px;" />
+      <label class="flabel">अतिरिक्त टिप्पणी (वैकल्पिक)</label>
+      <input type="text" id="exitNoteInput" placeholder="जैसे: पुत्र का नाम, अस्पताल या अन्य विवरण" />
+      <div class="modal-actions">
+        <button class="danger" onclick="confirmExitStatus()">✅ स्थिति अपडेट करें</button>
+        <button class="slate" onclick="document.getElementById('exitModal').style.display='none'">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Source Chooser Modal -->
+  <div class="modal-bg" id="photoSourceModal" onclick="if(event.target.id==='photoSourceModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:400px;text-align:center;">
+      <h2 style="margin-bottom:8px;font-size:1.12rem;">📤 वरिष्ठ नागरिक फ़ोटो अपलोड</h2>
+      <p style="color:#475569;font-size:0.9rem;margin:0 0 14px;">फ़ोटो कहाँ से लेनी है, चुनें:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" onclick="pickFromGallery()">🖼️ गैलरी / फ़ाइल से चुनें</button>
+        <button type="button" class="secondary" onclick="pickFromCamera()">📷 कैमरा से खींचें</button>
+        <button type="button" class="danger" onclick="document.getElementById('photoSourceModal').style.display='none'">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DRIVE_ROUND_STAMP_URL = "https://drive.google.com/thumbnail?id=1Zue43jFweYqMWe2kajsbO6Sx6aTB46v6&sz=w400";
+    const DRIVE_SIGN_DEEPAK_URL = "https://drive.google.com/thumbnail?id=15GqIegWVZ_vML9qfa7HuV9YF-yjrtlj8&sz=w400";
+    const DRIVE_SIGN_JAIPRAKASH_URL = "https://drive.google.com/thumbnail?id=10kOZ45LkFpgwBXx3zaHmo9wiUOr4qnrD&sz=w400";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    const LOCAL_CREDS_KEY = "kf_sneh_adm_creds_v1";
+    const LOCAL_DATA_KEY = "kf_sneh_adm_data_v1";
+
+    let creds = { username: "", password: "" };
+    let currentList = [];
+    let selectedAdm = null;
+    let draftPhoto = "";
+    let usingLocalFallback = false;
+
+    function getLocalCreds() {
+      return JSON.parse(localStorage.getItem(LOCAL_CREDS_KEY) || '{"username":"admin","password":"1234"}');
+    }
+    function saveLocalCreds(c) {
+      localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(c));
+    }
+    function getLocalList() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_DATA_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+    function saveLocalList(list) {
+      localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(list));
+    }
+
+    function showMsg(id, text, ok) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = "block";
+      el.style.background = ok ? "#dcfce7" : "#fee2e2";
+      el.style.color = ok ? "#166534" : "#991b1b";
+      el.textContent = text;
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("loginPass");
+      const btn = document.getElementById("togglePassBtn");
+      const hidden = inp.type === "password";
+      inp.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "🙈" : "👁️";
+    }
+
+    function sanitizePhoneInput(el) {
+      el.value = String(el.value || "").replace(/\D/g, "").slice(0, 10);
+    }
+    function sanitizeAadhaarInput(el) {
+      el.value = String(el.value || "").replace(/\D/g, "").slice(0, 12);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function formatDateDisplay(iso) {
+      if (!iso || !iso.includes("-")) return iso || "-";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function openPhotoSourceChooser() {
+      document.getElementById("photoSourceModal").style.display = "flex";
+    }
+    function pickFromGallery() {
+      document.getElementById("photoSourceModal").style.display = "none";
+      document.getElementById("aPhoto").click();
+    }
+    function pickFromCamera() {
+      document.getElementById("photoSourceModal").style.display = "none";
+      document.getElementById("aCameraInput").click();
+    }
+
+    function handleAdmPhoto(input) {
+      const f = input.files && input.files[0];
+      const prev = document.getElementById("aPhotoPreview");
+      const ph = document.getElementById("aPhotoPlaceholder");
+      draftPhoto = "";
+      prev.style.display = "none";
+      ph.style.display = "block";
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 360;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          draftPhoto = c.toDataURL("image/jpeg", 0.75);
+          prev.src = draftPhoto;
+          prev.style.display = "block";
+          ph.style.display = "none";
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function callApi(payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          signal: controller.signal,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        return JSON.parse(text);
+      } catch (e) {
+        return { ok: false, networkError: true, error: e.message };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loginAdm() {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value.trim();
+      if (!u || !p) return showMsg("loginMsg", "यूज़रनेम और पासवर्ड दोनों भरें।", false);
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "जांच हो रही है...";
+
+      const data = await callApi({ action: "login", username: u, password: p });
+      btn.disabled = false;
+      btn.textContent = "लॉगिन करें";
+
+      const local = getLocalCreds();
+      if (data.ok) {
+        usingLocalFallback = false;
+        creds = { username: u, password: p };
+      } else if (u === local.username && p === local.password) {
+        usingLocalFallback = true;
+        creds = { username: u, password: p };
+      } else if (data.networkError) {
+        return showMsg("loginMsg", "सर्वर/नेटवर्क से कनेक्ट नहीं हो सका। कृपया इंटरनेट या Apps Script Deployment जांचें।", false);
+      } else {
+        return showMsg("loginMsg", data.error || "गलत यूज़रनेम या पासवर्ड।", false);
+      }
+
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("mainSection").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
+      loadAdmissions();
+    }
+
+    function logoutAdm() {
+      creds = { username: "", password: "" };
+      currentList = [];
+      document.getElementById("mainSection").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+      document.getElementById("loginPass").value = "";
+    }
+
+    function nextAdmissionNo() {
+      const y = new Date().getFullYear();
+      let max = 0;
+      currentList.forEach(a => {
+        const m = String(a.admissionNo || "").match(/(\d+)$/);
+        if (m) max = Math.max(max, parseInt(m[1], 10));
+      });
+      return `SD-${y}-${String(max + 1).padStart(3, "0")}`;
+    }
+
+    async function loadAdmissions() {
+      const tbody = document.getElementById("admListBody");
+      tbody.innerHTML = '<tr><td colspan="6">लोड हो रहा है...</td></tr>';
+
+      if (!usingLocalFallback) {
+        const data = await callApi({
+          action: "getSnehAdmissions",
+          username: creds.username,
+          password: creds.password
+        });
+        if (data.ok && Array.isArray(data.admissions)) {
+          currentList = data.admissions.slice().reverse();
+          try { saveLocalList(currentList); } catch (e) {}
+          renderAdmTable();
+          const el = document.getElementById("aAdmissionNo");
+          if (el) el.value = nextAdmissionNo();
+          return;
+        }
+      }
+
+      currentList = getLocalList();
+      renderAdmTable();
+      const el = document.getElementById("aAdmissionNo");
+      if (el) el.value = nextAdmissionNo();
+    }
+
+    function getAdmissionStatus(a) {
+      return a.recordStatus === "Exited" ? "Exited" : "Active";
+    }
+
+    function renderAdmTable() {
+      const q = (document.getElementById("admSearch").value || "").trim().toLowerCase();
+      const feeFilter = document.getElementById("feeFilter").value;
+      const stFilter = (document.getElementById("statusFilter") && document.getElementById("statusFilter").value) || "ALL";
+      const tbody = document.getElementById("admListBody");
+
+      let activeCount = 0, exitedCount = 0, freeCount = 0, paidCount = 0;
+      currentList.forEach(a => {
+        if (getAdmissionStatus(a) === "Exited") exitedCount++;
+        else activeCount++;
+        if (a.feeCategory === "निःशुल्क सेवा") freeCount++;
+        else paidCount++;
+      });
+      document.getElementById("statsBar").innerHTML =
+        `<span class="stat-pill pill-active">Active: ${activeCount}</span>` +
+        `<span class="stat-pill pill-paid">Exited: ${exitedCount}</span>` +
+        `<span class="stat-pill pill-free">निःशुल्क सेवा: ${freeCount}</span>` +
+        `<span class="stat-pill pill-paid">मासिक सहयोग: ${paidCount}</span>`;
+
+      const filtered = currentList.filter(a => {
+        const st = getAdmissionStatus(a);
+        if (stFilter !== "ALL" && st !== stFilter) return false;
+        if (feeFilter !== "ALL" && a.feeCategory !== feeFilter) return false;
+        return (
+          String(a.admissionNo || "").toLowerCase().includes(q) ||
+          String(a.name || "").toLowerCase().includes(q) ||
+          String(a.familyName || "").toLowerCase().includes(q) ||
+          String(a.room || "").toLowerCase().includes(q) ||
+          String(a.mobile || "").toLowerCase().includes(q) ||
+          String(a.exitReason || "").toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6">कोई रिकॉर्ड नहीं मिला।</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const st = getAdmissionStatus(a);
+        const isExited = st === "Exited";
+        let stClass = a.verify === "सत्यापित" ? "st-active" : "st-pending";
+        let statusLabel = a.verify || "सत्यापित";
+        if (isExited) {
+          if (String(a.exitReason || "").includes("स्वर्गवास")) stClass = "st-deceased";
+          else if (String(a.exitReason || "").includes("परिजन")) stClass = "st-family";
+          else stClass = "st-other";
+          statusLabel = `Exited • ${a.exitReason || "चले गए"}`;
+        }
+        const exitSub = isExited
+          ? `<div style="font-size:0.74rem;color:#475569;">दिनांक: ${escapeHtml(formatDateDisplay(a.exitDate || ""))}${a.exitNote ? " • " + escapeHtml(a.exitNote) : ""}</div>`
+          : "";
+        const actionStatusBtn = isExited
+          ? `<button class="secondary" style="padding:6px 10px;font-size:0.82rem;" onclick="reActivateAdm('${escapeHtml(a.admissionNo)}')">↩ पुनः Active</button>`
+          : `<button class="danger" onclick="openExitModal('${escapeHtml(a.admissionNo)}')">📝 प्रस्थान / कारण</button>`;
+
+        return `
+          <tr class="${isExited ? "row-exited" : ""}">
+            <td><strong>${escapeHtml(a.admissionNo)}</strong></td>
+            <td><strong>${escapeHtml(a.name)}</strong><div style="font-size:0.78rem;color:#475569;">${escapeHtml(a.age)} / ${escapeHtml(a.gender)}</div></td>
+            <td>${escapeHtml(a.room)}<div style="font-size:0.78rem;color:#475569;">${escapeHtml(a.feeCategory)}</div></td>
+            <td><strong>${escapeHtml(a.familyName || "-")}</strong> <span style="font-size:0.75rem;color:#0369a1;">(${escapeHtml(a.relation || "-")})</span><div style="font-size:0.78rem;color:#475569;">📞 ${escapeHtml(a.mobile)}</div></td>
+            <td><span class="badge-status ${stClass}">${escapeHtml(statusLabel)}</span>${exitSub}</td>
+            <td style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="gold" onclick="openAdmByNo('${escapeHtml(a.admissionNo)}')">📄 फ़ॉर्म</button>
+              <button class="secondary" style="padding:6px 10px;font-size:0.82rem;" onclick="openIdCardByNo('${escapeHtml(a.admissionNo)}')">🪪 कार्ड</button>
+              ${actionStatusBtn}
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    async function submitAdmForm(e) {
+      e.preventDefault();
+      const mobile = document.getElementById("aMobile").value.trim();
+      if (mobile.length !== 10) return showMsg("admMsg", "कृपया परिजन का 10 अंकों का सही मोबाइल नंबर दर्ज करें।", false);
+      const aadhaarVal = document.getElementById("aAadhaar").value.trim();
+      if (aadhaarVal && aadhaarVal.length !== 12) return showMsg("admMsg", "आधार नंबर भर रहे हैं तो पूरे 12 अंक दर्ज करें।", false);
+
+      const admissionNo = document.getElementById("aAdmissionNo").value.trim() || nextAdmissionNo();
+      const record = {
+        regNo: "30/2026",
+        admissionNo,
+        date: document.getElementById("aDate").value,
+        room: document.getElementById("aRoom").value,
+        feeCategory: document.getElementById("aFeeCat").value,
+        verify: document.getElementById("aVerify").value,
+        name: document.getElementById("aName").value.trim(),
+        guardian: document.getElementById("aGuardian").value.trim(),
+        age: document.getElementById("aAge").value.trim(),
+        gender: document.getElementById("aGender").value,
+        marital: document.getElementById("aMarital").value,
+        aadhaar: document.getElementById("aAadhaar").value.trim(),
+        pensioner: document.getElementById("aPensioner").value,
+        govtCard: document.getElementById("aGovtCard").value.trim(),
+        familyName: document.getElementById("aFamilyName").value.trim(),
+        relation: document.getElementById("aRelation").value,
+        mobile,
+        altMobile: document.getElementById("aAltMobile").value.trim(),
+        bloodGroup: document.getElementById("aBloodGroup").value,
+        mobility: document.getElementById("aMobility").value,
+        diet: document.getElementById("aDiet").value,
+        aids: document.getElementById("aAids").value,
+        belongings: document.getElementById("aBelongings").value,
+        authorizedBy: document.getElementById("aAuthBy").value,
+        address: document.getElementById("aAddress").value.trim(),
+        medical: document.getElementById("aMedical").value.trim(),
+        photo: draftPhoto || ""
+      };
+
+      const btn = document.getElementById("aSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Google Sheet व Drive में सेव हो रहा है...";
+
+      let sheetSaved = false;
+      if (!usingLocalFallback) {
+        const res = await callApi({
+          action: "saveSnehAdmission",
+          username: creds.username,
+          password: creds.password,
+          data: record
+        });
+        if (res.ok) {
+          sheetSaved = true;
+          if (res.admissionNo) record.admissionNo = res.admissionNo;
+          if (res.photoUrl) record.photo = res.photoUrl;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "✅ एडमिशन सेव करें और A4 PDF / ID कार्ड बनाएं";
+
+      currentList.unshift(record);
+      try {
+        saveLocalList(currentList);
+      } catch (err) {
+        record.photo = "";
+        try { saveLocalList(currentList); } catch (e2) {}
+      }
+      renderAdmTable();
+      showMsg(
+        "admMsg",
+        sheetSaved
+          ? `एडमिशन (${record.admissionNo}) Google Sheet और Drive में सेव हो गया।`
+          : `एडमिशन (${record.admissionNo}) लोकल में सेव हुआ (शीट सिंक लंबित)।`,
+        sheetSaved
+      );
+
+      document.getElementById("admForm").reset();
+      document.getElementById("aRegNo").value = "30/2026";
+      document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("aAdmissionNo").value = nextAdmissionNo();
+      draftPhoto = "";
+      document.getElementById("aPhotoPreview").style.display = "none";
+      document.getElementById("aPhotoPlaceholder").style.display = "block";
+
+      openAdmModal(record);
+    }
+
+    function openAdmByNo(no) {
+      const a = currentList.find(x => x.admissionNo === no);
+      if (a) openAdmModal(a);
+    }
+
+    function openAdmModal(a) {
+      selectedAdm = a;
+      document.getElementById("adOutRegNo").textContent = a.regNo || "30/2026";
+      document.getElementById("adOutNo").textContent = a.admissionNo || "-";
+      document.getElementById("adOutDate").textContent = formatDateDisplay(a.date);
+      document.getElementById("adOutName").textContent = a.name || "-";
+      document.getElementById("adOutGuardian").textContent = a.guardian || "-";
+      document.getElementById("adOutAgeGender").textContent = `${a.age || "-"} / ${a.gender || "-"}`;
+      document.getElementById("adOutRoom").textContent = a.room || "-";
+      document.getElementById("adOutFee").textContent = a.feeCategory || "-";
+      document.getElementById("adOutPensioner").textContent = a.pensioner || "-";
+      document.getElementById("adOutAadhaar").textContent = a.aadhaar || "-";
+      const stText = a.recordStatus === "Exited"
+        ? `Exited (${a.exitReason || "चले गए"} • ${formatDateDisplay(a.exitDate || "")})`
+        : (a.verify || "-");
+      document.getElementById("adOutVerify").textContent = stText;
+      document.getElementById("adOutAddress").textContent = a.address || "-";
+
+      document.getElementById("adOutFamilyName").textContent = a.familyName || "-";
+      document.getElementById("adOutRelation").textContent = a.relation || "-";
+      document.getElementById("adOutMobile").textContent = a.mobile || "-";
+      document.getElementById("adOutAltMobile").textContent = a.altMobile || "-";
+
+      document.getElementById("adOutBlood").textContent = a.bloodGroup || "उपलब्ध नहीं";
+      document.getElementById("adOutMobility").textContent = a.mobility || "-";
+      document.getElementById("adOutDiet").textContent = a.diet || "-";
+      document.getElementById("adOutAids").textContent = a.aids || "-";
+      document.getElementById("adOutBelongings").textContent = a.belongings || "-";
+      document.getElementById("adOutMedical").textContent = a.medical || "-";
+
+      const img = document.getElementById("adOutPhotoImg");
+      const ph = document.getElementById("adOutPhotoPlaceholder");
+      if (a.photo) { img.src = a.photo; img.style.display = "block"; ph.style.display = "none"; }
+      else { img.style.display = "none"; ph.style.display = "block"; }
+      document.getElementById("admModal").style.display = "flex";
+    }
+
+    function openIdCardFromCurrent() {
+      if (selectedAdm) openIdCardByNo(selectedAdm.admissionNo);
+    }
+
+    function openIdCardByNo(no) {
+      const a = currentList.find(x => x.admissionNo === no);
+      if (!a) return;
+      selectedAdm = a;
+      document.getElementById("idCardNoLabel").textContent = "ID: " + (a.admissionNo || "-");
+      document.getElementById("idDateLabel").textContent = "प्रवेश: " + formatDateDisplay(a.date);
+      document.getElementById("idName").textContent = a.name || "-";
+      document.getElementById("idAdmNo").textContent = a.admissionNo || "-";
+      const bg = (!a.bloodGroup || a.bloodGroup === "अज्ञात") ? "उपलब्ध नहीं" : a.bloodGroup;
+      document.getElementById("idAgeGenderBlood").textContent = `${a.age || "-"} | ${a.gender || "-"} | ${bg}`;
+      document.getElementById("idRoom").textContent = a.room || "-";
+      document.getElementById("idFee").textContent = a.feeCategory ? `(${a.feeCategory})` : "";
+      document.getElementById("idFamily").textContent = a.familyName ? `${a.familyName} (${a.relation || "-"})` : (a.relation || "-");
+      document.getElementById("idMobile").textContent = a.mobile || "-";
+      document.getElementById("idAddress").textContent = a.address || "-";
+
+      const authLabel = a.authorizedBy || "दीपक शाक्य (प्रबंध न्यासी)";
+      const authLblEl = document.getElementById("idAuthByLabel");
+      if (authLblEl) authLblEl.textContent = authLabel;
+
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || DRIVE_ROUND_STAMP_URL;
+      const sWrap = document.getElementById("idRoundStamp");
+      const sImg = document.getElementById("idRoundStampImg");
+      const sTxt = document.getElementById("idRoundStampText");
+      if (sWrap && sImg && sTxt) {
+        if (stampUrl) {
+          sImg.src = stampUrl;
+          sImg.style.display = "block";
+          sTxt.style.display = "none";
+          sWrap.classList.add("has-img");
+        } else {
+          sImg.style.display = "none";
+          sTxt.style.display = "block";
+          sWrap.classList.remove("has-img");
+        }
+      }
+
+      const sigImg = document.getElementById("idAuthSignImg");
+      const chosenSign = authLabel.includes("जय प्रकाश") ? DRIVE_SIGN_JAIPRAKASH_URL : DRIVE_SIGN_DEEPAK_URL;
+      if (sigImg && chosenSign) {
+        sigImg.src = chosenSign;
+        sigImg.style.display = "block";
+      } else if (sigImg) {
+        sigImg.style.display = "none";
+      }
+
+      const img = document.getElementById("idCardPhotoImg");
+      const ph = document.getElementById("idCardPhotoPlaceholder");
+      if (a.photo) { img.src = a.photo; img.style.display = "block"; ph.style.display = "none"; }
+      else { img.style.display = "none"; ph.style.display = "block"; }
+      document.getElementById("idCardModal").style.display = "flex";
+    }
+
+    function openExitModal(no) {
+      selectedAdm = currentList.find(x => x.admissionNo === no);
+      if (!selectedAdm) return;
+      document.getElementById("exitReasonSelect").value = selectedAdm.exitReason || "परिजन ले गए (पुनः मिलन)";
+      document.getElementById("exitDateInput").value = selectedAdm.exitDate || new Date().toISOString().slice(0, 10);
+      document.getElementById("exitNoteInput").value = selectedAdm.exitNote || "";
+      document.getElementById("exitModal").style.display = "flex";
+    }
+
+    async function confirmExitStatus() {
+      if (!selectedAdm) return;
+      selectedAdm.recordStatus = "Exited";
+      selectedAdm.exitReason = document.getElementById("exitReasonSelect").value;
+      selectedAdm.exitDate = document.getElementById("exitDateInput").value || new Date().toISOString().slice(0, 10);
+      selectedAdm.exitNote = document.getElementById("exitNoteInput").value.trim();
+
+      if (!usingLocalFallback) {
+        await callApi({
+          action: "updateSnehAdmissionStatus",
+          username: creds.username,
+          password: creds.password,
+          admissionNo: selectedAdm.admissionNo,
+          recordStatus: "Exited",
+          exitReason: selectedAdm.exitReason,
+          exitDate: selectedAdm.exitDate,
+          exitNote: selectedAdm.exitNote
+        });
+      }
+
+      try { saveLocalList(currentList); } catch (e) {}
+      document.getElementById("exitModal").style.display = "none";
+      loadAdmissions();
+    }
+
+    async function reActivateAdm(no) {
+      const a = currentList.find(x => x.admissionNo === no);
+      if (!a) return;
+      if (!confirm("क्या आप इस रिकॉर्ड को फिर से Active करना चाहते हैं?")) return;
+      a.recordStatus = "Active";
+
+      if (!usingLocalFallback) {
+        await callApi({
+          action: "updateSnehAdmissionStatus",
+          username: creds.username,
+          password: creds.password,
+          admissionNo: a.admissionNo,
+          recordStatus: "Active",
+          exitReason: "",
+          exitDate: "",
+          exitNote: ""
+        });
+      }
+
+      try { saveLocalList(currentList); } catch (e) {}
+      loadAdmissions();
+    }
+
+    function updateAdmCredentials() {
+      const newUsername = document.getElementById("newAdmUser").value.trim();
+      const newPassword = document.getElementById("newAdmPass").value.trim();
+      if (!newUsername || !newPassword) return showMsg("credMsg", "नया यूज़रनेम और पासवर्ड दोनों भरें।", false);
+      saveLocalCreds({ username: newUsername, password: newPassword });
+      creds = { username: newUsername, password: newPassword };
+      showMsg("credMsg", "एडमिशन पोर्टल का नया यूज़रनेम व पासवर्ड अपडेट हो गया।", true);
+    }
+
+    function printTarget(elementId, isIdCard) {
+      document.querySelectorAll(".print-target").forEach(el => el.classList.remove("print-target", "id-print-mode"));
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.classList.add("print-target");
+      if (isIdCard) el.classList.add("id-print-mode");
+      window.print();
+      setTimeout(() => {
+        el.classList.remove("print-target", "id-print-mode");
+      }, 800);
+    }
+  </script>
+</body>
+</html>

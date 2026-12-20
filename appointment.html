@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>स्नेह धाम नियुक्ति पत्र एवं पहचान पत्र पोर्टल | क्रियांश फाउंडेशन</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f2c59;
+      --secondary: #15803d;
+      --accent: #d97706;
+      --danger: #b91c1c;
+      --border: #cbd5e1;
+      --bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      padding: 16px;
+      margin: 0;
+    }
+    .box {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.08);
+    }
+    h1, h2 { color: var(--primary); margin: 0 0 10px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .full { grid-column: 1 / -1; }
+    label.flabel {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+      color: #0f172a;
+    }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-eye {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: #334155;
+      padding: 4px 8px;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary { background: var(--secondary); }
+    button.gold { background: #f59e0b; color: #0f172a; padding: 6px 11px; font-size: 0.82rem; }
+    button.danger { background: var(--danger); padding: 6px 11px; font-size: 0.82rem; }
+    button.slate { background: #475569; padding: 6px 11px; font-size: 0.82rem; }
+    .msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .stats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pill-active { background: #dcfce7; color: #166534; }
+    .pill-cancel { background: #fee2e2; color: #991b1b; }
+    .pill-exp { background: #fef3c7; color: #92400e; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      min-width: 780px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    thead { background: var(--primary); color: #fff; }
+    tr.row-cancelled { background: #fef2f2; opacity: 0.85; }
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .st-active { background: #dcfce7; color: #166534; }
+    .st-cancelled { background: #fee2e2; color: #991b1b; }
+    .st-expired { background: #fef3c7; color: #92400e; }
+
+    .photo-preview {
+      width: 74px;
+      height: 88px;
+      object-fit: cover;
+      border: 1.5px solid var(--primary);
+      border-radius: 6px;
+      margin-top: 6px;
+      display: none;
+    }
+
+    details.cred-box {
+      margin-top: 26px;
+      opacity: 0.78;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+    }
+    details.cred-box summary {
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 3000;
+      overflow-y: auto;
+    }
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: 94vh;
+      overflow-y: auto;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: flex-end;
+    }
+
+    /* A4 Appointment Letter */
+    .appt-sheet {
+      border: 2.5px double #0f2c59;
+      border-radius: 6px;
+      padding: 18px 22px;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      position: relative;
+    }
+    .appt-head {
+      text-align: center;
+      border-bottom: 2px solid #0f2c59;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .appt-head h3 { color: #0f2c59; font-size: 1.45rem; font-weight: 800; margin: 0; }
+    .appt-head .sub { font-size: 0.82rem; font-weight: 700; color: #334155; }
+    .appt-head .proj { font-size: 0.9rem; font-weight: 700; color: #b45309; margin-top: 2px; }
+    .appt-head .badge {
+      display: inline-block;
+      background: #0f2c59;
+      color: #fff;
+      padding: 3px 14px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      margin-top: 6px;
+    }
+    .appt-meta-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.81rem;
+      margin: 6px 0 8px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+    }
+    .appt-top-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .appt-info-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+    }
+    .appt-photo-box {
+      width: 78px;
+      height: 94px;
+      border: 2px solid #0f2c59;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #475569;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .appt-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .appt-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+    .appt-col-box { border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 11px; }
+    .appt-col-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.85rem;
+      color: #0f2c59;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .appt-col-box.warn h4 { color: #991b1b; }
+    .appt-col-box ul { margin: 0; padding-left: 16px; font-size: 0.77rem; line-height: 1.4; }
+    .appt-oath {
+      border: 1px solid #0f2c59;
+      background: #f8fafc;
+      border-radius: 4px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      margin: 8px 0 10px;
+    }
+    .appt-signs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      text-align: center;
+      margin-top: 26px;
+      font-size: 0.8rem;
+    }
+    .appt-sign-line { border-top: 1px solid #0f172a; padding-top: 4px; margin: 0 8px; }
+    .appt-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: #475569;
+      border-top: 1px solid #cbd5e1;
+      margin-top: 12px;
+      padding-top: 5px;
+    }
+
+    /* ID Card (Balanced Header/Footer + Center Near Blood Group + ATM Ratio) */
+    .id-card-sheet {
+      width: 118mm;
+      max-width: 100%;
+      height: 74.5mm;
+      min-height: 74.5mm;
+      max-height: 74.5mm;
+      margin: 0 auto;
+      border: 2.2px solid #0f2c59;
+      border-radius: 12px;
+      padding: 0;
+      background:
+        radial-gradient(circle at 92% 20%, rgba(245, 158, 11, 0.16), transparent 45%),
+        radial-gradient(circle at 8% 85%, rgba(21, 128, 61, 0.14), transparent 42%),
+        linear-gradient(135deg, #fff7ed 0%, #ffffff 50%, #eff6ff 100%);
+      color: #0f172a;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(15, 44, 89, 0.22);
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+    }
+    .id-ribbon { display: none; }
+    .id-watermark {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: rgba(185, 28, 28, 0.28);
+      transform: rotate(-18deg);
+      pointer-events: none;
+      letter-spacing: 2px;
+      border: 3px dashed rgba(185, 28, 28, 0.25);
+      z-index: 6;
+    }
+    .id-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(120deg, #0f2c59 0%, #1d4ed8 52%, #c2410c 100%);
+      color: #ffffff;
+      padding: 8px 15px;
+      margin: 0;
+      border-top: 3px solid #f59e0b;
+      border-bottom: 2px solid #fbbf24;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    .id-card-head h3 { margin: 0; font-size: 1.14rem; color: #fef08a; font-weight: 800; line-height: 1.15; }
+    .id-card-head span { font-size: 0.7rem; color: #e2e8f0; font-weight: 600; display: block; line-height: 1.15; }
+    .id-card-body {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 15px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+    .id-photo-wrap {
+      position: relative;
+      width: 78px;
+      height: 94px;
+      flex-shrink: 0;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .id-photo-box {
+      width: 100%;
+      height: 100%;
+      border: 2px solid #d97706;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: #475569;
+      box-shadow: 0 3px 8px rgba(15, 44, 89, 0.16);
+    }
+    .id-photo-box img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .id-round-stamp {
+      position: absolute;
+      right: -14px;
+      bottom: -13px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(153, 27, 27, 0.78);
+      background: rgba(255, 255, 255, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.46rem;
+      font-weight: 800;
+      color: #991b1b;
+      line-height: 1.1;
+      transform: rotate(-10deg);
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .id-round-stamp.has-img { border: none; background: transparent; }
+    .id-round-stamp.has-img img { mix-blend-mode: multiply; opacity: 0.92; }
+    .id-round-stamp img { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .id-fields {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      font-size: 0.76rem;
+      line-height: 1.36;
+      padding-left: 6px;
+    }
+    .id-fields > div {
+      overflow: hidden;
+      word-break: break-word;
+    }
+    .id-fields .id-span2 { grid-column: 1 / -1; }
+    .id-fields .id-addr-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .id-fields #idAddress {
+      display: inline-block;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.25;
+    }
+    .id-fields strong { color: #0f2c59; }
+    .id-role-chip {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffedd5, #fed7aa);
+      color: #9a3412;
+      border: 1px solid #ea580c;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .id-card-foot {
+      margin: 0;
+      padding: 8px 15px;
+      background: linear-gradient(120deg, #0f2c59 0%, #1d4ed8 52%, #c2410c 100%);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+      border-top: 2px solid #fbbf24;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    .id-card-foot .id-foot-left { color: #fef08a; white-space: nowrap; }
+    .id-auth-text {
+      text-align: right;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.68rem;
+      line-height: 1.15;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      min-width: 112px;
+    }
+    .id-auth-sign-img {
+      height: 24px;
+      width: 102px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 1.5px 5px;
+      margin-bottom: 2px;
+      display: none;
+    }
+    .id-auth-text small {
+      display: block;
+      font-size: 0.58rem;
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    @media print {
+      @page { margin: 0; size: A4 portrait; }
+      body * { visibility: hidden; }
+      .print-target, .print-target * { visibility: visible; }
+      .print-target { position: fixed; left: 0; top: 0; width: 210mm; padding: 10mm; box-sizing: border-box; }
+      .print-target.id-print-mode {
+        position: fixed;
+        left: 12mm;
+        top: 12mm;
+        width: 118mm;
+        height: 74.5mm;
+        padding: 0;
+        transform: scale(0.725);
+        transform-origin: top left;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-target.id-print-mode #idCardPrintArea { padding: 0 !important; }
+      .print-target.id-print-mode .id-card-sheet {
+        width: 118mm !important;
+        min-height: 74.5mm !important;
+        max-width: 118mm !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .modal-bg { position: static; background: none; padding: 0; }
+      .modal-actions, .box { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="topbar">
+      <h1>📜 स्नेह धाम — नियुक्ति पत्र एवं ID कार्ड पोर्टल</h1>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="index.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मुख्य वेबसाइट</a>
+        <button id="logoutBtn" class="danger" style="display:none;" onclick="logoutAppt()">लॉगआउट</button>
+      </div>
+    </div>
+
+    <!-- Separate Login Section -->
+    <div id="loginSection">
+      <p style="color:#475569;margin-bottom:12px;">
+        केवल अधिकृत पदाधिकारियों के लिए — नियुक्ति पत्र पोर्टल का <strong>अलग यूज़र आईडी और पासवर्ड</strong> दर्ज करें।
+        
+      </p>
+      <div class="grid">
+        <input type="text" id="loginUser" placeholder="यूज़रनेम" autocomplete="username" />
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="पासवर्ड" autocomplete="current-password" />
+          <button type="button" class="pw-eye" id="togglePassBtn" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+        <button id="loginBtn" onclick="loginAppt()">लॉगिन करें</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainSection" style="display:none;">
+      <div class="banner">
+        <strong>'स्नेह धाम' वृद्धाश्रम एवं वरिष्ठ नागरिक सेवा सदन — संचालन समिति</strong><br />
+        <span style="color:#334155;">नियुक्ति पत्र, वैधता तिथि (Valid Till), आई कार्ड (रक्त समूह सहित), पद से हटाने (Cancel) और रिन्यूअल (Renew) की सुविधा।</span>
+      </div>
+
+      <form id="apptForm" onsubmit="submitApptForm(event)">
+        <div class="grid">
+          <div><label class="flabel">ट्रस्ट पंजीकरण सं० (लॉक)</label><input type="text" id="aRegNo" value="30/2026" readonly style="background:#f1f5f9;color:#334155;font-weight:700;cursor:not-allowed;" /></div>
+          <div><label class="flabel">पत्रांक (ऑटो-लॉक)</label><input type="text" id="aLetterNo" readonly placeholder="ऑटो बनेगा" style="background:#f1f5f9;color:#334155;font-weight:700;cursor:not-allowed;" /></div>
+          <div><label class="flabel">जारी दिनांक *</label><input type="text" id="aDate" required placeholder="DD/MM/YYYY" /></div>
+          <div><label class="flabel">वैधता तिथि (Valid Till) *</label><input type="date" id="aValidTill" required /></div>
+          <div><label class="flabel">मनोनीत पदाधिकारी का नाम *</label><input type="text" id="aName" required placeholder="पूरा नाम" /></div>
+          <div><label class="flabel">पिता / पति का नाम *</label><input type="text" id="aGuardian" required placeholder="पिता या पति का नाम" /></div>
+          <div><label class="flabel">मोबाइल नंबर (10 अंक) *</label><input type="tel" id="aMobile" required inputmode="numeric" maxlength="10" oninput="sanitizePhoneInput(this)" placeholder="10 अंकों का नंबर" /></div>
+          <div><label class="flabel">मनोनीत दायित्व / पद *</label><input type="text" id="aRole" required placeholder="अध्यक्ष / उपाध्यक्ष / सदस्य / कोषाध्यक्ष" /></div>
+          <div><label class="flabel">अधिकृत कर्ता (Authorized By)</label><select id="aAuthBy"><option value="दीपक शाक्य (प्रबंध न्यासी)">दीपक शाक्य (प्रबंध न्यासी)</option><option value="जय प्रकाश (सह-न्यासी)">जय प्रकाश (सह-न्यासी)</option></select></div>
+          <div>
+            <label class="flabel">रक्त समूह (Blood Group)</label>
+            <select id="aBloodGroup">
+              <option value="">चुनें (वैकल्पिक)</option>
+              <option value="अज्ञात / उपलब्ध नहीं">अज्ञात / उपलब्ध नहीं</option>
+              <option value="A+ve">A+ve</option>
+              <option value="A-ve">A-ve</option>
+              <option value="B+ve">B+ve</option>
+              <option value="B-ve">B-ve</option>
+              <option value="O+ve">O+ve</option>
+              <option value="O-ve">O-ve</option>
+              <option value="AB+ve">AB+ve</option>
+              <option value="AB-ve">AB-ve</option>
+            </select>
+          </div>
+          <div><label class="flabel">ड्यूटी / सेवा केंद्र</label><input type="text" id="aCenter" value="स्नेह धाम, जेपी गार्डन, छिबरामऊ" /></div>
+          <div class="full"><label class="flabel">स्थाई निवास का पता *</label><input type="text" id="aAddress" required placeholder="ग्राम/मोहल्ला, पोस्ट, जिला" /></div>
+          <div>
+            <label class="flabel">पदाधिकारी फ़ोटो (ID कार्ड हेतु)</label>
+            <input type="file" id="aPhoto" accept="image/*" style="display:none;" onchange="handleApptPhoto(this)" />
+            <input type="file" id="aCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleApptPhoto(this)" />
+            <button type="button" class="gold" style="width:100%;" onclick="openPhotoSourceChooser()">📤 फ़ोटो चुनें (गैलरी / कैमरा)</button>
+            <img id="aPhotoPreview" class="photo-preview" alt="प्रीव्यू" />
+          </div>
+        </div>
+        <button type="submit" id="aSubmitBtn" class="secondary" style="width:100%;padding:12px;font-size:0.98rem;">✅ नियुक्ति पत्र सेव करें और A4 PDF / ID कार्ड बनाएं</button>
+        <div id="apptMsg" class="msg"></div>
+      </form>
+
+      <div style="margin-top:24px;">
+        <div class="stats" id="statsBar"></div>
+        <div class="topbar" style="margin-bottom:8px;">
+          <input type="text" id="apptSearch" placeholder="🔍 पत्रांक, नाम, पद, मोबाइल या स्थिति से खोजें..." oninput="renderApptTable()" style="max-width:420px;" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="statusFilter" onchange="renderApptTable()" style="width:auto;">
+              <option value="ALL">सभी रिकॉर्ड</option>
+              <option value="Active">केवल Active</option>
+              <option value="Cancelled">केवल Cancelled</option>
+              <option value="Expired">केवल Expired</option>
+            </select>
+            <button class="secondary" onclick="loadAppts()">↻ रिफ्रेश</button>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>पत्रांक</th>
+                <th>नाम / पद</th>
+                <th>मोबाइल</th>
+                <th>वैधता (Valid Till)</th>
+                <th>स्थिति</th>
+                <th>कार्रवाई (पत्र / कार्ड / बदलें)</th>
+              </tr>
+            </thead>
+            <tbody id="apptListBody">
+              <tr><td colspan="6">लोड हो रहा है...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- De-highlighted Separate Credential Update -->
+      <details class="cred-box">
+        <summary>⚙️ नियुक्ति पोर्टल का अलग यूज़र आईडी / पासवर्ड बदलें (केवल ज़रूरत पड़ने पर खोलें)</summary>
+        <p style="font-size:0.82rem;color:#475569;margin:8px 0;">यह बदलाव केवल <code>appointment.html</code> के लॉगिन पर लागू होगा—आपके <code>admin.html</code> पासवर्ड पर इसका कोई असर नहीं पड़ेगा।</p>
+        <div class="grid">
+          <input type="text" id="newApptUser" placeholder="नया यूज़रनेम" />
+          <input type="password" id="newApptPass" placeholder="नया पासवर्ड" />
+          <button type="button" onclick="updateApptCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
+        </div>
+        <div id="credMsg" class="msg"></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- A4 Appointment Letter Print Modal -->
+  <div class="modal-bg" id="apptModal" onclick="if(event.target.id==='apptModal') this.style.display='none'">
+    <div class="modal-card">
+      <div id="apptPrintArea">
+        <div class="appt-sheet">
+          <div class="appt-head">
+            <h3>क्रियांश फाउंडेशन</h3>
+            <div class="sub">पंजीकृत जन-कल्याणकारी ट्रस्ट | पंजीकरण सं.: <span id="apOutRegNo">30/2026</span></div>
+            <div class="proj">प्रकल्प: 'स्नेह धाम' वृद्धाश्रम एवं वरिष्ठ नागरिक सेवा सदन</div>
+            <div class="badge">संचालन समिति — औपचारिक दायित्व नियुक्ति पत्र</div>
+          </div>
+
+          <div class="appt-meta-row">
+            <div><strong>कार्यालय / आश्रम परिसर:</strong> जेपी गार्डन, तालग्राम रोड, छिबरामऊ, जिला-कन्नौज (उ.प्र.)</div>
+            <div><strong>हेल्पलाइन:</strong> 9194092232</div>
+          </div>
+
+          <div class="appt-top-wrap">
+            <div class="appt-info-grid">
+              <div><strong>पत्रांक:</strong> <span id="apOutLetterNo">-</span></div>
+              <div><strong>दिनांक:</strong> <span id="apOutDate">-</span></div>
+              <div><strong>नाम:</strong> <span id="apOutName">-</span></div>
+              <div><strong>पिता / पति का नाम:</strong> <span id="apOutGuardian">-</span></div>
+              <div><strong>मनोनीत दायित्व / पद:</strong> <span id="apOutRole">-</span></div>
+              <div><strong>मोबाइल नंबर:</strong> <span id="apOutMobile">-</span></div>
+              <div><strong>वैधता तिथि:</strong> <span id="apOutValidTill">-</span></div>
+              <div><strong>स्थिति:</strong> <span id="apOutStatus">Active</span></div>
+              <div style="grid-column:1 / -1;"><strong>स्थाई निवास का पता:</strong> <span id="apOutAddress">-</span></div>
+            </div>
+            <div class="appt-photo-box">
+              <img id="apOutPhotoImg" alt="पदाधिकारी फ़ोटो" />
+              <span id="apOutPhotoPlaceholder">फ़ोटो</span>
+            </div>
+          </div>
+
+          <p style="margin:6px 0 8px;text-align:justify;font-size:0.82rem;">
+            <strong>महोदय / महोदया,</strong> आपको सूचित करते हुए अत्यंत हर्ष हो रहा है कि क्रियांश फाउंडेशन के न्यासी मंडल द्वारा आपके निष्कलंक चरित्र, सामाजिक प्रतिष्ठा और सेवा-भाव को दृष्टिगत रखते हुए 'स्नेह धाम वृद्धाश्रम' संचालन समिति में उपर्युक्त पद का दायित्व सौंपा गया है। हमारा ध्येय <strong>"मानव सेवा ही माधव सेवा"</strong> तथा <strong>"जहां हर पल मिले घर सा सुकून"</strong> को चरितार्थ करना है।
+          </p>
+
+          <div class="appt-two-col">
+            <div class="appt-col-box">
+              <h4>प्रमुख अधिकार एवं पदीय जिम्मेदारियाँ</h4>
+              <ul>
+                <li><strong>सक्रिय उपस्थिति:</strong> आश्रम की मासिक बैठकों व सेवा कार्यों में नियमित भागीदारी।</li>
+                <li><strong>बुजुर्गों की देखभाल:</strong> भोजन, स्वास्थ्य, स्वच्छता, आवास व भावनात्मक संबल की निगरानी।</li>
+                <li><strong>सहयोग व समन्वय:</strong> अन्य पदाधिकारियों व कार्यकर्ताओं से मधुर समन्वय।</li>
+                <li><strong>पारदर्शिता:</strong> कार्य का वास्तविक रिकॉर्ड व प्रगति रिपोर्ट न्यासी मंडल को देना।</li>
+                <li><strong>अनुशासन पालन:</strong> परिसर में आध्यात्मिक, शांतिमय व मर्यादित वातावरण बनाए रखना।</li>
+              </ul>
+            </div>
+            <div class="appt-col-box warn">
+              <h4>! सख्त चेतावनियाँ व आचार संहिता</h4>
+              <ul>
+                <li><strong>नकद चंदा पूर्णतः वर्जित:</strong> सहयोग केवल ट्रस्ट के बैंक खाते या अधिकृत रसीद द्वारा ही होगा।</li>
+                <li><strong>दुरुपयोग वर्जित:</strong> संस्था के नाम या पद का निजी/व्यापारिक/राजनीतिक उपयोग निषिद्ध है।</li>
+                <li><strong>दुर्व्यवहार पर शून्य सहनशीलता:</strong> शिकायत प्रमाणित होने पर तत्काल निष्कासन।</li>
+                <li><strong>ट्रस्ट की सर्वोच्चता:</strong> संपत्ति व बैंक संचालन मुख्य न्यासियों के पास सुरक्षित रहेगा।</li>
+                <li><strong>गोपनीयता:</strong> वृद्धजनों की निजी जानकारी बिना अनुमति सार्वजनिक करना वर्जित है।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="appt-oath">
+            <strong>शपथ एवं स्वीकृति घोषणा:</strong> "मैं सत्यनिष्ठा से प्रतिज्ञा करता/करती हूँ कि मैं क्रियांश फाउंडेशन के उप-नियमों व आचार संहिता का पूर्ण निष्ठा से पालन करूँगा/करूँगी। नियमों के उल्लंघन पर मेरा मनोनयन रद्द किए जाने का ट्रस्ट को पूर्ण अधिकार होगा।"
+          </div>
+
+          <div class="appt-signs">
+            <div><div class="appt-sign-line"><strong>स्वीकृतिकर्ता के हस्ताक्षर</strong><br/>मनोनीत पदाधिकारी</div></div>
+            <div><div class="appt-sign-line"><strong>जयप्रकाश</strong><br/>सह-न्यासी (8090738083)<br/>क्रियांश फाउंडेशन</div></div>
+            <div><div class="appt-sign-line"><strong>दीपक शाक्य</strong><br/>प्रबंध न्यासी (8181815802)<br/>क्रियांश फाउंडेशन</div></div>
+          </div>
+
+          <div class="appt-foot">
+            <div>क्रियांश फाउंडेशन (पंजीकृत जन-कल्याणकारी ट्रस्ट) — स्नेह धाम वृद्धाश्रम</div>
+            <div>गोपनीय एवं अधिकृत दस्तावेज | पृष्ठ 1 का 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary" onclick="printTarget('apptPrintArea', false)">📄 प्रिंट फॉर्म / PDF</button>
+        <button class="gold" onclick="openIdCardFromCurrent()">🪪 आई कार्ड देखें / डाउनलोड</button>
+        <button class="danger" onclick="document.getElementById('apptModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ID Card Modal -->
+  <div class="modal-bg" id="idCardModal" onclick="if(event.target.id==='idCardModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:600px;text-align:center;">
+      <h2>🪪 स्नेह धाम — पदाधिकारी पहचान पत्र (ID Card)</h2>
+      <div id="idCardPrintArea" style="padding:10px 0;">
+        <div class="id-card-sheet">
+          <div class="id-ribbon"></div>
+          <div class="id-watermark" id="idWatermark">CANCELLED</div>
+          <div class="id-card-head">
+            <div>
+              <h3>क्रियांश फाउंडेशन</h3>
+              <span>स्नेह धाम संचालन समिति • पहचान पत्र</span>
+            </div>
+            <div style="font-size:0.68rem;font-weight:800;color:#fde68a;text-align:right;line-height:1.25;">
+              <div id="idCardNoLabel">ID: -</div>
+              <div id="idValidLabel" style="color:#86efac;">वैध: -</div>
+            </div>
+          </div>
+          <div class="id-card-body">
+            <div class="id-photo-wrap">
+              <div class="id-photo-box">
+                <img id="idCardPhotoImg" alt="फ़ोटो" />
+                <span id="idCardPhotoPlaceholder">फ़ोटो</span>
+              </div>
+              <div class="id-round-stamp" id="idRoundStamp">
+                <img id="idRoundStampImg" alt="मोहर" />
+                <span id="idRoundStampText">क्रियांश<br/>मोहर</span>
+              </div>
+            </div>
+            <div class="id-fields">
+              <div class="id-span2"><strong>नाम:</strong> <span id="idName" style="font-size:0.86rem;font-weight:800;color:#9a3412;">-</span></div>
+              <div class="id-span2"><strong>पद:</strong> <span class="id-role-chip" id="idRole">-</span></div>
+              <div><strong>पत्रांक:</strong> <span id="idLetterNo">-</span></div>
+              <div><strong>मोबाइल:</strong> <span id="idMobile">-</span></div>
+              <div><strong>रक्त समूह:</strong> <span id="idBlood">-</span></div>
+              <div><strong>केंद्र:</strong> <span id="idCenter">-</span></div>
+              <div class="id-span2 id-addr-row"><strong>पता:</strong> <span id="idAddress">-</span></div>
+            </div>
+          </div>
+          <div class="id-card-foot">
+            <div class="id-foot-left">पंजी० सं०: 30/2026 &nbsp;|&nbsp; हेल्पलाइन: 9194092232</div>
+            <div class="id-auth-text">
+              <img id="idAuthSignImg" class="id-auth-sign-img" alt="हस्ताक्षर" />
+              अधिकृत हस्ताक्षर / मोहर
+              <small id="idAuthByLabel">दीपक शाक्य (प्रबंध न्यासी)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="secondary" onclick="printTarget('idCardPrintArea', true)">🪪 आई कार्ड डाउनलोड / प्रिंट</button>
+        <button class="danger" onclick="document.getElementById('idCardModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Modal -->
+  <div class="modal-bg" id="cancelModal" onclick="if(event.target.id==='cancelModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:460px;">
+      <h2>🚫 पद से हटाएं / कैंसिल करें</h2>
+      <p style="font-size:0.88rem;color:#475569;margin:0 0 10px;">रिकॉर्ड डिलीट नहीं होगा, केवल स्थिति <strong>Cancelled</strong> हो जाएगी और आई कार्ड पर रद्द का निशान आ जाएगा।</p>
+      <label class="flabel">रद्द करने का कारण *</label>
+      <input type="text" id="cancelReasonInput" placeholder="जैसे स्वैच्छिक इस्तीफ़ा / नियम उल्लंघन / अवधि समाप्त" />
+      <div class="modal-actions">
+        <button class="danger" onclick="confirmCancelAppt()">🚫 कैंसिल कन्फ़र्म करें</button>
+        <button class="slate" onclick="document.getElementById('cancelModal').style.display='none'">वापस जाएं</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Renew Modal -->
+  <div class="modal-bg" id="renewModal" onclick="if(event.target.id==='renewModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:460px;">
+      <h2>🔄 नियुक्ति रिन्यू करें</h2>
+      <p style="font-size:0.88rem;color:#475569;margin:0 0 10px;">नई वैधता तिथि चुनकर इस पदाधिकारी को फिर से <strong>Active</strong> करें।</p>
+      <label class="flabel">नई वैधता तिथि (Valid Till) *</label>
+      <input type="date" id="renewValidTillInput" />
+      <div class="modal-actions">
+        <button class="secondary" onclick="confirmRenewAppt()">✅ रिन्यू करें</button>
+        <button class="slate" onclick="document.getElementById('renewModal').style.display='none'">वापस जाएं</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Photo Source Chooser Modal (Gallery/File vs Camera) -->
+  <div class="modal-bg" id="photoSourceModal" onclick="if(event.target.id==='photoSourceModal') this.style.display='none'">
+    <div class="modal-card" style="max-width:400px;text-align:center;">
+      <h2 style="margin-bottom:8px;font-size:1.12rem;">📤 पदाधिकारी फ़ोटो अपलोड</h2>
+      <p style="color:#475569;font-size:0.9rem;margin:0 0 14px;">फ़ोटो कहाँ से लेनी है, चुनें:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" onclick="pickFromGallery()">🖼️ गैलरी / फ़ाइल से चुनें</button>
+        <button type="button" class="secondary" onclick="pickFromCamera()">📷 कैमरा से खींचें</button>
+        <button type="button" class="danger" onclick="document.getElementById('photoSourceModal').style.display='none'">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DRIVE_ROUND_STAMP_URL = "https://drive.google.com/thumbnail?id=1Zue43jFweYqMWe2kajsbO6Sx6aTB46v6&sz=w400";
+    const DRIVE_SIGN_DEEPAK_URL = "https://drive.google.com/thumbnail?id=15GqIegWVZ_vML9qfa7HuV9YF-yjrtlj8&sz=w400";
+    const DRIVE_SIGN_JAIPRAKASH_URL = "https://drive.google.com/thumbnail?id=10kOZ45LkFpgwBXx3zaHmo9wiUOr4qnrD&sz=w400";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    const LOCAL_CREDS_KEY = "kf_appt_local_creds_v1";
+    const LOCAL_DATA_KEY = "kf_appt_local_data_v1";
+
+    let creds = { username: "", password: "" };
+    let currentAppts = [];
+    let selectedAppt = null;
+    let draftPhoto = "";
+    let usingLocalFallback = false;
+
+    function getLocalCreds() {
+      return JSON.parse(localStorage.getItem(LOCAL_CREDS_KEY) || '{"username":"appt","password":"1234"}');
+    }
+    function saveLocalCreds(c) {
+      localStorage.setItem(LOCAL_CREDS_KEY, JSON.stringify(c));
+    }
+    function getLocalAppts() {
+      return JSON.parse(localStorage.getItem(LOCAL_DATA_KEY) || "[]");
+    }
+    function saveLocalAppts(list) {
+      localStorage.setItem(LOCAL_DATA_KEY, JSON.stringify(list));
+    }
+
+    function showMsg(id, text, ok) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = "block";
+      el.style.background = ok ? "#dcfce7" : "#fee2e2";
+      el.style.color = ok ? "#166534" : "#991b1b";
+      el.textContent = text;
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById("loginPass");
+      const btn = document.getElementById("togglePassBtn");
+      const hidden = inp.type === "password";
+      inp.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "🙈" : "👁️";
+    }
+
+    function sanitizePhoneInput(el) {
+      el.value = String(el.value || "").replace(/\D/g, "").slice(0, 10);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function getDefaultValidTill() {
+      const d = new Date();
+      d.setFullYear(d.getFullYear() + 1);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function computeStatus(a) {
+      if (a.status === "Cancelled") return "Cancelled";
+      if (a.validTill) {
+        const today = new Date().toISOString().slice(0, 10);
+        if (a.validTill < today) return "Expired";
+      }
+      return "Active";
+    }
+
+    function formatDateDisplay(iso) {
+      if (!iso || !iso.includes("-")) return iso || "-";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+
+    function openPhotoSourceChooser() {
+      document.getElementById("photoSourceModal").style.display = "flex";
+    }
+    function pickFromGallery() {
+      document.getElementById("photoSourceModal").style.display = "none";
+      const inp = document.getElementById("aPhoto");
+      if (inp) inp.click();
+    }
+    function pickFromCamera() {
+      document.getElementById("photoSourceModal").style.display = "none";
+      const inp = document.getElementById("aCameraInput") || document.getElementById("aPhoto");
+      if (inp) inp.click();
+    }
+
+    function handleApptPhoto(input) {
+      const f = input.files && input.files[0];
+      const prev = document.getElementById("aPhotoPreview");
+      draftPhoto = "";
+      prev.style.display = "none";
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 360;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          draftPhoto = c.toDataURL("image/jpeg", 0.75);
+          prev.src = draftPhoto;
+          prev.style.display = "block";
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function callApi(payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          redirect: "follow",
+          signal: controller.signal,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        return JSON.parse(text);
+      } catch (e) {
+        return { ok: false, networkError: true, error: e.message };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loginAppt() {
+      const u = document.getElementById("loginUser").value.trim();
+      const p = document.getElementById("loginPass").value.trim();
+      if (!u || !p) return showMsg("loginMsg", "यूज़रनेम और पासवर्ड दोनों भरें।", false);
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "जांच हो रही है...";
+
+      const data = await callApi({ action: "apptLogin", username: u, password: p });
+      btn.disabled = false;
+      btn.textContent = "लॉगिन करें";
+
+      if (data.ok) {
+        usingLocalFallback = false;
+        creds = { username: u, password: p };
+      } else {
+        const local = getLocalCreds();
+        if (u === local.username && p === local.password) {
+          usingLocalFallback = true;
+          creds = { username: u, password: p };
+        } else {
+          return showMsg("loginMsg", data.error || "गलत यूज़रनेम या पासवर्ड।", false);
+        }
+      }
+
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("mainSection").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+      document.getElementById("aDate").value = new Date().toLocaleDateString("hi-IN");
+      document.getElementById("aValidTill").value = getDefaultValidTill();
+      loadAppts();
+    }
+
+    function logoutAppt() {
+      creds = { username: "", password: "" };
+      currentAppts = [];
+      document.getElementById("mainSection").style.display = "none";
+      document.getElementById("logoutBtn").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+      document.getElementById("loginPass").value = "";
+    }
+
+    async function loadAppts() {
+      const tbody = document.getElementById("apptListBody");
+      tbody.innerHTML = '<tr><td colspan="6">लोड हो रहा है...</td></tr>';
+
+      if (!usingLocalFallback) {
+        const data = await callApi({ action: "getAppointmentLetters", username: creds.username, password: creds.password });
+        if (data.ok && Array.isArray(data.letters)) {
+          currentAppts = data.letters.slice().reverse();
+          saveLocalAppts(currentAppts);
+          renderApptTable();
+          const lnEl = document.getElementById("aLetterNo"); if (lnEl) lnEl.value = nextLetterNo();
+          return;
+        }
+      }
+      currentAppts = getLocalAppts();
+      renderApptTable();
+      const lnEl = document.getElementById("aLetterNo"); if (lnEl) lnEl.value = nextLetterNo();
+    }
+
+    function renderApptTable() {
+      const q = (document.getElementById("apptSearch").value || "").trim().toLowerCase();
+      const filterStatus = document.getElementById("statusFilter").value;
+      const tbody = document.getElementById("apptListBody");
+
+      let activeCount = 0, cancelCount = 0, expCount = 0;
+      currentAppts.forEach(a => {
+        const st = computeStatus(a);
+        if (st === "Active") activeCount++;
+        else if (st === "Cancelled") cancelCount++;
+        else expCount++;
+      });
+      document.getElementById("statsBar").innerHTML =
+        `<span class="stat-pill pill-active">Active: ${activeCount}</span>` +
+        `<span class="stat-pill pill-cancel">Cancelled: ${cancelCount}</span>` +
+        `<span class="stat-pill pill-exp">Expired: ${expCount}</span>`;
+
+      const filtered = currentAppts.filter(a => {
+        const st = computeStatus(a);
+        if (filterStatus !== "ALL" && st !== filterStatus) return false;
+        return (
+          String(a.letterNo || "").toLowerCase().includes(q) ||
+          String(a.name || "").toLowerCase().includes(q) ||
+          String(a.role || "").toLowerCase().includes(q) ||
+          String(a.mobile || "").toLowerCase().includes(q) ||
+          st.toLowerCase().includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6">कोई रिकॉर्ड नहीं मिला।</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(a => {
+        const st = computeStatus(a);
+        const stClass = st === "Active" ? "st-active" : (st === "Cancelled" ? "st-cancelled" : "st-expired");
+        const rowClass = st === "Cancelled" ? "row-cancelled" : "";
+        const toggleBtn = st === "Active"
+          ? `<button class="danger" onclick="openCancelModal('${escapeHtml(a.letterNo)}')">🚫 हटाएं</button>`
+          : `<button class="secondary" style="padding:6px 10px;font-size:0.82rem;" onclick="openRenewModal('${escapeHtml(a.letterNo)}')">🔄 रिन्यू</button>`;
+        return `
+          <tr class="${rowClass}">
+            <td><strong>${escapeHtml(a.letterNo)}</strong></td>
+            <td><strong>${escapeHtml(a.name)}</strong><div style="font-size:0.78rem;color:#475569;">${escapeHtml(a.role)}</div></td>
+            <td>${escapeHtml(a.mobile)}</td>
+            <td>${formatDateDisplay(a.validTill)}</td>
+            <td><span class="badge-status ${stClass}">${st}</span>${a.cancelReason ? `<div style="font-size:0.72rem;color:#991b1b;">${escapeHtml(a.cancelReason)}</div>` : ""}</td>
+            <td style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button class="gold" onclick="openApptByNo('${escapeHtml(a.letterNo)}')">📄 पत्र</button>
+              <button class="secondary" style="padding:6px 10px;font-size:0.82rem;" onclick="openIdCardByNo('${escapeHtml(a.letterNo)}')">🪪 कार्ड</button>
+              ${toggleBtn}
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    function nextLetterNo() {
+      const y = new Date().getFullYear();
+      let max = 0;
+      currentAppts.forEach(a => {
+        const m = String(a.letterNo || "").match(/(\d+)$/);
+        if (m) max = Math.max(max, parseInt(m[1], 10));
+      });
+      return `KF/SD/${y}/${String(max + 1).padStart(3, "0")}`;
+    }
+
+    async function submitApptForm(e) {
+      e.preventDefault();
+      const mobile = document.getElementById("aMobile").value.trim();
+      if (mobile.length !== 10) return showMsg("apptMsg", "कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।", false);
+
+      const letterNo = document.getElementById("aLetterNo").value.trim() || nextLetterNo();
+      const record = {
+        regNo: document.getElementById("aRegNo").value.trim() || "30/2026",
+        letterNo,
+        date: document.getElementById("aDate").value.trim() || new Date().toLocaleDateString("hi-IN"),
+        validTill: document.getElementById("aValidTill").value,
+        name: document.getElementById("aName").value.trim(),
+        guardian: document.getElementById("aGuardian").value.trim(),
+        mobile,
+        role: document.getElementById("aRole").value.trim(),
+        bloodGroup: document.getElementById("aBloodGroup").value,
+        center: document.getElementById("aCenter").value.trim() || "स्नेह धाम, छिबरामऊ",
+        address: document.getElementById("aAddress").value.trim(),
+        authorizedBy: document.getElementById("aAuthBy").value,
+        photo: draftPhoto || "",
+        cardNo: "AC-" + letterNo.replace(/[^A-Za-z0-9]/g, "").slice(-6),
+        status: "Active",
+        cancelReason: "",
+        renewedCount: 0
+      };
+
+      const btn = document.getElementById("aSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "सेव हो रहा है...";
+
+      if (!usingLocalFallback) {
+        const res = await callApi({ action: "saveAppointmentLetter", username: creds.username, password: creds.password, data: record });
+        if (res.ok && res.letterNo) record.letterNo = res.letterNo;
+      }
+
+      btn.disabled = false;
+      btn.textContent = "✅ नियुक्ति पत्र सेव करें और A4 PDF / ID कार्ड बनाएं";
+
+      currentAppts.unshift(record);
+      saveLocalAppts(currentAppts);
+      renderApptTable();
+
+      showMsg("apptMsg", `नियुक्ति पत्र (${record.letterNo}) सेव हो गया।`, true);
+      document.getElementById("apptForm").reset();
+      document.getElementById("aRegNo").value = "30/2026";
+      document.getElementById("aDate").value = new Date().toLocaleDateString("hi-IN");
+      document.getElementById("aValidTill").value = getDefaultValidTill();
+      document.getElementById("aCenter").value = "स्नेह धाम, जेपी गार्डन, छिबरामऊ";
+      document.getElementById("aLetterNo").value = nextLetterNo();
+      draftPhoto = "";
+      document.getElementById("aPhotoPreview").style.display = "none";
+
+      openApptModal(record);
+    }
+
+    function openApptByNo(letterNo) {
+      const a = currentAppts.find(x => x.letterNo === letterNo);
+      if (a) openApptModal(a);
+    }
+
+    function openApptModal(a) {
+      selectedAppt = a;
+      document.getElementById("apOutRegNo").textContent = a.regNo || "30/2026";
+      document.getElementById("apOutLetterNo").textContent = a.letterNo || "-";
+      document.getElementById("apOutDate").textContent = a.date || "-";
+      document.getElementById("apOutName").textContent = a.name || "-";
+      document.getElementById("apOutGuardian").textContent = a.guardian || "-";
+      document.getElementById("apOutRole").textContent = a.role || "-";
+      document.getElementById("apOutMobile").textContent = a.mobile || "-";
+      document.getElementById("apOutValidTill").textContent = formatDateDisplay(a.validTill);
+      document.getElementById("apOutStatus").textContent = computeStatus(a);
+      document.getElementById("apOutAddress").textContent = a.address || "-";
+      const apImg = document.getElementById("apOutPhotoImg");
+      const apPh = document.getElementById("apOutPhotoPlaceholder");
+      if (a.photo) {
+        apImg.src = a.photo;
+        apImg.style.display = "block";
+        apPh.style.display = "none";
+      } else {
+        apImg.style.display = "none";
+        apPh.style.display = "block";
+      }
+      document.getElementById("apptModal").style.display = "flex";
+    }
+
+    function openIdCardFromCurrent() {
+      if (selectedAppt) openIdCardByNo(selectedAppt.letterNo);
+    }
+
+    function openIdCardByNo(letterNo) {
+      const a = currentAppts.find(x => x.letterNo === letterNo);
+      if (!a) return;
+      selectedAppt = a;
+      const st = computeStatus(a);
+      document.getElementById("idCardNoLabel").textContent = "ID: " + (a.cardNo || a.letterNo);
+      document.getElementById("idValidLabel").textContent = "वैध: " + formatDateDisplay(a.validTill);
+      document.getElementById("idName").textContent = a.name || "-";
+      document.getElementById("idRole").textContent = a.role || "-";
+      document.getElementById("idLetterNo").textContent = a.letterNo || "-";
+      document.getElementById("idMobile").textContent = a.mobile || "-";
+      document.getElementById("idBlood").textContent = (a.bloodGroup && a.bloodGroup !== "अज्ञात / उपलब्ध नहीं") ? a.bloodGroup : "उपलब्ध नहीं";
+      document.getElementById("idAddress").textContent = a.address || "-";
+      document.getElementById("idCenter").textContent = a.center || "स्नेह धाम, छिबरामऊ";
+      const authLabel = a.authorizedBy || "दीपक शाक्य (प्रबंध न्यासी)";
+      document.getElementById("idAuthByLabel").textContent = authLabel;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || DRIVE_ROUND_STAMP_URL;
+      const sWrap = document.getElementById("idRoundStamp");
+      const sImg = document.getElementById("idRoundStampImg");
+      const sTxt = document.getElementById("idRoundStampText");
+      if (stampUrl) {
+        sImg.src = stampUrl;
+        sImg.style.display = "block";
+        sTxt.style.display = "none";
+        sWrap.classList.add("has-img");
+      } else {
+        sImg.style.display = "none";
+        sTxt.style.display = "block";
+        sWrap.classList.remove("has-img");
+      }
+      const sigImg = document.getElementById("idAuthSignImg");
+      const chosenSign = authLabel.includes("जय प्रकाश") ? DRIVE_SIGN_JAIPRAKASH_URL : DRIVE_SIGN_DEEPAK_URL;
+      if (sigImg && chosenSign) {
+        sigImg.src = chosenSign;
+        sigImg.style.display = "block";
+      } else if (sigImg) {
+        sigImg.style.display = "none";
+      }
+
+      const wm = document.getElementById("idWatermark");
+      if (st === "Cancelled" || st === "Expired") {
+        wm.textContent = st === "Cancelled" ? "CANCELLED" : "EXPIRED";
+        wm.style.display = "flex";
+      } else {
+        wm.style.display = "none";
+      }
+
+      const img = document.getElementById("idCardPhotoImg");
+      const ph = document.getElementById("idCardPhotoPlaceholder");
+      if (a.photo) {
+        img.src = a.photo;
+        img.style.display = "block";
+        ph.style.display = "none";
+      } else {
+        img.style.display = "none";
+        ph.style.display = "block";
+      }
+      document.getElementById("idCardModal").style.display = "flex";
+    }
+
+    function openCancelModal(letterNo) {
+      selectedAppt = currentAppts.find(x => x.letterNo === letterNo);
+      if (!selectedAppt) return;
+      document.getElementById("cancelReasonInput").value = "";
+      document.getElementById("cancelModal").style.display = "flex";
+    }
+
+    async function confirmCancelAppt() {
+      if (!selectedAppt) return;
+      const reason = document.getElementById("cancelReasonInput").value.trim() || "प्रशासनिक निर्णय";
+      selectedAppt.status = "Cancelled";
+      selectedAppt.cancelReason = reason;
+      selectedAppt.cancelledAt = new Date().toLocaleDateString("hi-IN");
+      if (!usingLocalFallback) {
+        await callApi({
+          action: "updateAppointmentStatus",
+          username: creds.username,
+          password: creds.password,
+          letterNo: selectedAppt.letterNo,
+          status: "Cancelled",
+          cancelReason: reason
+        });
+      }
+      saveLocalAppts(currentAppts);
+      document.getElementById("cancelModal").style.display = "none";
+      renderApptTable();
+    }
+
+    function openRenewModal(letterNo) {
+      selectedAppt = currentAppts.find(x => x.letterNo === letterNo);
+      if (!selectedAppt) return;
+      document.getElementById("renewValidTillInput").value = getDefaultValidTill();
+      document.getElementById("renewModal").style.display = "flex";
+    }
+
+    async function confirmRenewAppt() {
+      if (!selectedAppt) return;
+      const newDate = document.getElementById("renewValidTillInput").value;
+      if (!newDate) return;
+      selectedAppt.status = "Active";
+      selectedAppt.validTill = newDate;
+      selectedAppt.cancelReason = "";
+      selectedAppt.renewedCount = (selectedAppt.renewedCount || 0) + 1;
+      selectedAppt.lastRenewedAt = new Date().toLocaleDateString("hi-IN");
+      if (!usingLocalFallback) {
+        await callApi({
+          action: "updateAppointmentStatus",
+          username: creds.username,
+          password: creds.password,
+          letterNo: selectedAppt.letterNo,
+          status: "Active",
+          validTill: newDate
+        });
+      }
+      saveLocalAppts(currentAppts);
+      document.getElementById("renewModal").style.display = "none";
+      renderApptTable();
+    }
+
+    async function updateApptCredentials() {
+      const newUsername = document.getElementById("newApptUser").value.trim();
+      const newPassword = document.getElementById("newApptPass").value.trim();
+      if (!newUsername || !newPassword) return showMsg("credMsg", "नया यूज़रनेम और पासवर्ड दोनों भरें।", false);
+      saveLocalCreds({ username: newUsername, password: newPassword });
+      if (!usingLocalFallback) {
+        await callApi({
+          action: "updateApptCredentials",
+          username: creds.username,
+          password: creds.password,
+          newUsername,
+          newPassword
+        });
+      }
+      creds = { username: newUsername, password: newPassword };
+      showMsg("credMsg", "नियुक्ति पोर्टल का नया यूज़रनेम व पासवर्ड अपडेट हो गया।", true);
+    }
+
+    function printTarget(elementId, isIdCard) {
+      document.querySelectorAll(".print-target").forEach(el => el.classList.remove("print-target", "id-print-mode"));
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.classList.add("print-target");
+      if (isIdCard) el.classList.add("id-print-mode");
+      window.print();
+      setTimeout(() => {
+        el.classList.remove("print-target", "id-print-mode");
+      }, 800);
+    }
+  </script>
+</body>
+</html>

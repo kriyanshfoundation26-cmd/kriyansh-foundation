@@ -1,0 +1,26 @@
+{
+  "name": "Kriyansh Foundation - क्रियांश फाउंडेशन",
+  "short_name": "Kriyansh NGO",
+  "description": "क्रियांश फाउंडेशन (पंजीकृत पब्लिक चैरिटेबल ट्रस्ट) - सेवा • शिक्षा • संवर्धन | स्नेह धाम एवं प्रथम सामूहिक कन्या विवाह समारोह 2027",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f2c59",
+  "lang": "hi-IN",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
