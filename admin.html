@@ -187,7 +187,6 @@
           <input type="password" id="newPass" placeholder="नया पासवर्ड" />
           <button onclick="updateCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
         </div>
-        <div id="credMsg" class="msg"></div>
       </details>
     </div>
   </div>
@@ -346,7 +345,7 @@
     async function updateCredentials() {
       const newUsername = document.getElementById('newUser').value.trim();
       const newPassword = document.getElementById('newPass').value.trim();
-      if (!newUsername || !newPassword) return showMsg('credMsg', 'नया यूज़रनेम और पासवर्ड दोनों भरें।', false);
+      if (!newUsername || !newPassword) return showMsg('loginMsg', 'नया यूज़रनेम और पासवर्ड दोनों भरें।', false);
 
       const data = await callApi({
         action: 'updateCredentials',
@@ -355,12 +354,12 @@
         newUsername,
         newPassword
       });
-      if (!data || !data.ok) return showMsg('credMsg', (data && data.error) || 'अपडेट नहीं हो सका', false);
+      if (!data || !data.ok) return showMsg('loginMsg', (data && data.error) || 'अपडेट नहीं हो सका', false);
 
       creds.username = newUsername;
       creds.password = newPassword;
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-      showMsg('credMsg', 'नया यूज़रनेम और पासवर्ड Google Sheet में सेव हो गया।', true);
+      showMsg('loginMsg', 'नया यूज़रनेम और पासवर्ड Google Sheet में सेव हो गया।', true);
     }
 
     document.getElementById('loginPass').addEventListener('keydown', function(e) {
