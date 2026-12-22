@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>विवाह पंजीकरण (2027) | क्रियांश फाउंडेशन</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --primary:#0f2c59; --secondary:#15803d; --accent:#d97706; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { font-family:'Noto Sans Devanagari',sans-serif; background:#f1f5f9; color:#0f172a; padding:18px; margin:0; }
+    .box { max-width:1020px; margin:0 auto; background:#fff; border-radius:14px; padding:24px; box-shadow:0 8px 24px rgba(15,44,89,0.08); }
+    h1, h2 { color:var(--primary); margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:14px; }
+    label.flabel { display:block; font-size:0.86rem; font-weight:600; margin-bottom:4px; color:#1e293b; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; font-size:0.94rem; background:#fff; color:#0f172a; }
+    textarea { resize:vertical; min-height:58px; }
+    .full { grid-column:1 / -1; }
+    .pw-wrap { position:relative; display:flex; align-items:center; }
+    .pw-wrap input { padding-right:44px; }
+    .pw-eye { position:absolute; right:8px; background:transparent; color:#334155; padding:4px 8px; font-size:1.05rem; line-height:1; border-radius:6px; border:none; cursor:pointer; }
+    .pw-eye:hover { background:#e2e8f0; }
+    button { background:var(--primary); color:#fff; border:none; padding:11px 18px; border-radius:8px; font-family:inherit; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:0.65; cursor:not-allowed; }
+    button.danger { background:#b91c1c; padding:6px 12px; font-size:0.84rem; }
+    button.secondary { background:var(--secondary); }
+    button.gold { background:#f59e0b; color:#0f172a; padding:6px 12px; font-size:0.84rem; }
+    .msg { margin-top:10px; padding:10px 12px; border-radius:8px; display:none; font-size:0.92rem; font-weight:600; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; min-width:640px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:0.9rem; }
+    thead { background:var(--primary); color:#fff; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .tab-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:10px 0 14px; padding:10px 14px; background:#fffbeb; border:1px solid #f59e0b; border-radius:10px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0; }
+    .tab-btn { background:#fef3c7; color:#78350f; border:1px solid #f59e0b; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.9rem; }
+    .tab-btn.active { background:#b45309; color:#fff; border-color:#b45309; }
+    #tabVivah, #tabVivahList { background:#fffbeb; border:1.5px solid #f59e0b; border-radius:12px; padding:16px; }
+
+    .vivah-banner { background:#fff; border:1px solid #f59e0b; border-radius:10px; padding:12px 16px; margin-bottom:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .fee-pill { display:inline-block; background:#fef3c7; color:#92400e; border:1px solid #f59e0b; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.86rem; margin-right:6px; }
+    .vsec-title { background:#e2e8f0; color:var(--primary); padding:7px 12px; border-radius:8px; font-size:0.98rem; font-weight:700; margin:14px 0 10px; }
+    .photo-preview { width:84px; height:102px; object-fit:cover; border:1.5px solid #0f2c59; border-radius:6px; display:none; margin-top:6px; }
+    .docs-list { display:flex; flex-wrap:wrap; gap:14px; padding:6px 0; font-size:0.9rem; }
+    .docs-list label { display:flex; align-items:center; gap:6px; font-weight:600; cursor:pointer; }
+    .docs-list input { width:auto; }
+
+    /* Vivah Slip Modal (Pure Black & White) */
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.68); display:none; align-items:center; justify-content:center; padding:16px; z-index:3000; overflow-y:auto; }
+    .modal-card { background:#fff; width:100%; max-width:920px; border-radius:14px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,0.3); max-height:94vh; overflow-y:auto; }
+    .receipt-sheet { border:2.5px double #000; border-radius:8px; padding:14px 18px; background:#fff; color:#000; }
+    .receipt-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1.5px solid #000; padding-bottom:10px; margin-bottom:10px; }
+    .receipt-brand { flex:1; min-width:0; }
+    .receipt-title { color:#000; font-size:1.35rem; font-weight:800; margin:0; }
+    .receipt-sub { color:#000; font-size:0.84rem; font-weight:700; margin-top:2px; }
+    .receipt-contact { font-size:0.8rem; color:#000; margin-top:4px; line-height:1.45; }
+    .receipt-meta { text-align:right; font-size:0.84rem; color:#000; white-space:nowrap; flex-shrink:0; background:#fff; border:1px solid #000; border-radius:6px; padding:6px 10px; }
+    .receipt-meta div { white-space:nowrap; line-height:1.45; }
+    .receipt-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:0.9rem; margin-bottom:10px; color:#000; }
+    .receipt-foot { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:10px; padding-top:8px; border-top:1px dashed #000; font-size:0.8rem; color:#000; }
+    .modal-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; justify-content:flex-end; }
+    .slip-card { border:1px solid #000; border-radius:6px; padding:10px 12px; }
+    .slip-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+    .slip-card h4 { margin:0 0 6px; font-size:0.95rem; text-decoration:underline; }
+    .slip-photo { width:72px; height:88px; object-fit:cover; border:1px solid #000; border-radius:4px; flex-shrink:0; }
+
+    @media print {
+      @page { margin: 0; size: A4 portrait; }
+      body * { visibility:hidden; }
+      .print-active, .print-active * { visibility:visible; }
+      .print-active { position:fixed; left:0; top:0; width:210mm; padding:8mm 10mm; box-sizing:border-box; }
+      .receipt-sheet { border:2px double #000; border-radius:6px; padding:12px 16px; background:#fff !important; color:#000 !important; page-break-inside:avoid; }
+      .modal-bg { position:static; background:none; padding:0; }
+      .modal-actions, .box { display:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="topbar">
+      <h1>💍 विवाह पंजीकरण (2027) — क्रियांश फाउंडेशन</h1>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <a href="admin.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मास्टर डैशबोर्ड</a>
+        <a href="index.html" style="color:#15803d;font-weight:700;text-decoration:none;">मुख्य वेबसाइट</a>
+        <button id="logoutBtn" class="danger" style="display:none;" onclick="logoutAdmin()">लॉगआउट</button>
+      </div>
+    </div>
+
+    <div id="loginSection">
+      <p style="color:#475569;margin-bottom:12px;">केवल अधिकृत एडमिन के लिए — कृपया अपना यूज़रनेम और पासवर्ड दर्ज करें।</p>
+      <div class="grid">
+        <input type="text" id="loginUser" placeholder="यूज़रनेम" autocomplete="username" />
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="पासवर्ड" autocomplete="current-password" />
+          <button type="button" class="pw-eye" id="togglePassBtn" aria-label="पासवर्ड देखें या छुपाएं" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+        <button id="loginBtn" onclick="loginAdmin()">लॉगिन करें</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <div id="dashboardSection" style="display:none;">
+      <div class="tab-bar">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabVivahBtn" onclick="switchTab('vivah')">💍 नया विवाह पंजीकरण (2027)</button>
+          <button class="tab-btn" id="tabVivahListBtn" onclick="switchTab('vivahList')">📂 सेव विवाह सूची / पावती</button>
+        </div>
+        <button class="secondary" onclick="loadAdminVivahList()">↻ रिफ्रेश</button>
+      </div>
+
+      <!-- TAB 1: VIVAH REGISTRATION -->
+      <div id="tabVivah">
+        <div class="vivah-banner">
+          <div>
+            <strong style="color:#0f2c59;font-size:1.1rem;">💍 प्रथम सामूहिक कन्या विवाह पंजीकरण — 25 फरवरी 2027</strong>
+            <div style="margin-top:4px;">
+              <span class="fee-pill">वर शुल्क: ₹5,100</span>
+              <span class="fee-pill">वधू शुल्क: ₹2,100</span>
+              <span class="fee-pill">कुल शुल्क: ₹7,200</span>
+            </div>
+          </div>
+          <div style="font-size:0.84rem;color:#334155;">जे०पी० गार्डन परिसर, तालग्राम रोड, छिबरामऊ</div>
+        </div>
+
+        <form id="vivahForm" onsubmit="submitVivahForm(event)">
+          <div class="vsec-title">👰 कन्या (वधू) का विवरण — शुल्क ₹2,100</div>
+          <div class="grid">
+            <div><label class="flabel">कन्या का नाम *</label><input type="text" id="bName" required placeholder="पूरा नाम" /></div>
+            <div><label class="flabel">पिता का नाम *</label><input type="text" id="bFather" required placeholder="पिता का नाम" /></div>
+            <div><label class="flabel">माता का नाम *</label><input type="text" id="bMother" required placeholder="माता का नाम" /></div>
+            <div><label class="flabel">उम्र (न्यूनतम 18 वर्ष) *</label><input type="number" id="bAge" required min="18" max="60" placeholder="उम्र" /></div>
+            <div><label class="flabel">मोबाइल नंबर (10 अंक) *</label><input type="tel" id="bMobile" required inputmode="numeric" maxlength="10" oninput="sanitizePhoneInput(this)" placeholder="10 अंकों का नंबर" /></div>
+            <div>
+              <label class="flabel">कन्या की फ़ोटो (JPG/PNG)</label>
+              <input type="file" id="bPhoto" accept="image/*" style="display:none;" onchange="handleVivahPhoto(this, 'b')" />
+              <input type="file" id="bCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleVivahPhoto(this, 'b')" />
+              <button type="button" class="gold" style="width:100%;" onclick="openPhotoSourceChooser('b')">📤 अपलोड फ़ोटो</button>
+              <img id="bPreview" class="photo-preview" alt="कन्या फ़ोटो" />
+            </div>
+            <div class="full"><label class="flabel">पूरा पता *</label><textarea id="bAddress" required placeholder="ग्राम/मोहल्ला, पोस्ट, जिला"></textarea></div>
+          </div>
+
+          <div class="vsec-title">🤵 वर (लड़का) का विवरण — शुल्क ₹5,100</div>
+          <div class="grid">
+            <div><label class="flabel">वर का नाम *</label><input type="text" id="gName" required placeholder="पूरा नाम" /></div>
+            <div><label class="flabel">पिता का नाम *</label><input type="text" id="gFather" required placeholder="पिता का नाम" /></div>
+            <div><label class="flabel">माता का नाम *</label><input type="text" id="gMother" required placeholder="माता का नाम" /></div>
+            <div><label class="flabel">उम्र (न्यूनतम 21 वर्ष) *</label><input type="number" id="gAge" required min="21" max="65" placeholder="उम्र" /></div>
+            <div><label class="flabel">मोबाइल नंबर (10 अंक) *</label><input type="tel" id="gMobile" required inputmode="numeric" maxlength="10" oninput="sanitizePhoneInput(this)" placeholder="10 अंकों का नंबर" /></div>
+            <div>
+              <label class="flabel">वर की फ़ोटो (JPG/PNG)</label>
+              <input type="file" id="gPhoto" accept="image/*" style="display:none;" onchange="handleVivahPhoto(this, 'g')" />
+              <input type="file" id="gCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleVivahPhoto(this, 'g')" />
+              <button type="button" class="gold" style="width:100%;" onclick="openPhotoSourceChooser('g')">📤 अपलोड फ़ोटो</button>
+              <img id="gPreview" class="photo-preview" alt="वर फ़ोटो" />
+            </div>
+            <div class="full"><label class="flabel">पूरा पता *</label><textarea id="gAddress" required placeholder="ग्राम/मोहल्ला, पोस्ट, जिला"></textarea></div>
+          </div>
+
+          <div class="vsec-title">💰 पंजीकरण शुल्क (कुल ₹7,200) एवं भुगतान विवरण</div>
+          <div class="grid">
+            <div>
+              <label class="flabel">भुगतान का माध्यम *</label>
+              <select id="vPayMode" onchange="toggleVivahRef()">
+                <option value="UPI / QR Code">UPI / QR Code</option>
+                <option value="नगद">नगद (कार्यालय में जमा)</option>
+                <option value="बैंक ट्रांसफर">बैंक ट्रांसफर (NEFT/IMPS)</option>
+                <option value="चेक">चेक</option>
+              </select>
+            </div>
+            <div id="vRefBox">
+              <label class="flabel" id="vRefLabel">UTR / ट्रांज़ैक्शन नंबर</label>
+              <input type="text" id="vRefNo" placeholder="UTR या चेक नंबर (यदि हो)" />
+            </div>
+          </div>
+
+          <div class="vsec-title">📄 उपलब्ध दस्तावेज़ (टिक करें)</div>
+          <div class="docs-list">
+            <label><input type="checkbox" name="vDocs" value="आधार कार्ड (वर-वधू)" checked /> आधार कार्ड (वर-वधू)</label>
+            <label><input type="checkbox" name="vDocs" value="जन्म/आयु प्रमाण पत्र" /> जन्म/आयु प्रमाण पत्र</label>
+            <label><input type="checkbox" name="vDocs" value="पासपोर्ट फोटो" /> पासपोर्ट फोटो (2-2)</label>
+            <label><input type="checkbox" name="vDocs" value="अभिभावक पहचान पत्र" /> अभिभावक पहचान पत्र</label>
+          </div>
+
+          <button type="submit" id="vSubmitBtn" class="secondary" style="width:100%;padding:13px;font-size:1rem;margin-top:10px;">✅ पंजीकरण सेव करें (कुल ₹7,200) और पावती (PDF) बनाएं</button>
+          <div id="vivahMsg" class="msg"></div>
+        </form>
+      </div>
+
+      <!-- TAB 2: SAVED VIVAH REGISTRATIONS LIST -->
+      <div id="tabVivahList" style="display:none;">
+        <div class="topbar" style="margin-bottom:8px;">
+          <input type="text" id="vivahSearch" placeholder="🔍 आवेदन सं०, वर/वधू का नाम या मोबाइल नंबर से खोजें..." oninput="renderVivahTable()" style="max-width:440px;" />
+          <button class="secondary" onclick="loadAdminVivahList()">↻ सूची रिफ्रेश करें</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>आवेदन सं०</th>
+                <th>दिनांक</th>
+                <th>कन्या (वधू)</th>
+                <th>वर (लड़का)</th>
+                <th>मोबाइल (वधू / वर)</th>
+                <th style="text-align:right;">कुल शुल्क</th>
+                <th>पावती</th>
+              </tr>
+            </thead>
+            <tbody id="vivahListBody">
+              <tr><td colspan="7">लोड हो रहा है...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vivah Acknowledgement Slip Modal -->
+  <div class="modal-bg" id="vivahModal" onclick="closeModal(event, 'vivahModal')">
+    <div class="modal-card">
+      <div id="vivahPrintArea">
+        <div class="receipt-sheet">
+          <div class="receipt-head">
+            <div class="receipt-brand">
+              <h3 class="receipt-title">क्रियांश फाउंडेशन (Kriyansh Foundation)</h3>
+              <div class="receipt-sub">प्रथम सामूहिक कन्या विवाह समारोह — 25 फरवरी 2027 (गुरुवार)</div>
+              <div class="receipt-contact">जे०पी० गार्डन परिसर, तालग्राम रोड, छिबरामऊ, कन्नौज (उ०प्र०) – 209721 | 📞 +91 9194092232</div>
+            </div>
+            <div class="receipt-meta">
+              <div><strong>पंजीकरण पावती</strong></div>
+              <div><strong>आवेदन सं०:</strong> <span id="vOutRegNo">-</span></div>
+              <div><strong>दिनांक:</strong> <span id="vOutDate">-</span></div>
+            </div>
+          </div>
+
+          <div class="receipt-grid">
+            <div class="slip-card">
+              <div class="slip-card-top">
+                <div>
+                  <h4>कन्या (वधू) — शुल्क ₹2,100</h4>
+                  <div><strong>नाम:</strong> <span id="vOutBName">-</span></div>
+                  <div><strong>पिता:</strong> <span id="vOutBFather">-</span></div>
+                  <div><strong>माता:</strong> <span id="vOutBMother">-</span></div>
+                </div>
+                <img id="vOutBPhoto" class="slip-photo" style="display:none;" alt="कन्या" />
+              </div>
+              <div><strong>उम्र:</strong> <span id="vOutBAge">-</span> वर्ष | <strong>मोबाइल:</strong> <span id="vOutBMobile">-</span></div>
+              <div><strong>पता:</strong> <span id="vOutBAddress">-</span></div>
+            </div>
+
+            <div class="slip-card">
+              <div class="slip-card-top">
+                <div>
+                  <h4>वर (लड़का) — शुल्क ₹5,100</h4>
+                  <div><strong>नाम:</strong> <span id="vOutGName">-</span></div>
+                  <div><strong>पिता:</strong> <span id="vOutGFather">-</span></div>
+                  <div><strong>माता:</strong> <span id="vOutGMother">-</span></div>
+                </div>
+                <img id="vOutGPhoto" class="slip-photo" style="display:none;" alt="वर" />
+              </div>
+              <div><strong>उम्र:</strong> <span id="vOutGAge">-</span> वर्ष | <strong>मोबाइल:</strong> <span id="vOutGMobile">-</span></div>
+              <div><strong>पता:</strong> <span id="vOutGAddress">-</span></div>
+            </div>
+          </div>
+
+          <div style="border:1.5px solid #000;border-radius:6px;padding:9px 14px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:0.9rem;">
+            <div><strong>शुल्क विवरण:</strong> वर ₹5,100 + वधू ₹2,100 = <strong>कुल ₹7,200</strong></div>
+            <div><strong>माध्यम:</strong> <span id="vOutMode">-</span></div>
+            <div><strong>संदर्भ/UTR:</strong> <span id="vOutRef">-</span></div>
+          </div>
+
+          <div style="margin-top:8px;font-size:0.82rem;">
+            <strong>संलग्न/उपलब्ध दस्तावेज़:</strong> <span id="vOutDocs">-</span><br/>
+            <strong>स्थिति:</strong> आवेदन प्राप्त (मूल दस्तावेज़ों के सत्यापन उपरांत अंतिम स्वीकृति दी जाएगी। यह कानूनी विवाह प्रमाणपत्र नहीं है।)
+          </div>
+
+          <div class="receipt-foot">
+            <div>वर / वधू पक्ष के हस्ताक्षर: _____________________</div>
+            <div style="text-align:right;" id="vOutAuthFooter">
+              <strong>प्रबंध न्यासी: श्री दीपक शाक्य</strong><br/>
+              सह-न्यासी: श्री जय प्रकाश
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="secondary" onclick="printAreaById('vivahPrintArea')">📄 पावती प्रिंट / PDF सेव करें</button>
+        <button class="danger" onclick="document.getElementById('vivahModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Source Chooser Modal -->
+  <div class="modal-bg" id="photoSourceModal" onclick="if(event.target.id==='photoSourceModal') closePhotoSourceModal()">
+    <div class="modal-card" style="max-width:400px;text-align:center;">
+      <h2 id="photoSourceTitle" style="margin-bottom:8px;font-size:1.12rem;">📤 अपलोड फ़ोटो</h2>
+      <p style="color:#475569;font-size:0.9rem;margin:0 0 14px;">फ़ोटो कहाँ से लेनी है, चुनें:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" onclick="pickFromBrowser()">🌐 ब्राउज़र / फ़ाइल से चुनें</button>
+        <button type="button" class="secondary" onclick="pickFromCamera()">📷 कैमरा से खींचें</button>
+        <button type="button" class="danger" onclick="closePhotoSourceModal()">रद्द करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    // === Dynamic SSO Authority Helper (IssuedBy / Stamp / Signature based on logged-in user) ===
+    const KF_AUTHORITIES = {
+      deepak: {
+        key: "deepak",
+        username: "admin",
+        fullName: "श्री दीपक शाक्य",
+        plainName: "दीपक शाक्य",
+        role: "प्रबंध न्यासी",
+        phone: "8181815802",
+        signUrl: "https://lh3.googleusercontent.com/d/1vU4MX8CXjVnONLUQZCFQ2isv3VDbNmel",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "दीपक शाक्य (प्रबंध न्यासी)"
+      },
+      jaiprakash: {
+        key: "jaiprakash",
+        username: "jaiprakash",
+        fullName: "श्री जय प्रकाश",
+        plainName: "जय प्रकाश",
+        role: "सह-न्यासी",
+        phone: "8090738083",
+        signUrl: "https://lh3.googleusercontent.com/d/1e6v-cHpE2NOOfr2Yo3orIKcc5qfDclsh",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "जय प्रकाश (सह-न्यासी)"
+      }
+    };
+
+    function getLoggedInAuthority() {
+      let saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("kf_admin_session") || "null"); } catch (e) {}
+      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase();
+      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase();
+      if (u.includes("jai") || u.includes("jp") || nameHint.includes("जय") || nameHint.includes("सह-न्यासी") || nameHint.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      return KF_AUTHORITIES.deepak;
+    }
+
+    function applyAuthorityToDonorsReceipt() {
+      const auth = getLoggedInAuthority();
+      const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
+      if (!footRight) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footRight.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>${auth.role}: ${auth.fullName}</strong><br/>
+            <span style="font-size:0.75rem;">संपर्क: ${auth.phone} • क्रियांश फाउंडेशन</span>
+          </div>
+          <div style="width:54px;height:54px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToVivahSlip() {
+      const auth = getLoggedInAuthority();
+      const footer = document.getElementById("vOutAuthFooter");
+      if (!footer) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footer.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:26px;max-width:106px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>जारीकर्ता (${auth.role}): ${auth.fullName}</strong><br/>
+            <span style="font-size:0.74rem;">क्रियांश फाउंडेशन • ${auth.phone}</span>
+          </div>
+          <div style="width:50px;height:50px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToApptLetter() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#apptPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>स्वीकृतिकर्ता के हस्ताक्षर</strong><br/>मनोनीत पदाधिकारी</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    function applyAuthorityToAdmissionForm() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#admPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>वरिष्ठ नागरिक / अभिभावक</strong><br/>हस्ताक्षर</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    let creds = { username: "", password: "" };
+    let currentVivahList = [];
+    const vivahPhotoBase64 = { b: '', g: '' };
+    let pendingPhotoPrefix = '';
+
+    function printAreaById(id) {
+      document.getElementById(id).classList.add('print-active');
+      window.print();
+    }
+
+    function toggleVivahRef() {
+      const mode = document.getElementById('vPayMode').value;
+      const box = document.getElementById('vRefBox');
+      const label = document.getElementById('vRefLabel');
+      if (mode === 'नगद') {
+        box.style.display = 'none';
+        document.getElementById('vRefNo').value = '';
+      } else {
+        box.style.display = 'block';
+        label.textContent = mode === 'चेक' ? 'चेक नंबर' : 'UTR / ट्रांज़ैक्शन नंबर';
+      }
+    }
+
+    function handleVivahPhoto(input, prefix) {
+      const file = input.files && input.files[0];
+      const preview = document.getElementById(prefix + 'Preview');
+      vivahPhotoBase64[prefix] = '';
+      preview.style.display = 'none';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 480;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.72);
+          vivahPhotoBase64[prefix] = compressed;
+          preview.src = compressed;
+          preview.style.display = 'block';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showMsg(id, text, ok) {
+      const el = document.getElementById(id);
+      el.style.display = 'block';
+      el.style.background = ok ? '#dcfce7' : '#fee2e2';
+      el.style.color = ok ? '#166534' : '#991b1b';
+      el.textContent = text;
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('loginPass');
+      const btn = document.getElementById('togglePassBtn');
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+    }
+
+    function sanitizePhoneInput(el) {
+      el.value = String(el.value || '').replace(/\D/g, '').slice(0, 10);
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabVivah').style.display = (tab === 'vivah') ? 'block' : 'none';
+      document.getElementById('tabVivahList').style.display = (tab === 'vivahList') ? 'block' : 'none';
+      document.getElementById('tabVivahBtn').classList.toggle('active', tab === 'vivah');
+      document.getElementById('tabVivahListBtn').classList.toggle('active', tab === 'vivahList');
+      if (tab === 'vivahList' && !currentVivahList.length) loadAdminVivahList();
+    }
+
+    async function callApi(payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 60000);
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: 'POST', redirect: 'follow', signal: controller.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        try { return JSON.parse(text); }
+        catch { return { ok: false, error: 'सर्वर से JSON नहीं मिला: ' + text.slice(0, 140) }; }
+      } catch (err) {
+        return { ok: false, error: err.name === 'AbortError' ? 'Timeout' : ('नेटवर्क एरर: ' + err.message) };
+      } finally { clearTimeout(timer); }
+    }
+
+    async function loginAdmin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      if (!u || !p) return showMsg('loginMsg', 'यूज़रनेम और पासवर्ड भरें।', false);
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'लॉगिन हो रहा है...';
+      const data = await callApi({ action: 'login', username: u, password: p });
+      btn.disabled = false; btn.textContent = 'लॉगिन करें';
+      if (!data.ok) return showMsg('loginMsg', data.error || 'लॉगिन असफल', false);
+      creds = { username: u, password: p };
+      try { sessionStorage.setItem('kf_admin_session', JSON.stringify(creds)); } catch (e) {}
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('dashboardSection').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      loadAdminVivahList();
+    }
+
+    function logoutAdmin() {
+      creds = { username: "", password: "" };
+      currentVivahList = [];
+      try { sessionStorage.removeItem('kf_admin_session'); } catch (e) {}
+      document.getElementById('dashboardSection').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('loginPass').value = '';
+    }
+
+    async function submitVivahForm(e) {
+      e.preventDefault();
+      const bMobile = document.getElementById('bMobile').value.trim();
+      const gMobile = document.getElementById('gMobile').value.trim();
+      if (bMobile.length !== 10 || gMobile.length !== 10) {
+        return showMsg('vivahMsg', 'कन्या और वर दोनों का 10 अंकों का सही मोबाइल नंबर दर्ज करें।', false);
+      }
+
+      const docs = Array.from(document.querySelectorAll('input[name="vDocs"]:checked')).map(cb => cb.value).join(', ') || 'कोई नहीं';
+      const data = {
+        brideName: document.getElementById('bName').value.trim(),
+        brideFather: document.getElementById('bFather').value.trim(),
+        brideMother: document.getElementById('bMother').value.trim(),
+        brideAge: document.getElementById('bAge').value.trim(),
+        brideMobile: bMobile,
+        brideAddress: document.getElementById('bAddress').value.trim(),
+        bridePhotoBase64: vivahPhotoBase64.b,
+
+        groomName: document.getElementById('gName').value.trim(),
+        groomFather: document.getElementById('gFather').value.trim(),
+        groomMother: document.getElementById('gMother').value.trim(),
+        groomAge: document.getElementById('gAge').value.trim(),
+        groomMobile: gMobile,
+        groomAddress: document.getElementById('gAddress').value.trim(),
+        groomPhotoBase64: vivahPhotoBase64.g,
+
+        paymentMode: document.getElementById('vPayMode').value,
+        refNo: document.getElementById('vRefNo').value.trim() || '-',
+        docsReady: docs
+      };
+
+      const btn = document.getElementById('vSubmitBtn');
+      btn.disabled = true; btn.textContent = 'पंजीकरण व फ़ोटो सेव हो रहे हैं...';
+
+      const result = await callApi({
+        action: 'saveVivahRegistration',
+        username: creds.username,
+        password: creds.password,
+        data
+      });
+
+      btn.disabled = false; btn.textContent = '✅ पंजीकरण सेव करें (कुल ₹7,200) और पावती (PDF) बनाएं';
+
+      if (!result.ok) {
+        return showMsg('vivahMsg', result.error || 'पंजीकरण सेव नहीं हो सका।', false);
+      }
+
+      document.getElementById('vOutRegNo').textContent = result.regNo;
+      document.getElementById('vOutDate').textContent = result.date;
+      document.getElementById('vOutBName').textContent = data.brideName;
+      document.getElementById('vOutBFather').textContent = data.brideFather;
+      document.getElementById('vOutBMother').textContent = data.brideMother;
+      document.getElementById('vOutBAge').textContent = data.brideAge;
+      document.getElementById('vOutBMobile').textContent = data.brideMobile;
+      document.getElementById('vOutBAddress').textContent = data.brideAddress;
+
+      document.getElementById('vOutGName').textContent = data.groomName;
+      document.getElementById('vOutGFather').textContent = data.groomFather;
+      document.getElementById('vOutGMother').textContent = data.groomMother;
+      document.getElementById('vOutGAge').textContent = data.groomAge;
+      document.getElementById('vOutGMobile').textContent = data.groomMobile;
+      document.getElementById('vOutGAddress').textContent = data.groomAddress;
+
+      const outBPhoto = document.getElementById('vOutBPhoto');
+      if (vivahPhotoBase64.b) { outBPhoto.src = vivahPhotoBase64.b; outBPhoto.style.display = 'block'; } else { outBPhoto.style.display = 'none'; }
+
+      const outGPhoto = document.getElementById('vOutGPhoto');
+      if (vivahPhotoBase64.g) { outGPhoto.src = vivahPhotoBase64.g; outGPhoto.style.display = 'block'; } else { outGPhoto.style.display = 'none'; }
+
+      document.getElementById('vOutMode').textContent = data.paymentMode;
+      document.getElementById('vOutRef').textContent = data.refNo;
+      document.getElementById('vOutDocs').textContent = data.docsReady;
+
+      showMsg('vivahMsg', `विवाह पंजीकरण (${result.regNo}) सफलतापूर्वक VivahRegistrations टैब में सेव हो गया।`, true);
+      document.getElementById('vivahForm').reset();
+      vivahPhotoBase64.b = '';
+      vivahPhotoBase64.g = '';
+      document.getElementById('bPreview').style.display = 'none';
+      document.getElementById('gPreview').style.display = 'none';
+      toggleVivahRef();
+      loadAdminVivahList();
+      applyAuthorityToVivahSlip();
+      document.getElementById('vivahModal').style.display = 'flex';
+    }
+
+    async function loadAdminVivahList() {
+      const tbody = document.getElementById('vivahListBody');
+      tbody.innerHTML = '<tr><td colspan="7">विवाह पंजीकरण सूची लोड हो रही है...</td></tr>';
+      const data = await callApi({ action: 'getVivahRegistrations', username: creds.username, password: creds.password });
+      if (!data.ok) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:#991b1b;">${escapeHtml(data.error || 'Apps Script में getVivahRegistrations जांचें')}</td></tr>`;
+        return;
+      }
+      currentVivahList = (data.registrations || []).slice().reverse();
+      renderVivahTable();
+    }
+
+    function renderVivahTable() {
+      const q = (document.getElementById('vivahSearch')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('vivahListBody');
+      const filtered = currentVivahList.filter(v =>
+        String(v.regNo || '').toLowerCase().includes(q) ||
+        String(v.brideName || '').toLowerCase().includes(q) ||
+        String(v.groomName || '').toLowerCase().includes(q) ||
+        String(v.brideMobile || '').toLowerCase().includes(q) ||
+        String(v.groomMobile || '').toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7">कोई विवाह पंजीकरण रिकॉर्ड नहीं मिला।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((v) => `
+        <tr>
+          <td><strong>${escapeHtml(v.regNo)}</strong></td>
+          <td>${escapeHtml(v.date)}</td>
+          <td>${escapeHtml(v.brideName)}</td>
+          <td>${escapeHtml(v.groomName)}</td>
+          <td>${escapeHtml(v.brideMobile)} / ${escapeHtml(v.groomMobile)}</td>
+          <td style="text-align:right;font-weight:700;color:#166534;">₹${Number(v.totalFee || 7200).toLocaleString('en-IN')}</td>
+          <td><button class="gold" onclick='openSavedVivah(${JSON.stringify(v).replace(/'/g, "&#39;")})'>🧾 खोलें / PDF</button></td>
+        </tr>`).join('');
+    }
+
+    function toDriveImgUrl(url) {
+      const s = String(url || '').trim();
+      const m = s.match(/[?&]id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? ('https://lh3.googleusercontent.com/d/' + m[1]) : s;
+    }
+
+    function openSavedVivah(v) {
+      document.getElementById('vOutRegNo').textContent = v.regNo || '-';
+      document.getElementById('vOutDate').textContent = v.date || '-';
+      document.getElementById('vOutBName').textContent = v.brideName || '-';
+      document.getElementById('vOutBFather').textContent = v.brideFather || '-';
+      document.getElementById('vOutBMother').textContent = v.brideMother || '-';
+      document.getElementById('vOutBAge').textContent = v.brideAge || '-';
+      document.getElementById('vOutBMobile').textContent = v.brideMobile || '-';
+      document.getElementById('vOutBAddress').textContent = v.brideAddress || '-';
+
+      document.getElementById('vOutGName').textContent = v.groomName || '-';
+      document.getElementById('vOutGFather').textContent = v.groomFather || '-';
+      document.getElementById('vOutGMother').textContent = v.groomMother || '-';
+      document.getElementById('vOutGAge').textContent = v.groomAge || '-';
+      document.getElementById('vOutGMobile').textContent = v.groomMobile || '-';
+      document.getElementById('vOutGAddress').textContent = v.groomAddress || '-';
+
+      const outBPhoto = document.getElementById('vOutBPhoto');
+      if (v.bridePhotoUrl) { outBPhoto.src = toDriveImgUrl(v.bridePhotoUrl); outBPhoto.style.display = 'block'; } else { outBPhoto.style.display = 'none'; }
+
+      const outGPhoto = document.getElementById('vOutGPhoto');
+      if (v.groomPhotoUrl) { outGPhoto.src = toDriveImgUrl(v.groomPhotoUrl); outGPhoto.style.display = 'block'; } else { outGPhoto.style.display = 'none'; }
+
+      document.getElementById('vOutMode').textContent = v.paymentMode || '-';
+      document.getElementById('vOutRef').textContent = v.refNo || '-';
+      document.getElementById('vOutDocs').textContent = v.docsReady || '-';
+      applyAuthorityToVivahSlip();
+      document.getElementById('vivahModal').style.display = 'flex';
+    }
+
+    function closeModal(e, id) {
+      if (e.target.id === id) document.getElementById(id).style.display = 'none';
+    }
+
+    function openPhotoSourceChooser(prefix) {
+      pendingPhotoPrefix = prefix;
+      document.getElementById('photoSourceTitle').textContent =
+        prefix === 'b' ? '📤 कन्या की फ़ोटो अपलोड करें' : '📤 वर की फ़ोटो अपलोड करें';
+      document.getElementById('photoSourceModal').style.display = 'flex';
+    }
+    function closePhotoSourceModal() {
+      document.getElementById('photoSourceModal').style.display = 'none';
+    }
+    function pickFromBrowser() {
+      const prefix = pendingPhotoPrefix;
+      closePhotoSourceModal();
+      const input = document.getElementById(prefix + 'Photo');
+      if (input) input.click();
+    }
+    function pickFromCamera() {
+      const prefix = pendingPhotoPrefix;
+      closePhotoSourceModal();
+      const input = document.getElementById(prefix + 'CameraInput') || document.getElementById(prefix + 'Photo');
+      if (input) input.click();
+    }
+
+    // Auto-login from admin.html sessionStorage (Single Sign-On)
+    (function autoLoginFromSession() {
+      try {
+        const saved = sessionStorage.getItem('kf_admin_session');
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.username && parsed.password) {
+          creds = { username: parsed.username, password: parsed.password };
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('dashboardSection').style.display = 'block';
+          document.getElementById('logoutBtn').style.display = 'inline-block';
+          loadAdminVivahList();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

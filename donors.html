@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>दान रसीद एवं सहयोगी सूची | क्रियांश फाउंडेशन</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --primary:#0f2c59; --secondary:#15803d; --accent:#d97706; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { font-family:'Noto Sans Devanagari',sans-serif; background:#f1f5f9; color:#0f172a; padding:18px; margin:0; }
+    .box { max-width:1020px; margin:0 auto; background:#fff; border-radius:14px; padding:24px; box-shadow:0 8px 24px rgba(15,44,89,0.08); }
+    h1, h2 { color:var(--primary); margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:14px; }
+    label.flabel { display:block; font-size:0.86rem; font-weight:600; margin-bottom:4px; color:#1e293b; }
+    input, select, textarea { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:inherit; font-size:0.94rem; background:#fff; color:#0f172a; }
+    .pw-wrap { position:relative; display:flex; align-items:center; }
+    .pw-wrap input { padding-right:44px; }
+    .pw-eye { position:absolute; right:8px; background:transparent; color:#334155; padding:4px 8px; font-size:1.05rem; line-height:1; border-radius:6px; border:none; cursor:pointer; }
+    .pw-eye:hover { background:#e2e8f0; }
+    button { background:var(--primary); color:#fff; border:none; padding:11px 18px; border-radius:8px; font-family:inherit; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:0.65; cursor:not-allowed; }
+    button.danger { background:#b91c1c; padding:6px 12px; font-size:0.84rem; }
+    button.secondary { background:var(--secondary); }
+    button.gold { background:#f59e0b; color:#0f172a; padding:6px 12px; font-size:0.84rem; }
+    .msg { margin-top:10px; padding:10px 12px; border-radius:8px; display:none; font-size:0.92rem; font-weight:600; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; min-width:640px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:0.9rem; }
+    thead { background:var(--primary); color:#fff; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0; }
+    .tab-btn { background:#e2e8f0; color:#0f172a; padding:9px 14px; border-radius:8px; font-weight:700; font-size:0.9rem; }
+    .tab-btn.active { background:var(--primary); color:#fff; }
+    .tab-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin:10px 0 14px; padding:10px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; }
+    #tabDonors, #tabReceipts { background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:16px; }
+
+    /* Receipt Modal (Pure Black & White) */
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.68); display:none; align-items:center; justify-content:center; padding:16px; z-index:3000; overflow-y:auto; }
+    .modal-card { background:#fff; width:100%; max-width:920px; border-radius:14px; padding:22px; box-shadow:0 20px 50px rgba(0,0,0,0.3); max-height:94vh; overflow-y:auto; }
+    .receipt-sheet { border:2.5px double #000; border-radius:8px; padding:14px 18px; background:#fff; color:#000; }
+    .receipt-head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; border-bottom:1.5px solid #000; padding-bottom:10px; margin-bottom:10px; }
+    .receipt-brand { flex:1; min-width:0; }
+    .receipt-title { color:#000; font-size:1.35rem; font-weight:800; margin:0; }
+    .receipt-sub { color:#000; font-size:0.84rem; font-weight:700; margin-top:2px; }
+    .receipt-contact { font-size:0.8rem; color:#000; margin-top:4px; line-height:1.45; }
+    .receipt-contact-line { display:flex; flex-wrap:wrap; align-items:center; gap:3px 12px; margin-top:2px; }
+    .contact-item { white-space:nowrap; display:inline-block; }
+    .receipt-meta { text-align:right; font-size:0.84rem; color:#000; white-space:nowrap; flex-shrink:0; background:#fff; border:1px solid #000; border-radius:6px; padding:6px 10px; }
+    .receipt-meta div { white-space:nowrap; line-height:1.45; }
+    .receipt-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; font-size:0.9rem; margin-bottom:10px; color:#000; }
+    .receipt-amt-box { background:#fff; border:1.5px solid #000; border-radius:6px; padding:8px 14px; display:flex; justify-content:space-between; align-items:center; margin:10px 0; color:#000; }
+    .promo-box { margin-top:10px; background:#fff; color:#000; border:1px solid #000; border-radius:6px; padding:9px 12px; font-size:0.82rem; line-height:1.45; }
+    .promo-box h4 { margin:0 0 4px; color:#000; font-size:0.92rem; text-decoration:underline; }
+    .receipt-foot { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-top:10px; padding-top:8px; border-top:1px dashed #000; font-size:0.8rem; color:#000; }
+    .modal-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; justify-content:flex-end; }
+
+    @media print {
+      @page { margin: 0; size: A4 portrait; }
+      body * { visibility:hidden; }
+      .print-active, .print-active * { visibility:visible; }
+      .print-active { position:fixed; left:0; top:0; width:210mm; padding:8mm 10mm; box-sizing:border-box; }
+      .receipt-sheet { border:2px double #000; border-radius:6px; padding:12px 16px; background:#fff !important; color:#000 !important; page-break-inside:avoid; }
+      .receipt-amt-box, .promo-box, .receipt-meta { background:#fff !important; color:#000 !important; }
+      .modal-bg { position:static; background:none; padding:0; }
+      .modal-actions, .box { display:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="topbar">
+      <h1>💙 दान रसीद एवं सहयोगी सूची — क्रियांश फाउंडेशन</h1>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <a href="admin.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मास्टर डैशबोर्ड</a>
+        <a href="index.html" style="color:#15803d;font-weight:700;text-decoration:none;">मुख्य वेबसाइट</a>
+        <span id="donorLockBadgeTop" style="display:none;background:#eff6ff;border:1px solid #93c5fd;color:#0f2c59;padding:6px 12px;border-radius:999px;font-size:0.82rem;font-weight:800;">🔒 जारीकर्ता: श्री दीपक शाक्य (प्रबंध न्यासी)</span>
+        <button id="logoutBtn" class="danger" style="display:none;" onclick="logoutAdmin()">लॉगआउट</button>
+      </div>
+    </div>
+
+    <div id="loginSection">
+      <p style="color:#475569;margin-bottom:12px;">केवल अधिकृत एडमिन के लिए — कृपया अपना यूज़रनेम और पासवर्ड दर्ज करें।</p>
+      <div class="grid">
+        <input type="text" id="loginUser" placeholder="यूज़रनेम" autocomplete="username" />
+        <div class="pw-wrap">
+          <input type="password" id="loginPass" placeholder="पासवर्ड" autocomplete="current-password" />
+          <button type="button" class="pw-eye" id="togglePassBtn" aria-label="पासवर्ड देखें या छुपाएं" onclick="togglePasswordVisibility()">👁️</button>
+        </div>
+        <button id="loginBtn" onclick="loginAdmin()">लॉगिन करें</button>
+      </div>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <div id="dashboardSection" style="display:none;">
+      <div class="tab-bar">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabDonorsBtn" onclick="switchTab('donors')">📋 सहयोगी सूची / दान रसीद</button>
+          <button class="tab-btn" id="tabReceiptsBtn" onclick="switchTab('receipts')">🧾 सेव रसीदें</button>
+        </div>
+        <button class="secondary" onclick="refreshAll()">↻ रिफ्रेश</button>
+      </div>
+
+      <!-- TAB 1: DONORS + NEW DONATION -->
+      <div id="tabDonors">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;margin-bottom:10px;">
+          <h2 style="font-size:1.15rem;margin:0;">➕ नया सहयोगी जोड़ें व रसीद बनाएं</h2>
+          <span id="donorFormLockBox" style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;padding:5px 12px;border-radius:999px;font-size:0.82rem;font-weight:800;">🔒 लॉक्ड: श्री दीपक शाक्य (प्रबंध न्यासी)</span>
+        </div>
+        <div class="grid">
+          <input type="text" id="dName" placeholder="सहयोगी का नाम *" />
+          <input type="tel" id="dPhone" placeholder="मोबाइल नंबर (10 अंक)" inputmode="numeric" pattern="[0-9]*" maxlength="10" oninput="sanitizePhoneInput(this)" />
+          <input type="text" id="dCity" placeholder="शहर / पता" value="छिबरामऊ, कन्नौज" />
+          <input type="text" id="dPurpose" placeholder="उद्देश्य" value="स्नेह धाम / सामूहिक कन्या विवाह 2027" />
+          <input type="number" id="dAmount" placeholder="राशि (₹) *" min="0" />
+          <select id="dMode" aria-label="भुगतान का माध्यम" onchange="toggleRefBox('d')">
+            <option value="UPI / QR Code">UPI / QR Code</option>
+            <option value="नगद">नगद</option>
+            <option value="बैंक ट्रांसफर (NEFT/RTGS/IMPS)">बैंक ट्रांसफर (NEFT/RTGS/IMPS)</option>
+            <option value="चेक">चेक</option>
+          </select>
+          <input type="text" id="dRefNo" placeholder="चेक नंबर (वैकल्पिक)" style="display:none;" />
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button id="saveAndReceiptBtn" class="secondary" onclick="addDonorAndSaveReceipt()">जोड़ें, रसीद सेव करें और PDF बनाएं</button>
+        </div>
+        <div id="donorMsg" class="msg"></div>
+
+        <div style="overflow-x:auto;margin-top:14px;">
+          <table>
+            <thead>
+              <tr>
+                <th>रैंक</th>
+                <th>नाम</th>
+                <th>शहर</th>
+                <th>उद्देश्य</th>
+                <th style="text-align:right;">राशि (₹)</th>
+                <th>रसीद</th>
+                <th>हटाएं / छुपाएं</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Hidden / Removed Donors (Can be restored to index.html anytime) -->
+        <div id="hiddenDonorsSection" style="display:none;margin-top:22px;padding:14px;background:#fef2f2;border:1.5px dashed #fca5a5;border-radius:12px;">
+          <h3 style="margin:0 0 8px;color:#991b1b;font-size:1rem;">🙈 हटाए गए सहयोगी (मुख्य वेबसाइट से छुपे हुए — दोबारा लगाने के लिए 'वापस लगाएं' दबाएं)</h3>
+          <div style="overflow-x:auto;">
+            <table style="margin-top:6px;">
+              <thead>
+                <tr style="background:#7f1d1d;">
+                  <th>नाम</th>
+                  <th>शहर</th>
+                  <th>उद्देश्य</th>
+                  <th style="text-align:right;">राशि (₹)</th>
+                  <th>वापस लगाएं</th>
+                </tr>
+              </thead>
+              <tbody id="hiddenDonorsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: RECEIPTS LOG -->
+      <div id="tabReceipts" style="display:none;">
+        <input type="text" id="receiptSearch" placeholder="🔍 रसीद नंबर, नाम, मोबाइल, चेक या UTR से खोजें..." oninput="renderReceiptsTable()" style="max-width:440px;margin-bottom:8px;" />
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>रसीद सं०</th>
+                <th>दिनांक</th>
+                <th>नाम</th>
+                <th style="text-align:right;">राशि (₹)</th>
+                <th>खोलें</th>
+              </tr>
+            </thead>
+            <tbody id="receiptsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt & Promotion PDF Modal -->
+  <div class="modal-bg" id="receiptModal" onclick="closeModal(event, 'receiptModal')">
+    <div class="modal-card">
+      <div class="grid" style="margin-bottom:10px;">
+        <input type="tel" id="rPhone" placeholder="डोनर का मोबाइल नंबर (10 अंक)" inputmode="numeric" pattern="[0-9]*" maxlength="10" oninput="sanitizePhoneInput(this); syncReceipt();" />
+        <select id="rMode" aria-label="भुगतान का माध्यम" onchange="toggleRefBox('r'); syncReceipt();">
+          <option value="UPI / QR Code">UPI / QR Code</option>
+          <option value="नगद">नगद</option>
+          <option value="बैंक ट्रांसफर (NEFT/RTGS/IMPS)">बैंक ट्रांसफर (NEFT/RTGS/IMPS)</option>
+          <option value="चेक">चेक</option>
+        </select>
+        <input type="text" id="rRefNo" placeholder="चेक नंबर (वैकल्पिक)" style="display:none;" oninput="syncReceipt()" />
+        <input type="text" id="rNo" placeholder="रसीद नंबर" oninput="syncReceipt()" />
+      </div>
+
+      <div id="receiptPrintArea">
+        <div class="receipt-sheet">
+          <div class="receipt-head">
+            <div class="receipt-brand">
+              <h3 class="receipt-title">क्रियांश फाउंडेशन (Kriyansh Foundation)</h3>
+              <div class="receipt-sub">पंजीकृत पब्लिक चैरिटेबल ट्रस्ट • सेवा • शिक्षा • संवर्धन</div>
+              <div class="receipt-contact">
+                <div>जे०पी० गार्डन परिसर, तालग्राम रोड, छिबरामऊ, कन्नौज (उ०प्र०) – 209721</div>
+                <div class="receipt-contact-line">
+                  <span class="contact-item">📞 +91 9194092232</span>
+                  <span class="contact-item">✉️ kriyanshfoundation26@gmail.com</span>
+                  <span class="contact-item">🌐 kriyanshfoundation.org</span>
+                </div>
+              </div>
+            </div>
+            <div class="receipt-meta">
+              <div style="color:#000;font-size:0.95rem;"><strong>दान सहयोग रसीद</strong></div>
+              <div><strong>रसीद सं०:</strong> <span id="outRNo">-</span></div>
+              <div><strong>दिनांक:</strong> <span id="outRDate">-</span></div>
+            </div>
+          </div>
+
+          <div class="receipt-grid">
+            <div><strong>सहयोगी / दानदाता:</strong> <span id="outName">-</span></div>
+            <div><strong>मोबाइल नंबर:</strong> <span id="outPhone">-</span></div>
+            <div><strong>शहर / पता:</strong> <span id="outCity">-</span></div>
+            <div><strong>भुगतान माध्यम:</strong> <span id="outMode">-</span></div>
+            <div id="outRefRow" style="display:none;"><strong id="outRefLabel">चेक नंबर:</strong> <span id="outRefNo">-</span></div>
+            <div style="grid-column:1 / -1;"><strong>सहयोग का उद्देश्य:</strong> <span id="outPurpose">-</span></div>
+          </div>
+
+          <div class="receipt-amt-box">
+            <strong style="color:#000;">प्राप्त सहयोग राशि</strong>
+            <strong id="outAmount" style="font-size:1.25rem;color:#000;">₹0</strong>
+          </div>
+
+          <div class="promo-box">
+            <h4>🌿 क्रियांश फाउंडेशन — सेवा एवं महायज्ञ परिचय</h4>
+            <div>
+              • <strong>स्नेह धाम (वरिष्ठ नागरिक सेवा):</strong> बुजुर्गों के लिए सम्मानजनक आश्रय, स्वास्थ्य परामर्श एवं स्नेह चौपाल।<br/>
+              • <strong>प्रथम सामूहिक कन्या विवाह समारोह:</strong> <strong>25 फरवरी 2027 (गुरुवार)</strong> — 11 निर्धन कन्याओं का पावन परिणय उत्सव, जे०पी० गार्डन परिसर, छिबरामऊ।<br/>
+              • <strong>आधिकारिक सहयोग:</strong> UPI / QR Code या <strong>kriyanshfoundation.org</strong> के माध्यम से पारदर्शी दान सूची।
+            </div>
+          </div>
+
+          <div class="receipt-foot">
+            <div>स्थिति: <strong style="color:#000;">सत्यापित व रसीद जारी</strong><br/>नोट: यह डिजिटल रसीद क्रियांश फाउंडेशन के ऑनलाइन रिकॉर्ड में दर्ज है।</div>
+            <div style="text-align:right;">
+              <strong>प्रबंध न्यासी: श्री दीपक शाक्य</strong><br/>
+              सह-न्यासी: श्री जय प्रकाश
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="receiptSaveMsg" class="msg"></div>
+
+      <div class="modal-actions">
+        <button class="secondary" onclick="printAreaById('receiptPrintArea')">📄 PDF सेव / प्रिंट करें</button>
+        <button class="gold" onclick="shareReceiptWhatsApp()">💬 WhatsApp पर भेजें</button>
+        <button class="danger" onclick="document.getElementById('receiptModal').style.display='none'">बंद करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+    // === Dynamic SSO Authority Helper (IssuedBy / Stamp / Signature based on logged-in user) ===
+    const KF_AUTHORITIES = {
+      deepak: {
+        key: "deepak",
+        username: "admin",
+        fullName: "श्री दीपक शाक्य",
+        plainName: "दीपक शाक्य",
+        role: "प्रबंध न्यासी",
+        phone: "8181815802",
+        signUrl: "https://lh3.googleusercontent.com/d/1vU4MX8CXjVnONLUQZCFQ2isv3VDbNmel",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "दीपक शाक्य (प्रबंध न्यासी)"
+      },
+      jaiprakash: {
+        key: "jaiprakash",
+        username: "jaiprakash",
+        fullName: "श्री जय प्रकाश",
+        plainName: "जय प्रकाश",
+        role: "सह-न्यासी",
+        phone: "8090738083",
+        signUrl: "https://lh3.googleusercontent.com/d/1e6v-cHpE2NOOfr2Yo3orIKcc5qfDclsh",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "जय प्रकाश (सह-न्यासी)"
+      }
+    };
+
+    function getLoggedInAuthority() {
+      let saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("kf_admin_session") || "null"); } catch (e) {}
+      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase();
+      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase();
+      if (u.includes("jai") || u.includes("jp") || nameHint.includes("जय") || nameHint.includes("सह-न्यासी") || nameHint.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      return KF_AUTHORITIES.deepak;
+    }
+
+    function applyAuthorityToDonorsReceipt() {
+      const auth = getLoggedInAuthority();
+      const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
+      if (!footRight) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footRight.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>${auth.role}: ${auth.fullName}</strong><br/>
+            <span style="font-size:0.75rem;">संपर्क: ${auth.phone} • क्रियांश फाउंडेशन</span>
+          </div>
+          <div style="width:54px;height:54px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToVivahSlip() {
+      const auth = getLoggedInAuthority();
+      const footer = document.getElementById("vOutAuthFooter");
+      if (!footer) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footer.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:26px;max-width:106px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>जारीकर्ता (${auth.role}): ${auth.fullName}</strong><br/>
+            <span style="font-size:0.74rem;">क्रियांश फाउंडेशन • ${auth.phone}</span>
+          </div>
+          <div style="width:50px;height:50px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToApptLetter() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#apptPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>स्वीकृतिकर्ता के हस्ताक्षर</strong><br/>मनोनीत पदाधिकारी</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    function applyAuthorityToAdmissionForm() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#admPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>वरिष्ठ नागरिक / अभिभावक</strong><br/>हस्ताक्षर</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    const FIXED_STATUS = "सत्यापित व रसीद जारी";
+    const ALLOWED_MODES = ["UPI / QR Code", "नगद", "बैंक ट्रांसफर (NEFT/RTGS/IMPS)", "चेक"];
+    let creds = { username: "", password: "" };
+    let currentDonors = [];
+    let currentReceipts = [];
+    let activeReceipt = { donorId:"", name:"", phone:"", city:"", purpose:"", amount:0, status:FIXED_STATUS, mode:"UPI / QR Code", chequeNo:"", rNo:"", date:"" };
+
+    function printAreaById(id) {
+      document.getElementById('receiptPrintArea').classList.remove('print-active');
+      document.getElementById(id).classList.add('print-active');
+      window.print();
+    }
+
+    function computeNextLocalSerial() {
+      const now = new Date();
+      const prefix = 'KF-' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + '-';
+      let maxSeq = 0;
+      currentReceipts.forEach(r => {
+        const val = String(r.receiptNo || '').trim();
+        if (val.indexOf(prefix) === 0) {
+          const num = parseInt(val.slice(prefix.length), 10);
+          if (!isNaN(num) && num > maxSeq) maxSeq = num;
+        }
+      });
+      return prefix + String(maxSeq + 1).padStart(4, '0');
+    }
+
+    function normalizeMode(val) {
+      const s = String(val || '').trim();
+      if (ALLOWED_MODES.includes(s)) return s;
+      const lower = s.toLowerCase();
+      if (lower.includes('upi') || lower.includes('qr')) return 'UPI / QR Code';
+      if (s.includes('नगद') || lower.includes('cash')) return 'नगद';
+      if (s.includes('चेक') || lower.includes('cheque')) return 'चेक';
+      if (s.includes('बैंक') || lower.includes('bank') || lower.includes('neft') || lower.includes('imps') || lower.includes('rtgs')) return 'बैंक ट्रांसफर (NEFT/RTGS/IMPS)';
+      return 'UPI / QR Code';
+    }
+
+    function getRefLabel(mode) {
+      if (mode === 'चेक') return 'चेक नंबर';
+      if (mode === 'बैंक ट्रांसफर (NEFT/RTGS/IMPS)') return 'UTR / Ref नंबर';
+      return '';
+    }
+
+    function toggleRefBox(prefix) {
+      const modeEl = document.getElementById(prefix + 'Mode');
+      const refEl = document.getElementById(prefix + 'RefNo');
+      if (!modeEl || !refEl) return;
+      const mode = normalizeMode(modeEl.value);
+      const label = getRefLabel(mode);
+      if (label) {
+        refEl.style.display = 'block';
+        refEl.placeholder = label + ' (वैकल्पिक)';
+      } else {
+        refEl.style.display = 'none';
+        refEl.value = '';
+      }
+    }
+
+    function showMsg(id, text, ok) {
+      const el = document.getElementById(id);
+      el.style.display = 'block';
+      el.style.background = ok ? '#dcfce7' : '#fee2e2';
+      el.style.color = ok ? '#166534' : '#991b1b';
+      el.textContent = text;
+    }
+
+    function togglePasswordVisibility() {
+      const inp = document.getElementById('loginPass');
+      const btn = document.getElementById('togglePassBtn');
+      if (!inp || !btn) return;
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+    }
+
+    function sanitizePhoneInput(el) {
+      if (!el) return;
+      const digitsOnly = String(el.value || '').replace(/\D/g, '').slice(0, 10);
+      if (el.value !== digitsOnly) el.value = digitsOnly;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tabDonors').style.display = (tab === 'donors') ? 'block' : 'none';
+      document.getElementById('tabReceipts').style.display = (tab === 'receipts') ? 'block' : 'none';
+      document.getElementById('tabDonorsBtn').classList.toggle('active', tab === 'donors');
+      document.getElementById('tabReceiptsBtn').classList.toggle('active', tab === 'receipts');
+      if (tab === 'receipts' && !currentReceipts.length) loadAdminReceipts();
+    }
+
+    async function callApi(payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 20000);
+      try {
+        const res = await fetch(SHEET_API_URL, {
+          method: 'POST', redirect: 'follow', signal: controller.signal,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        try { return JSON.parse(text); }
+        catch { return { ok: false, error: 'सर्वर से JSON नहीं मिला: ' + text.slice(0, 140) }; }
+      } catch (err) {
+        return { ok: false, error: err.name === 'AbortError' ? 'Timeout' : ('नेटवर्क एरर: ' + err.message) };
+      } finally { clearTimeout(timer); }
+    }
+
+    async function loginAdmin() {
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value.trim();
+      if (!u || !p) return showMsg('loginMsg', 'यूज़रनेम और पासवर्ड भरें।', false);
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true; btn.textContent = 'लॉगिन हो रहा है...';
+      const data = await callApi({ action: 'login', username: u, password: p });
+      btn.disabled = false; btn.textContent = 'लॉगिन करें';
+      if (!data.ok) return showMsg('loginMsg', data.error || 'लॉगिन असफल', false);
+      creds = { username: u, password: p };
+      try { sessionStorage.setItem('kf_admin_session', JSON.stringify(creds)); } catch (e) {}
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('dashboardSection').style.display = 'block';
+      document.getElementById('logoutBtn').style.display = 'inline-block';
+      syncDonorAuthorityBadge();
+      refreshAll();
+    }
+
+    function logoutAdmin() {
+      creds = { username: "", password: "" };
+      currentReceipts = [];
+      try { sessionStorage.removeItem('kf_admin_session'); } catch (e) {}
+      document.getElementById('dashboardSection').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = 'none';
+      const topBadge = document.getElementById('donorLockBadgeTop'); if (topBadge) topBadge.style.display = 'none';
+      document.getElementById('loginSection').style.display = 'block';
+      document.getElementById('loginPass').value = '';
+    }
+
+    async function refreshAll() {
+      await Promise.all([loadAdminDonors(), loadAdminReceipts()]);
+      renderHiddenDonors();
+    }
+
+    async function loadAdminDonors() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = '<tr><td colspan="7">लोड हो रहा है...</td></tr>';
+      try {
+        const res = await fetch(`${SHEET_API_URL}?action=donors&t=${Date.now()}`, { redirect: 'follow' });
+        const json = await res.json();
+        currentDonors = (json.donors || []).sort((a, b) => Number(b.amount || 0) - Number(a.amount || 0));
+        if (!currentDonors.length) {
+          tbody.innerHTML = '<tr><td colspan="7">अभी कोई सहयोगी दर्ज नहीं है।</td></tr>';
+          return;
+        }
+        tbody.innerHTML = currentDonors.map((d, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td>${escapeHtml(d.name)}</td>
+            <td>${escapeHtml(d.city)}</td>
+            <td>${escapeHtml(d.purpose)}</td>
+            <td style="text-align:right;font-weight:700;color:#166534;">₹${Number(d.amount || 0).toLocaleString('en-IN')}</td>
+            <td><button class="gold" onclick="openReceiptByIndex(${i})">🧾 PDF रसीद</button></td>
+            <td><button class="danger" onclick="deleteDonor('${escapeHtml(d.id)}')">हटाएं</button></td>
+          </tr>`).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color:#991b1b;">लिस्ट लोड नहीं हो सकी: ${escapeHtml(e.message)}</td></tr>`;
+      }
+    }
+
+    async function loadAdminReceipts() {
+      const tbody = document.getElementById('receiptsTableBody');
+      tbody.innerHTML = '<tr><td colspan="5">रसीद रिकॉर्ड लोड हो रहा है...</td></tr>';
+      const data = await callApi({ action: 'getReceipts', username: creds.username, password: creds.password });
+      if (!data.ok) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:#991b1b;">${escapeHtml(data.error || 'Apps Script अपडेट करके New version से Deploy करें')}</td></tr>`;
+        return;
+      }
+      currentReceipts = (data.receipts || []).slice().reverse();
+      renderReceiptsTable();
+    }
+
+    function renderReceiptsTable() {
+      const q = (document.getElementById('receiptSearch').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('receiptsTableBody');
+      const filtered = currentReceipts.filter(r =>
+        String(r.receiptNo || '').toLowerCase().includes(q) ||
+        String(r.name || '').toLowerCase().includes(q) ||
+        String(r.phone || '').toLowerCase().includes(q) ||
+        String(r.chequeNo || '').toLowerCase().includes(q)
+      );
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="5">कोई सेव की गई रसीद नहीं मिली।</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.receiptNo)}</strong></td>
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(r.name)}</td>
+          <td style="text-align:right;font-weight:700;color:#166534;">₹${Number(r.amount || 0).toLocaleString('en-IN')}</td>
+          <td><button class="gold" onclick='openSavedReceipt(${JSON.stringify(r).replace(/'/g, "&#39;")})'>🧾 खोलें / PDF</button></td>
+        </tr>`).join('');
+    }
+
+    async function addDonorAndSaveReceipt() {
+      const name = document.getElementById('dName').value.trim();
+      const dPhoneEl = document.getElementById('dPhone'); sanitizePhoneInput(dPhoneEl); const phone = dPhoneEl.value.trim();
+      const city = document.getElementById('dCity').value.trim() || 'छिबरामऊ, कन्नौज';
+      const purpose = document.getElementById('dPurpose').value.trim() || 'स्नेह धाम / सामूहिक कन्या विवाह 2027';
+      const amount = Number(document.getElementById('dAmount').value || 0);
+      const mode = normalizeMode(document.getElementById('dMode').value);
+      const refNo = getRefLabel(mode) ? document.getElementById('dRefNo').value.trim() : '';
+      if (!name) return showMsg('donorMsg', 'सहयोगी का नाम ज़रूरी है।', false);
+
+      const btn = document.getElementById('saveAndReceiptBtn');
+      btn.disabled = true; btn.textContent = 'सेव हो रहा है...';
+      showMsg('donorMsg', 'सहयोगी सूची और रसीद रिकॉर्ड सेव हो रहे हैं...', true);
+
+      const donorRes = await callApi({
+        action: 'addDonor', username: creds.username, password: creds.password,
+        donor: { name, city, purpose, amount, status: FIXED_STATUS }
+      });
+      if (!donorRes.ok) {
+        btn.disabled = false; btn.textContent = 'जोड़ें, रसीद सेव करें और PDF बनाएं';
+        return showMsg('donorMsg', donorRes.error || 'सूची में जोड़ने में त्रुटि', false);
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('hi-IN');
+      const nextLocalNo = computeNextLocalSerial();
+
+      const receiptData = {
+        receiptNo: nextLocalNo, date: dateStr, donorId: donorRes.id || '',
+        name, phone, city, purpose, amount, mode, status: FIXED_STATUS, chequeNo: refNo, autoSerial: true
+      };
+
+      const recRes = await callApi({
+        action: 'saveReceipt', username: creds.username, password: creds.password,
+        receipt: receiptData
+      });
+
+      const finalRNo = (recRes.ok && recRes.receiptNo) ? recRes.receiptNo : nextLocalNo;
+      btn.disabled = false; btn.textContent = 'जोड़ें, रसीद सेव करें और PDF बनाएं';
+
+      document.getElementById('dName').value = '';
+      document.getElementById('dPhone').value = '';
+      document.getElementById('dAmount').value = '';
+      document.getElementById('dRefNo').value = '';
+      toggleRefBox('d');
+
+      await refreshAll();
+
+      activeReceipt = { ...receiptData, receiptNo: finalRNo, rNo: finalRNo, phone: phone || '-' };
+      document.getElementById('rPhone').value = phone;
+      document.getElementById('rMode').value = mode;
+      toggleRefBox('r');
+      document.getElementById('rRefNo').value = refNo;
+      document.getElementById('rNo').value = finalRNo;
+      syncReceipt();
+
+      if (recRes.ok) {
+        showMsg('donorMsg', `सहयोगी सूची में जुड़ गया और रसीद (${finalRNo}) Receipts टैब में सेव हो गई।`, true);
+        showMsg('receiptSaveMsg', `रसीद ${finalRNo} Google Sheet के Receipts टैब में स्थायी रूप से सेव हो गई।`, true);
+      } else {
+        showMsg('donorMsg', 'सहयोगी जुड़ गया, पर रसीद सेव नहीं हो सकी।', false);
+        showMsg('receiptSaveMsg', recRes.error || 'रसीद सेव नहीं हो सकी।', false);
+      }
+
+      document.getElementById('receiptModal').style.display = 'flex';
+    }
+
+    function openReceiptByIndex(idx) {
+      const d = currentDonors[idx];
+      if (!d) return;
+      const now = new Date();
+      const rNo = computeNextLocalSerial();
+      const dateStr = now.toLocaleDateString('hi-IN');
+      const mode = normalizeMode(document.getElementById('dMode').value);
+      const refNo = getRefLabel(mode) ? document.getElementById('dRefNo').value.trim() : '';
+      activeReceipt = {
+        donorId: d.id || '', name: d.name || '-', phone: '-', city: d.city || '-',
+        purpose: d.purpose || 'स्नेह धाम / सामूहिक कन्या विवाह 2027',
+        amount: Number(d.amount || 0), status: FIXED_STATUS, mode, chequeNo: refNo, rNo, date: dateStr
+      };
+      document.getElementById('rPhone').value = '';
+      document.getElementById('rMode').value = mode;
+      toggleRefBox('r');
+      document.getElementById('rRefNo').value = refNo;
+      document.getElementById('rNo').value = activeReceipt.rNo;
+      const issuer = resolvePermanentIssuer(activeReceipt);
+      saveReceiptIssuerLock(activeReceipt.rNo, issuer);
+      showMsg('receiptSaveMsg', `🔒 स्थायी लॉक: यह रसीद पहले "${issuer.fullName} (${issuer.role})" के नाम से बनी है — लॉगिन बदलने पर भी नहीं बदलेगी।`, true);
+      syncReceipt();
+      document.getElementById('receiptModal').style.display = 'flex';
+    }
+
+    function openSavedReceipt(r) {
+      const mode = normalizeMode(r.mode);
+      const refNo = String(r.chequeNo || '').trim();
+      activeReceipt = {
+        donorId: r.donorId || '', name: r.name || '-', phone: r.phone || '-', city: r.city || '-',
+        purpose: r.purpose || '-', amount: Number(r.amount || 0), status: FIXED_STATUS,
+        mode, chequeNo: refNo, rNo: r.receiptNo || '-', date: r.date || '-'
+      };
+      document.getElementById('rPhone').value = activeReceipt.phone === '-' ? '' : activeReceipt.phone;
+      document.getElementById('rMode').value = mode;
+      toggleRefBox('r');
+      document.getElementById('rRefNo').value = refNo;
+      document.getElementById('rNo').value = activeReceipt.rNo;
+      document.getElementById('receiptSaveMsg').style.display = 'none';
+      syncReceipt();
+      document.getElementById('receiptModal').style.display = 'flex';
+    }
+
+    function syncReceipt() {
+      const rPhoneEl = document.getElementById('rPhone'); sanitizePhoneInput(rPhoneEl); const phone = rPhoneEl.value.trim() || '-';
+      const mode = normalizeMode(document.getElementById('rMode').value);
+      const label = getRefLabel(mode);
+      const refNo = label ? document.getElementById('rRefNo').value.trim() : '';
+      const rNo = document.getElementById('rNo').value.trim() || activeReceipt.rNo;
+      activeReceipt.phone = phone; activeReceipt.mode = mode; activeReceipt.chequeNo = refNo; activeReceipt.rNo = rNo;
+
+      document.getElementById('outRNo').textContent = rNo;
+      document.getElementById('outRDate').textContent = activeReceipt.date;
+      document.getElementById('outName').textContent = activeReceipt.name;
+      document.getElementById('outPhone').textContent = phone;
+      document.getElementById('outCity').textContent = activeReceipt.city;
+      document.getElementById('outMode').textContent = mode;
+
+      const refRow = document.getElementById('outRefRow');
+      if (label) {
+        refRow.style.display = 'block';
+        document.getElementById('outRefLabel').textContent = label + ':';
+        document.getElementById('outRefNo').textContent = refNo || '-';
+      } else {
+        refRow.style.display = 'none';
+        document.getElementById('outRefNo').textContent = '-';
+      }
+
+      document.getElementById('outPurpose').textContent = activeReceipt.purpose;
+      document.getElementById('outAmount').textContent = '₹' + Number(activeReceipt.amount || 0).toLocaleString('en-IN');
+      applyAuthorityToDonorsReceipt();
+    }
+
+    function shareReceiptWhatsApp() {
+      const cleanPhone = (activeReceipt.phone || '').replace(/\D/g, '');
+      const waNum = cleanPhone.length === 10 ? ('91' + cleanPhone) : (cleanPhone.length > 10 ? cleanPhone : '');
+      const label = getRefLabel(activeReceipt.mode);
+      const refLine = (label && activeReceipt.chequeNo) ? ` | ${label}: ${activeReceipt.chequeNo}` : '';
+      const text = encodeURIComponent(
+        `नमस्ते ${activeReceipt.name} जी,\nक्रियांश फाउंडेशन की ओर से आपके सहयोग के लिए हार्दिक आभार।\n` +
+        `रसीद सं०: ${activeReceipt.rNo} | दिनांक: ${activeReceipt.date}\n` +
+        `राशि: ₹${Number(activeReceipt.amount || 0).toLocaleString('en-IN')} | माध्यम: ${activeReceipt.mode}${refLine} | उद्देश्य: ${activeReceipt.purpose}\n` +
+        `प्रमोशन व विवरण: kriyanshfoundation.org | 📞 +91 9194092232`
+      );
+      const url = waNum ? `https://wa.me/${waNum}?text=${text}` : `https://wa.me/?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    function closeModal(e, id) {
+      if (e.target.id === id) document.getElementById(id).style.display = 'none';
+    }
+
+    const HIDDEN_DONORS_KEY = "kf_hidden_donors_v1";
+
+    function getHiddenDonors() {
+      try { return JSON.parse(localStorage.getItem(HIDDEN_DONORS_KEY) || "[]"); }
+      catch (e) { return []; }
+    }
+
+    function saveHiddenDonors(list) {
+      try { localStorage.setItem(HIDDEN_DONORS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function renderHiddenDonors() {
+      const list = getHiddenDonors();
+      const sec = document.getElementById('hiddenDonorsSection');
+      const tbody = document.getElementById('hiddenDonorsBody');
+      if (!sec || !tbody) return;
+      if (!list.length) {
+        sec.style.display = 'none';
+        return;
+      }
+      sec.style.display = 'block';
+      tbody.innerHTML = list.map((d, i) => `
+        <tr>
+          <td><strong>${escapeHtml(d.name)}</strong></td>
+          <td>${escapeHtml(d.city)}</td>
+          <td>${escapeHtml(d.purpose)}</td>
+          <td style="text-align:right;font-weight:700;color:#991b1b;">₹${Number(d.amount || 0).toLocaleString('en-IN')}</td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="secondary" style="padding:6px 11px;font-size:0.82rem;" onclick="restoreDonor(${i})">↩ वापस लगाएं</button>
+            <button class="danger" style="padding:6px 10px;font-size:0.82rem;" onclick="removeHiddenForever(${i})">✕</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    async function deleteDonor(id) {
+      const target = currentDonors.find(x => String(x.id) === String(id));
+      const data = await callApi({ action: 'deleteDonor', username: creds.username, password: creds.password, id });
+      if (!data.ok) return showMsg('donorMsg', data.error || 'हटाया नहीं जा सका', false);
+      if (target) {
+        const hidden = getHiddenDonors();
+        hidden.unshift({
+          name: target.name || '',
+          city: target.city || 'छिबरामऊ, कन्नौज',
+          purpose: target.purpose || 'स्नेह धाम / सामूहिक कन्या विवाह 2027',
+          amount: Number(target.amount || 0),
+          status: target.status || FIXED_STATUS
+        });
+        saveHiddenDonors(hidden);
+      }
+      showMsg('donorMsg', 'सहयोगी को मुख्य वेबसाइट से हटा दिया गया है। नीचे "हटाए गए सहयोगी" से आप इसे कभी भी वापस लगा सकते हैं।', true);
+      await loadAdminDonors();
+      renderHiddenDonors();
+    }
+
+    async function restoreDonor(idx) {
+      const hidden = getHiddenDonors();
+      const d = hidden[idx];
+      if (!d) return;
+      showMsg('donorMsg', `"${d.name}" को मुख्य वेबसाइट (index.html) पर वापस लगाया जा रहा है...`, true);
+      const res = await callApi({
+        action: 'addDonor',
+        username: creds.username,
+        password: creds.password,
+        donor: { name: d.name, city: d.city, purpose: d.purpose, amount: d.amount, status: d.status || FIXED_STATUS }
+      });
+      if (!res.ok) return showMsg('donorMsg', res.error || 'वापस नहीं लगाया जा सका', false);
+      hidden.splice(idx, 1);
+      saveHiddenDonors(hidden);
+      showMsg('donorMsg', `✅ "${d.name}" को दोबारा मुख्य वेबसाइट (index.html) पर लगा दिया गया है।`, true);
+      await loadAdminDonors();
+      renderHiddenDonors();
+    }
+
+    function removeHiddenForever(idx) {
+      const hidden = getHiddenDonors();
+      hidden.splice(idx, 1);
+      saveHiddenDonors(hidden);
+      renderHiddenDonors();
+    }
+
+    // Auto-login if sessionStorage already has admin credentials
+    (function autoLoginFromSession() {
+      try {
+        const saved = sessionStorage.getItem('kf_admin_session');
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.username && parsed.password) {
+          creds = { username: parsed.username, password: parsed.password };
+          document.getElementById('loginSection').style.display = 'none';
+          document.getElementById('dashboardSection').style.display = 'block';
+          document.getElementById('logoutBtn').style.display = 'inline-block';
+          refreshAll();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

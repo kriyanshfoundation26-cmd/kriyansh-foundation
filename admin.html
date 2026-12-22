@@ -33,26 +33,6 @@
       font-weight: 700;
     }
 
-    /* Active Session Column / Strip */
-    .session-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      background: #f8fafc;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-    }
-    .session-col {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 12px;
-    }
-    .session-col-label { font-size: 0.76rem; color: #64748b; font-weight: 700; }
-    .session-col-val { font-size: 0.94rem; color: #0f2c59; font-weight: 800; margin-top: 2px; }
-
     /* Master Dashboard Hub (5 Big Cards) */
     .hub-grid {
       display: grid;
@@ -98,7 +78,7 @@
 
     details.cred-box {
       margin-top: 28px;
-      opacity: 0.72;
+      opacity: 0.85;
       border: 1px dashed #cbd5e1;
       border-radius: 10px;
       padding: 10px 14px;
@@ -208,20 +188,6 @@
           <button onclick="updateCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
         </div>
         <div id="credMsg" class="msg"></div>
-
-        <div style="margin-top:16px;overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;background:#fff;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;">
-            <thead>
-              <tr style="background:#0f2c59;color:#fff;">
-                <th style="padding:8px 10px;text-align:left;font-size:0.84rem;">खाता / भूमिका</th>
-                <th style="padding:8px 10px;text-align:left;font-size:0.84rem;">यूज़रनेम</th>
-                <th style="padding:8px 10px;text-align:left;font-size:0.84rem;">पासवर्ड</th>
-                <th style="padding:8px 10px;text-align:left;font-size:0.84rem;">अपडेट / रीसेट</th>
-              </tr>
-            </thead>
-            <tbody id="credDirectoryBody"></tbody>
-          </table>
-        </div>
       </details>
     </div>
   </div>
@@ -300,7 +266,7 @@
       return { fullName: 'श्री दीपक शाक्य', role: 'प्रबंध न्यासी' };
     }
 
-        function openWhoModal() {
+    function openWhoModal() {
       document.getElementById('whoName').textContent = creds.fullName || '-';
       document.getElementById('whoRole').textContent = creds.role || '-';
       document.getElementById('whoUser').textContent = creds.username || '-';
@@ -343,26 +309,24 @@
       if (!u || !p) return showMsg('loginMsg', 'यूज़रनेम और पासवर्ड भरें।', false);
 
       const btn = document.getElementById('loginBtn');
-      btn.disabled = true; btn.textContent = 'लॉगिन हो रहा है...';
+      btn.disabled = true;
+      btn.textContent = 'लॉगिन हो रहा है...';
 
       const data = await callApi({ action: 'login', username: u, password: p });
-      btn.disabled = false; btn.textContent = 'लॉगिन करें';
 
-      if (!data.ok) {
-        const defs = getDefaultCredDirectory();
-        const defMatch = defs.find(r => r.username.toLowerCase() === u.toLowerCase() && r.password === p);
-        if (!defMatch) {
-          return showMsg('loginMsg', data.error || 'गलत यूज़रनेम या पासवर्ड', false);
-        }
-        saveCredDirectory(defs);
+      btn.disabled = false;
+      btn.textContent = 'लॉगिन करें';
+
+      if (!data || !data.ok) {
+        return showMsg('loginMsg', (data && data.error) || 'गलत यूज़रनेम या पासवर्ड', false);
       }
 
       const meta = resolveUserMeta(u);
       creds = {
         username: u,
         password: p,
-        fullName: (data && data.fullName) ? data.fullName : meta.fullName,
-        role: (data && data.role) ? data.role : meta.role
+        fullName: data.fullName || meta.fullName,
+        role: data.role || meta.role
       };
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
       showDashboard();
@@ -383,6 +347,7 @@
       const newUsername = document.getElementById('newUser').value.trim();
       const newPassword = document.getElementById('newPass').value.trim();
       if (!newUsername || !newPassword) return showMsg('credMsg', 'नया यूज़रनेम और पासवर्ड दोनों भरें।', false);
+
       const data = await callApi({
         action: 'updateCredentials',
         username: creds.username,
@@ -390,7 +355,8 @@
         newUsername,
         newPassword
       });
-      if (!data.ok) return showMsg('credMsg', data.error || 'अपडेट नहीं हो सका', false);
+      if (!data || !data.ok) return showMsg('credMsg', (data && data.error) || 'अपडेट नहीं हो सका', false);
+
       creds.username = newUsername;
       creds.password = newPassword;
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
@@ -418,197 +384,6 @@
         }
       } catch (e) {}
     })();
-
-    const CRED_DIR_KEY = "kf_cred_directory_v1";
-    let revealCredRows = {};
-
-    function getDefaultCredDirectory() {
-      return [
-        { id: "deepak", label: "प्रबंध न्यासी (दीपक शाक्य)", username: "deepak_mt", password: "KF@Deepak#2027" },
-        { id: "jaiprakash", label: "सह-न्यासी (जय प्रकाश)", username: "jp_ct", password: "KF@Jai#2027" }
-      ];
-    }
-
-    function getCredDirectory() {
-      try {
-        const raw = localStorage.getItem(CRED_DIR_KEY);
-        if (!raw) return getDefaultCredDirectory();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed) || !parsed.length) return getDefaultCredDirectory();
-        const hasMt = parsed.some(r => String(r.username || "").toLowerCase() === "deepak_mt");
-        if (!hasMt && parsed.some(r => String(r.username || "").toLowerCase() === "admin" && r.password === "Kriyansh@2027")) {
-          const migrated = getDefaultCredDirectory();
-          saveCredDirectory(migrated);
-          return migrated;
-        }
-        return parsed;
-      } catch (e) {
-        return getDefaultCredDirectory();
-      }
-    }
-
-    function saveCredDirectory(list) {
-      try { localStorage.setItem(CRED_DIR_KEY, JSON.stringify(list)); } catch (e) {}
-    }
-
-    function isManagingTrusteeSession() {
-      const u = String((creds && creds.username) || "").trim().toLowerCase();
-      const role = String((creds && creds.role) || "").toLowerCase();
-      return u === "admin" || u === "deepak" || u === "deepak_mt" || role.includes("प्रबंध");
-    }
-
-    function renderCredDirectory() {
-      const tbody = document.getElementById("credDirectoryBody");
-      if (!tbody) return;
-      const allList = getCredDirectory();
-      const isAdmin = isManagingTrusteeSession();
-      const activeUser = String((creds && creds.username) || "").trim().toLowerCase();
-
-      const visibleItems = allList
-        .map((row, idx) => ({ row, idx }))
-        .filter(({ row }) => {
-          const rUser = String(row.username || "").trim().toLowerCase();
-          if (isAdmin) return row.id === "deepak" || rUser === activeUser;
-          return row.id === "jaiprakash" || rUser === activeUser;
-        });
-
-      tbody.innerHTML = visibleItems.map(({ row, idx }) => {
-        const shown = !!revealCredRows[row.id];
-        return `
-          <tr>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:700;font-size:0.84rem;">${row.label}</td>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:0.84rem;">
-              <input id="dirUser_${idx}" type="text" value="${row.username}" style="padding:6px 8px;font-size:0.84rem;" />
-            </td>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-size:0.84rem;">
-              <div style="display:flex;gap:6px;align-items:center;">
-                <input id="dirPass_${idx}" type="${shown ? "text" : "password"}" value="${row.password}" style="padding:6px 8px;font-size:0.84rem;" />
-                <button type="button" onclick="toggleDirPass('${row.id}')" style="padding:6px 8px;font-size:0.78rem;background:#475569;">${shown ? "🙈" : "👁️"}</button>
-              </div>
-            </td>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;white-space:nowrap;">
-              <button type="button" onclick="saveDirRow(${idx})" style="padding:6px 10px;font-size:0.8rem;background:#15803d;">सेव</button>
-              <button type="button" onclick="resetDirRow(${idx})" style="padding:6px 10px;font-size:0.8rem;background:#b91c1c;">रीसेट</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function toggleDirPass(id) {
-      revealCredRows[id] = !revealCredRows[id];
-      renderCredDirectory();
-    }
-
-    async function saveDirRow(idx) {
-      const list = getCredDirectory();
-      const row = list[idx];
-      if (!row) return;
-      const newUser = (document.getElementById("dirUser_" + idx).value || "").trim();
-      const newPass = (document.getElementById("dirPass_" + idx).value || "").trim();
-      if (!newUser || !newPass) return showMsg("credMsg", "यूज़रनेम और पासवर्ड खाली न रखें।", false);
-
-      const oldUser = row.username;
-      row.username = newUser;
-      row.password = newPass;
-      saveCredDirectory(list);
-
-      if (creds.username === oldUser || creds.username === newUser) {
-        creds.username = newUser;
-        creds.password = newPass;
-        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-      }
-
-      const apiRes = await callApi({
-        action: "updateCredentials",
-        username: creds.username || oldUser,
-        password: creds.password || newPass,
-        newUsername: newUser,
-        newPassword: newPass
-      });
-      renderCredDirectory();
-      if (apiRes && apiRes.ok) {
-        showMsg("credMsg", `${row.label} का यूज़रनेम/पासवर्ड सेव व शीट सिंक हो गया।`, true);
-      } else {
-        showMsg("credMsg", `${row.label} के लिए लोकल अपडेट सेव हो गया (शीट सिंक: ${(apiRes && apiRes.error) || "जांचें"})।`, true);
-      }
-    }
-
-    function resetDirRow(idx) {
-      const defaults = getDefaultCredDirectory();
-      const list = getCredDirectory();
-      const def = defaults[idx];
-      if (!def || !list[idx]) return;
-      list[idx].username = def.username;
-      list[idx].password = def.password;
-      saveCredDirectory(list);
-      renderCredDirectory();
-      showMsg("credMsg", `${def.label} डिफ़ॉल्ट पर रीसेट हो गया।`, true);
-    }
-
-    // Sync directory credentials on login + allow directory fallback
-    const _origLoginAdmin = loginAdmin;
-    loginAdmin = async function() {
-      const u = document.getElementById("loginUser").value.trim();
-      const p = document.getElementById("loginPass").value.trim();
-      const dir = getCredDirectory();
-      const matched = dir.find(r => r.username.toLowerCase() === u.toLowerCase() && r.password === p);
-
-      const btn = document.getElementById("loginBtn");
-      if (!u || !p) return showMsg("loginMsg", "यूज़रनेम और पासवर्ड भरें।", false);
-      btn.disabled = true; btn.textContent = "लॉगिन हो रहा है...";
-      const data = await callApi({ action: "login", username: u, password: p });
-      btn.disabled = false; btn.textContent = "लॉगिन करें";
-
-      if (data && data.ok) {
-        const meta = resolveUserMeta(u);
-        creds = {
-          username: u,
-          password: p,
-          fullName: data.fullName || meta.fullName,
-          role: data.role || meta.role
-        };
-        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-        showDashboard();
-        renderCredDirectory();
-        return;
-      }
-
-      if (matched) {
-        const meta = resolveUserMeta(matched.username);
-        creds = {
-          username: matched.username,
-          password: matched.password,
-          fullName: meta.fullName,
-          role: meta.role
-        };
-        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-        showDashboard();
-        renderCredDirectory();
-        return;
-      }
-
-      // If backend hasn't been redeployed yet with new Code.gs, allow direct match against new defaults if exact credentials entered
-      const defs = getDefaultCredDirectory();
-      const defMatch = defs.find(r => r.username.toLowerCase() === u.toLowerCase() && r.password === p);
-      if (defMatch) {
-        saveCredDirectory(defs);
-        const meta = resolveUserMeta(defMatch.username);
-        creds = { username: defMatch.username, password: defMatch.password, fullName: meta.fullName, role: meta.role };
-        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-        showDashboard();
-        renderCredDirectory();
-        return;
-      }
-      return showMsg("loginMsg", (data && data.error) || "गलत यूज़रनेम या पासवर्ड", false);
-    };
-
-    const _origShowDashboard = showDashboard;
-    showDashboard = function() {
-      _origShowDashboard();
-      renderCredDirectory();
-    };
-
   </script>
 </body>
 </html>

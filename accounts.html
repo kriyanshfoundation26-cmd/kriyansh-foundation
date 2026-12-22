@@ -3,179 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>क्रियांश फाउंडेशन | प्राइवेट फंड एवं खर्च प्रबंधन (Management Portal)</title>
+  <title>क्रियांश फाउंडेशन | नया अकाउंट लेज़र व शीट पोर्टल</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --primary: #0f2c59;
       --primary-dark: #071936;
-      --primary-light: #1e427a;
       --income: #15803d;
       --income-bg: #dcfce7;
       --expense: #b91c1c;
       --expense-bg: #fee2e2;
       --accent: #d97706;
       --accent-soft: #fef3c7;
-      --bg-body: #f1f5f9;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border: #e2e8f0;
-      --shadow-sm: 0 4px 12px rgba(15, 44, 89, 0.06);
-      --shadow-md: 0 14px 34px rgba(15, 44, 89, 0.12);
-      --radius: 16px;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.55;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
       min-height: 100vh;
     }
-
-    /* ---------------- LOGIN SCREEN ---------------- */
-    .login-wrapper {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top right, #1e427a 0%, #0f2c59 55%, #071936 100%);
-    }
-
-    .login-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 36px 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      border-top: 6px solid #f59e0b;
-      text-align: center;
-    }
-
-    .login-logo {
-      width: 74px;
-      height: 74px;
-      border-radius: 50%;
-      margin: 0 auto 14px;
-      border: 2px solid var(--border);
-      overflow: hidden;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .login-logo img { width: 100%; height: 100%; object-fit: contain; }
-
-    .login-card h1 { font-size: 1.38rem; font-weight: 800; color: var(--primary); }
-    .login-subtitle { font-size: 0.86rem; color: var(--text-muted); margin: 4px 0 24px; }
-
-    .form-group { text-align: left; margin-bottom: 16px; }
-    .form-group label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .form-control:focus {
-      border-color: var(--primary);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(15, 44, 89, 0.1);
-    }
-
-
-    .pwd-wrap { position: relative; display: flex; align-items: center; }
-    .pwd-wrap .form-control { padding-right: 42px; }
-    .pwd-eye {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.05rem;
-      color: #475569;
-      padding: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .pwd-eye:hover { color: var(--primary); }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      border: none;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.94rem;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-light); }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0f172a; }
-    .btn-income { background: var(--income); color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid #cbd5e1; }
-    .btn-full { width: 100%; padding: 13px; font-size: 1rem; }
-
-    .alert-box {
-      padding: 11px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-top: 14px;
-      display: none;
-      text-align: left;
-    }
-    .alert-error { background: var(--expense-bg); color: var(--expense); border: 1px solid #fecaca; }
-    .alert-success { background: var(--income-bg); color: var(--income); border: 1px solid #bbf7d0; }
-
-    /* ---------------- DASHBOARD LAYOUT ---------------- */
-    #dashboardView { display: none; }
-
     .topbar {
       background: var(--primary-dark);
-      color: #ffffff;
+      color: #fff;
       padding: 14px 0;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
-
-    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 18px; }
-
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
     .topbar-inner {
       display: flex;
       flex-wrap: wrap;
@@ -183,833 +49,538 @@
       justify-content: space-between;
       gap: 12px;
     }
-
-    .brand-mini { display: flex; align-items: center; gap: 10px; }
-    .brand-mini img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; }
-    .brand-mini h2 { font-size: 1.08rem; font-weight: 800; line-height: 1.2; }
-    .brand-mini span { font-size: 0.76rem; color: #fde68a; }
-
-    .user-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .user-badge {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img { width: 40px; height: 40px; border-radius: 50%; background: #fff; padding: 2px; object-fit: contain; }
+    .brand h1 { font-size: 1.08rem; font-weight: 800; }
+    .brand span { font-size: 0.76rem; color: #fde68a; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge-user {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
     }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-income { background: var(--income); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-danger { background: #dc2626; color: #fff; }
 
-    .main-content { padding: 26px 0 48px; }
-
-    /* Summary Cards */
+    main { padding: 22px 0 46px; }
+    .status-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
-
-    .sum-card {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 44, 89, 0.05);
       border-top: 5px solid var(--primary);
     }
+    .card.inc { border-top-color: var(--income); }
+    .card.exp { border-top-color: var(--expense); }
+    .card.bal { border-top-color: var(--accent); background: linear-gradient(135deg, #fffbeb 0%, #fff 100%); }
+    .card-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .card-val { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+    .card.inc .card-val { color: var(--income); }
+    .card.exp .card-val { color: var(--expense); }
+    .card-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
-    .sum-card.income-card { border-top-color: var(--income); }
-    .sum-card.expense-card { border-top-color: var(--expense); }
-    .sum-card.balance-card { border-top-color: var(--accent); background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%); }
-
-    .sum-label { font-size: 0.84rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
-    .sum-value { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-    .sum-card.income-card .sum-value { color: var(--income); }
-    .sum-card.expense-card .sum-value { color: var(--expense); }
-    .sum-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
-
-    /* Entry Card */
-    .panel-card {
-      background: #fff;
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+    .panel {
+      background: var(--card);
       border: 1px solid var(--border);
-      margin-bottom: 24px;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(15, 44, 89, 0.05);
     }
-
     .panel-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 10px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
     }
-
-    .panel-head h3 { font-size: 1.15rem; color: var(--primary); font-weight: 800; }
-
-    .lock-note {
-      font-size: 0.8rem;
+    .panel-head h2 { font-size: 1.1rem; color: var(--primary); font-weight: 800; }
+    .lock-pill {
       background: var(--accent-soft);
       color: #92400e;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
+      font-size: 0.78rem;
       font-weight: 700;
     }
-
-    .entry-grid {
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
+    .fg label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .fc {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #f8fafc;
+    }
+    .fc:focus { outline: none; border-color: var(--primary); background: #fff; }
+    .alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      display: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .alert-ok { background: var(--income-bg); color: var(--income); border: 1px solid #86efac; }
+    .alert-err { background: var(--expense-bg); color: var(--expense); border: 1px solid #fca5a5; }
 
-    /* Ledger Controls */
-    .filter-bar {
+    .filters {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-
-    .filter-bar .form-control { width: auto; min-width: 150px; flex: 1; padding: 9px 12px; font-size: 0.88rem; }
+    .filters .fc { width: auto; min-width: 150px; flex: 1; padding: 8px 11px; font-size: 0.86rem; }
 
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 880px; }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; }
     thead { background: var(--primary); color: #fff; }
-    th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.84rem; line-height: 1.35; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; font-size: 0.84rem; text-align: left; vertical-align: top; }
     tbody tr:hover { background: #f8fafc; }
-
-    .pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-    .pill-income { background: var(--income-bg); color: var(--income); }
-    .pill-expense { background: var(--expense-bg); color: var(--expense); }
-
-    .audit-tag {
-      font-size: 0.78rem;
-      background: #eff6ff;
-      color: var(--primary);
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-weight: 700;
-      display: inline-block;
-    }
-    .audit-time { display: block; font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 18px;
-    }
-
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 430px;
-      border-radius: 18px;
-      padding: 26px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
-    }
-
-    .modal-box h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.2rem; }
-    .modal-box p { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 18px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; }
+    .pill-inc { background: var(--income-bg); color: var(--income); }
+    .pill-exp { background: var(--expense-bg); color: var(--expense); }
+    .tag-lock { display: inline-block; background: #eff6ff; color: var(--primary); padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+    .sub-txt { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 
     @media print {
-      @page { size: A4 portrait; margin: 7mm; }
-      .topbar, #entryPanel, .filter-bar, .no-print { display: none !important; }
-      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .container { max-width: 100% !important; padding: 0 !important; }
-      .main-content { padding: 4px 0 !important; }
-      .summary-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 6px !important;
-        margin-bottom: 10px !important;
-      }
-      .sum-card { padding: 7px 8px !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
-      .sum-label { font-size: 9px !important; margin-bottom: 2px !important; }
-      .sum-value { font-size: 13px !important; }
-      .sum-sub { font-size: 8px !important; }
-      .panel-card { padding: 8px !important; box-shadow: none !important; border: 1px solid #cbd5e1 !important; margin-bottom: 0 !important; }
-      .panel-head { margin-bottom: 6px !important; padding-bottom: 4px !important; }
-      .panel-head h3 { font-size: 12px !important; }
-      .table-wrap { overflow: visible !important; border: 1px solid #94a3b8 !important; border-radius: 4px !important; }
-      table { width: 100% !important; min-width: 0 !important; table-layout: fixed !important; border-collapse: collapse !important; }
-      th, td {
-        padding: 5px 4px !important;
-        font-size: 9px !important;
-        line-height: 1.25 !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-        white-space: normal !important;
-        vertical-align: top !important;
-      }
-      .pill { font-size: 8px !important; padding: 2px 5px !important; }
-      .audit-tag { font-size: 8px !important; padding: 1px 4px !important; }
-      .audit-time { font-size: 7.5px !important; }
+      .topbar, #entryPanel, .filters, .no-print { display: none !important; }
+      body { background: #fff; }
+      .panel, .card { box-shadow: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- ================= LOGIN VIEW (पब्लिक को सिर्फ़ यही दिखेगा) ================= -->
-  <div id="loginView" class="login-wrapper">
-    <div class="login-card">
-      <div class="login-logo">
-        <img src="logo.png" alt="क्रियांश फाउंडेशन" onerror="this.style.display='none'" />
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>क्रियांश फाउंडेशन — अकाउंट लेज़र व शीट (नया पोर्टल)</h1>
+          <span>सीधा Google Sheet (Transactions) सिंक • बिना पासवर्ड पॉपअप</span>
+        </div>
       </div>
-      <h1>क्रियांश फाउंडेशन</h1>
-      <p class="login-subtitle">प्राइवेट फंड एवं खर्च प्रबंधन पोर्टल (केवल मैनेजमेंट टीम)</p>
-
-      <form id="loginForm" onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label for="loginUserId">यूज़र आईडी (User ID)</label>
-          <input type="text" id="loginUserId" class="form-control" placeholder="अपना यूज़र आईडी लिखें" required />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">पासवर्ड (Password)</label>
-          <div class="pwd-wrap">
-            <input type="password" id="loginPassword" class="form-control" placeholder="अपना पासवर्ड लिखें" required />
-            <button type="button" class="pwd-eye" onclick="togglePwd('loginPassword', this)" title="पासवर्ड देखें/छुपाएं">👁️</button>
-          </div>
-        </div>
-        <button type="submit" id="loginBtn" class="btn btn-primary btn-full">🔐 सुरक्षित लॉगिन करें</button>
-      </form>
-
-      <div id="loginAlert" class="alert-box alert-error"></div>
-      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
-        <a href="index.html" style="color:var(--primary);font-weight:700;font-size:0.9rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">← मुख्य वेबसाइट (Home)</a>
+      <div class="actions">
+        <a href="admin.html" class="btn btn-outline">← मास्टर डैशबोर्ड</a>
+        <a href="index.html" class="btn btn-outline">मुख्य वेबसाइट</a>
+        <span class="badge-user" id="userBadge">👤 श्री दीपक शाक्य (प्रबंध न्यासी)</span>
+        <button type="button" class="btn btn-outline" onclick="loadLedger()">🔄 शीट रिफ्रेश</button>
+        <button type="button" class="btn btn-danger" onclick="goAdmin()">लॉगआउट</button>
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- ================= DASHBOARD VIEW (लॉगिन के बाद ही खुलेगा) ================= -->
-  <div id="dashboardView">
-    <header class="topbar">
-      <div class="container topbar-inner">
-        <div class="brand-mini">
-          <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
-          <div>
-            <h2>क्रियांश फाउंडेशन — फंड ट्रैकर</h2>
-            <span>🔒 लॉक्ड ऑडिट लेज़र सिस्टम (कोई एडिट/डिलीट नहीं)</span>
-          </div>
-        </div>
-        <div class="user-actions">
-          <a href="index.html" class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;text-decoration:none;">← मुख्य वेबसाइट</a>
-          <span class="user-badge" id="activeUserBadge">👤 लोड हो रहा है...</span>
-          <button type="button" class="btn btn-gold" style="padding:7px 12px;font-size:0.82rem;" onclick="openCredModal()">🔑 ID / पासवर्ड बदलें</button>
-          <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:0.82rem;" onclick="refreshData()">🔄 रिफ्रेश</button>
-          <button type="button" class="btn btn-danger" style="padding:7px 12px;font-size:0.82rem;" onclick="logout()">लॉगआउट</button>
+  <main class="container">
+    <div class="status-bar">
+      <div id="syncStatus">📡 शीट स्थिति: कनेक्ट हो रहा है...</div>
+      <div id="sheetInfo">शीट टैब: <strong>Transactions</strong></div>
+    </div>
+
+    <section class="summary-grid">
+      <div class="card inc">
+        <div class="card-label">कुल प्राप्त फंड (Total Income)</div>
+        <div class="card-val" id="sumInc">₹0</div>
+        <div class="card-sub" id="cntInc">0 आय एंट्री</div>
+      </div>
+      <div class="card exp">
+        <div class="card-label">कुल खर्च (Total Expense)</div>
+        <div class="card-val" id="sumExp">₹0</div>
+        <div class="card-sub" id="cntExp">0 खर्च एंट्री</div>
+      </div>
+      <div class="card bal">
+        <div class="card-label">शेष उपलब्ध फंड (Available Balance)</div>
+        <div class="card-val" id="sumBal">₹0</div>
+        <div class="card-sub">कुल आय − कुल खर्च</div>
+      </div>
+      <div class="card">
+        <div class="card-label">प्रोजेक्ट-वाइज़ शेष</div>
+        <div class="card-val" style="font-size:1rem;line-height:1.65;" id="projSplit">
+          विवाह 2027: ₹0<br />स्नेह धाम: ₹0
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="container main-content">
-      <!-- Live Summary Cards -->
-      <section class="summary-grid">
-        <div class="sum-card income-card">
-          <div class="sum-label">कुल प्राप्त फंड (Total Income)</div>
-          <div class="sum-value" id="sumIncome">₹0</div>
-          <div class="sum-sub" id="countIncome">0 आय एंट्री</div>
-        </div>
-        <div class="sum-card expense-card">
-          <div class="sum-label">कुल खर्च (Total Expense)</div>
-          <div class="sum-value" id="sumExpense">₹0</div>
-          <div class="sum-sub" id="countExpense">0 खर्च एंट्री</div>
-        </div>
-        <div class="sum-card balance-card">
-          <div class="sum-label">शेष उपलब्ध फंड (Available Balance)</div>
-          <div class="sum-value" id="sumBalance">₹0</div>
-          <div class="sum-sub">कुल आय − कुल खर्च</div>
-        </div>
-        <div class="sum-card">
-          <div class="sum-label">प्रोजेक्ट-वाइज़ शेष (Vivah / Sneh Dham)</div>
-          <div class="sum-value" style="font-size:1.05rem;line-height:1.7;" id="projectSplit">
-            विवाह 2027: ₹0<br />स्नेह धाम: ₹0
+    <section class="panel" id="entryPanel">
+      <div class="panel-head">
+        <h2>➕ नई आय / खर्च एंट्री (सीधे Google Sheet में)</h2>
+        <span class="lock-pill" id="lockPill">🔒 लॉक्ड: श्री दीपक शाक्य (प्रबंध न्यासी)</span>
+      </div>
+      <form id="entryForm" onsubmit="saveEntry(event)">
+        <div class="form-grid">
+          <div class="fg">
+            <label for="fType">प्रकार (Type) *</label>
+            <select id="fType" class="fc" onchange="updateCats()" required>
+              <option value="Income">आय / प्राप्त फंड (Income)</option>
+              <option value="Expense">खर्च (Expense)</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fDate">तारीख (Date) *</label>
+            <input type="date" id="fDate" class="fc" required />
+          </div>
+          <div class="fg">
+            <label for="fParty">नाम / पार्टी का नाम *</label>
+            <input type="text" id="fParty" class="fc" placeholder="दानदाता या दुकानदार का नाम" required />
+          </div>
+          <div class="fg">
+            <label for="fCat">कैटेगरी / उद्देश्य *</label>
+            <select id="fCat" class="fc" required></select>
+          </div>
+          <div class="fg">
+            <label for="fMode">भुगतान का माध्यम *</label>
+            <select id="fMode" class="fc" required>
+              <option value="UPI / QR Code">UPI / QR Code</option>
+              <option value="Cash (नकद)">Cash (नकद)</option>
+              <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="fAmt">राशि (₹ में) *</label>
+            <input type="number" id="fAmt" class="fc" min="1" step="0.01" placeholder="उदाहरण: 2100" required />
+          </div>
+          <div class="fg">
+            <label for="fRec">रसीद / बिल नंबर</label>
+            <input type="text" id="fRec" class="fc" placeholder="उदाहरण: REC-101" />
+          </div>
+          <div class="fg">
+            <label for="fRem">विवरण / नोट</label>
+            <input type="text" id="fRem" class="fc" placeholder="संक्षिप्त विवरण लिखें" />
           </div>
         </div>
-      </section>
-
-      <!-- Add New Entry Form (Locked Author) -->
-      <section class="panel-card" id="entryPanel">
-        <div class="panel-head">
-          <h3>➕ नई आय / खर्च एंट्री दर्ज करें</h3>
-          <span class="lock-note" id="entryLockNote">🔒 यह एंट्री आपके नाम से लॉक होकर सेव होगी</span>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <button type="submit" id="btnSave" class="btn btn-income">💾 पक्की एंट्री सेव करें</button>
+          <span style="font-size:0.82rem;color:var(--muted);">* एंट्री लॉगिन न्यासी के नाम से दर्ज होगी।</span>
         </div>
-
-        <form id="entryForm" onsubmit="submitEntry(event)">
-          <div class="entry-grid">
-            <div class="form-group">
-              <label for="entryType">प्रकार (Type) *</label>
-              <select id="entryType" class="form-control" onchange="updateCategoryOptions()" required>
-                <option value="Income">आय / प्राप्त फंड (Income)</option>
-                <option value="Expense">खर्च (Expense)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="entryDate">तारीख (Date) *</label>
-              <input type="date" id="entryDate" class="form-control" required />
-            </div>
-            <div class="form-group">
-              <label for="entryParty">नाम / पार्टी का नाम *</label>
-              <input type="text" id="entryParty" class="form-control" placeholder="दानदाता या दुकानदार का नाम" required />
-            </div>
-            <div class="form-group">
-              <label for="entryCategory">कैटेगरी / उद्देश्य *</label>
-              <select id="entryCategory" class="form-control" required></select>
-            </div>
-            <div class="form-group">
-              <label for="entryMode">भुगतान का माध्यम *</label>
-              <select id="entryMode" class="form-control" required>
-                <option value="UPI / QR Code">UPI / QR Code</option>
-                <option value="Cash (नकद)">Cash (नकद)</option>
-                <option value="Bank Transfer">Bank Transfer (NEFT/IMPS)</option>
-                <option value="Cheque">Cheque</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="entryAmount">राशि (₹ में) *</label>
-              <input type="number" id="entryAmount" class="form-control" min="1" step="0.01" placeholder="उदाहरण: 2100" required />
-            </div>
-            <div class="form-group">
-              <label for="entryReceipt">रसीद / बिल नंबर (वैकल्पिक)</label>
-              <input type="text" id="entryReceipt" class="form-control" placeholder="उदाहरण: REC-101" />
-            </div>
-            <div class="form-group">
-              <label for="entryRemarks">विवरण / नोट</label>
-              <input type="text" id="entryRemarks" class="form-control" placeholder="संक्षिप्त विवरण लिखें" />
-            </div>
-          </div>
-
-          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-            <button type="submit" id="saveEntryBtn" class="btn btn-income">💾 पक्की एंट्री सेव और लॉक करें</button>
-            <span style="font-size:0.82rem;color:var(--text-muted);">* सेव होने के बाद कोई भी इसे एडिट या डिलीट नहीं कर सकेगा।</span>
-          </div>
-          <div id="entryAlert" class="alert-box"></div>
-        </form>
-      </section>
-
-      <!-- Ledger Table -->
-      <section class="panel-card">
-        <div class="panel-head">
-          <h3>📋 पूरा आय-व्यय लेज़र (Immutable Audit Ledger)</h3>
-          <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline" style="padding:7px 13px;font-size:0.84rem;" onclick="exportExcel()">📥 Excel डाउनलोड</button>
-            <button type="button" class="btn btn-primary" style="padding:7px 13px;font-size:0.84rem;" onclick="window.print()">🖨️ प्रिंट / PDF</button>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <input type="text" id="searchInput" class="form-control" placeholder="🔍 नाम, बिल नं., विवरण या एंट्रीकर्ता खोजें..." oninput="applyFilters()" />
-          <select id="filterYear" class="form-control" onchange="applyFilters()">
-            <option value="ALL">सभी साल (All Years)</option>
-          </select>
-          <select id="filterMonth" class="form-control" onchange="applyFilters()">
-            <option value="ALL">सभी महीने (All Months)</option>
-            <option value="01">जनवरी (Jan)</option>
-            <option value="02">फरवरी (Feb)</option>
-            <option value="03">मार्च (Mar)</option>
-            <option value="04">अप्रैल (Apr)</option>
-            <option value="05">मई (May)</option>
-            <option value="06">जून (Jun)</option>
-            <option value="07">जुलाई (Jul)</option>
-            <option value="08">अगस्त (Aug)</option>
-            <option value="09">सितंबर (Sep)</option>
-            <option value="10">अक्टूबर (Oct)</option>
-            <option value="11">नवंबर (Nov)</option>
-            <option value="12">दिसंबर (Dec)</option>
-          </select>
-          <select id="filterType" class="form-control" onchange="applyFilters()">
-            <option value="ALL">सभी (आय + खर्च)</option>
-            <option value="Income">केवल आय (Income)</option>
-            <option value="Expense">केवल खर्च (Expense)</option>
-          </select>
-          <select id="filterCategory" class="form-control" onchange="applyFilters()">
-            <option value="ALL">सभी कैटेगरी</option>
-            <option value="सामूहिक कन्या विवाह 2027">सामूहिक कन्या विवाह 2027</option>
-            <option value="स्नेह धाम">स्नेह धाम</option>
-            <option value="प्रचार-प्रसार">प्रचार-प्रसार</option>
-            <option value="भोजन / चाय-नाश्ता">भोजन / चाय-नाश्ता</option>
-            <option value="ऑफिस / स्टेशनरी">ऑफिस / स्टेशनरी</option>
-            <option value="न्यासी योगदान">न्यासी योगदान</option>
-            <option value="अन्य">अन्य</option>
-          </select>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>एंट्री ID / तारीख</th>
-                <th>प्रकार</th>
-                <th>नाम / पार्टी</th>
-                <th>कैटेगरी व माध्यम</th>
-                <th style="text-align:right;">राशि (₹)</th>
-                <th>रसीद व नोट</th>
-                <th>एंट्रीकर्ता (लॉक्ड 🔒)</th>
-              </tr>
-            </thead>
-            <tbody id="ledgerBody">
-              <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">डेटा लोड हो रहा है...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- ================= CHANGE ID / PASSWORD MODAL ================= -->
-  <div class="modal-backdrop" id="credModal">
-    <div class="modal-box">
-      <h3>🔑 अपना User ID और पासवर्ड बदलें</h3>
-      <p>आपका नया यूज़र आईडी और पासवर्ड तुरंत Google Sheet में सुरक्षित अपडेट हो जाएगा।</p>
-      <form id="credForm" onsubmit="handleChangeCreds(event)">
-        <div class="form-group">
-          <label for="curPwd">वर्तमान पासवर्ड (Current Password) *</label>
-          <div class="pwd-wrap">
-            <input type="password" id="curPwd" class="form-control" required />
-            <button type="button" class="pwd-eye" onclick="togglePwd('curPwd', this)" title="पासवर्ड देखें/छुपाएं">👁️</button>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="newUid">नया यूज़र आईडी (New User ID) *</label>
-          <input type="text" id="newUid" class="form-control" minlength="3" required />
-        </div>
-        <div class="form-group">
-          <label for="newPwd">नया पासवर्ड (New Password) *</label>
-          <div class="pwd-wrap">
-            <input type="password" id="newPwd" class="form-control" minlength="4" required />
-            <button type="button" class="pwd-eye" onclick="togglePwd('newPwd', this)" title="पासवर्ड देखें/छुपाएं">👁️</button>
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;margin-top:16px;">
-          <button type="submit" id="saveCredBtn" class="btn btn-primary" style="flex:1;">अपडेट करें</button>
-          <button type="button" class="btn btn-outline" onclick="closeCredModal()">रद्द करें</button>
-        </div>
-        <div id="credAlert" class="alert-box"></div>
+        <div id="formAlert" class="alert"></div>
       </form>
-    </div>
-  </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>📋 अकाउंट लेज़र टेबल (Google Sheet Live View)</h2>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="exportSheetCsv()">📥 CSV / Excel डाउनलोड</button>
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="qSearch" class="fc" placeholder="🔍 नाम, ID, बिल, नोट या एंट्रीकर्ता खोजें..." oninput="renderAll()" />
+        <select id="qType" class="fc" onchange="renderAll()">
+          <option value="ALL">सभी (आय + खर्च)</option>
+          <option value="Income">केवल आय (Income)</option>
+          <option value="Expense">केवल खर्च (Expense)</option>
+        </select>
+        <select id="qCat" class="fc" onchange="renderAll()">
+          <option value="ALL">सभी कैटेगरी</option>
+          <option value="सामूहिक कन्या विवाह 2027">सामूहिक कन्या विवाह 2027</option>
+          <option value="स्नेह धाम">स्नेह धाम</option>
+          <option value="प्रचार-प्रसार">प्रचार-प्रसार</option>
+          <option value="भोजन / चाय-नाश्ता">भोजन / चाय-नाश्ता</option>
+          <option value="ऑफिस / स्टेशनरी">ऑफिस / स्टेशनरी</option>
+          <option value="न्यासी योगदान">न्यासी योगदान</option>
+          <option value="अन्य">अन्य</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>EntryID / Date</th>
+              <th>Type</th>
+              <th>PartyName</th>
+              <th>Category / Mode</th>
+              <th style="text-align:right;">Amount (₹)</th>
+              <th>ReceiptNo / Remarks</th>
+              <th>EnteredBy (Locked)</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTbody">
+            <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted);">डेटा लोड हो रहा है...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
   <script>
-    // =========================================================================
-    // यहाँ अपनी नई Gmail ID वाली Google Sheet का Apps Script Web App URL पेस्ट करें:
-    // =========================================================================
-    const ACCOUNTS_API_URL = "https://script.google.com/macros/s/AKfycbxbIe4jgvLeHvkHnclFacPWUTPao-aRG_Fd4w3sy8ni5-dVuls607jIpIruXwhJjEgJ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxbIe4jgvLeHvkHnclFacPWUTPao-aRG_Fd4w3sy8ni5-dVuls607jIpIruXwhJjEgJ/exec";
+    let activeUser = { userId: "deepak", fullName: "श्री दीपक शाक्य", role: "प्रबंध न्यासी" };
+    let rowsData = [];
 
-    let session = { userId: "", password: "", fullName: "", role: "" };
-    let allEntries = [];
+    const INC_CATS = ["सामूहिक कन्या विवाह 2027", "स्नेह धाम", "न्यासी योगदान", "दान / सामान्य सहयोग", "अन्य"];
+    const EXP_CATS = ["सामूहिक कन्या विवाह 2027", "स्नेह धाम", "प्रचार-प्रसार", "भोजन / चाय-नाश्ता", "ऑफिस / स्टेशनरी", "अन्य"];
 
-    const INCOME_CATEGORIES = [
-      "सामूहिक कन्या विवाह 2027",
-      "स्नेह धाम",
-      "न्यासी योगदान",
-      "दान / सामान्य सहयोग",
-      "अन्य"
-    ];
-
-    const EXPENSE_CATEGORIES = [
-      "सामूहिक कन्या विवाह 2027",
-      "स्नेह धाम",
-      "प्रचार-प्रसार",
-      "भोजन / चाय-नाश्ता",
-      "ऑफिस / स्टेशनरी",
-      "अन्य"
-    ];
-
-    function setTodayDate() {
-      const el = document.getElementById("entryDate");
-      if (el) el.value = new Date().toISOString().split("T")[0];
-    }
-
-    function updateCategoryOptions() {
-      const type = document.getElementById("entryType").value;
-      const sel = document.getElementById("entryCategory");
-      const list = type === "Income" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
-      sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
-    }
-
-
-    function togglePwd(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (inp.type === "password") {
-        inp.type = "text";
-        btn.textContent = "🙈";
-      } else {
-        inp.type = "password";
-        btn.textContent = "👁️";
-      }
-    }
-
-    function showAlert(id, msg, isError = true) {
-      const box = document.getElementById(id);
-      box.className = "alert-box " + (isError ? "alert-error" : "alert-success");
-      box.textContent = msg;
-      box.style.display = "block";
-    }
-
-    function hideAlert(id) {
-      const box = document.getElementById(id);
-      if (box) box.style.display = "none";
-    }
-
-    async function callApi(payload) {
-      if (!ACCOUNTS_API_URL || ACCOUNTS_API_URL.includes("PASTE_YOUR_NEW")) {
-        throw new Error("कृपया पहले accounts.html में अपना नया Apps Script URL (ACCOUNTS_API_URL) पेस्ट करें।");
-      }
-      const res = await fetch(ACCOUNTS_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      return await res.json();
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      hideAlert("loginAlert");
-      const userId = document.getElementById("loginUserId").value.trim();
-      const password = document.getElementById("loginPassword").value.trim();
-      const btn = document.getElementById("loginBtn");
-
-      btn.disabled = true;
-      btn.textContent = "सत्यापन हो रहा है...";
-
+    function detectUser() {
       try {
-        const res = await callApi({ action: "login", userId, password });
-        if (!res.ok) {
-          showAlert("loginAlert", res.message || "गलत यूज़र आईडी या पासवर्ड।");
-          return;
+        const raw = sessionStorage.getItem("kf_admin_session");
+        if (raw) {
+          const s = JSON.parse(raw);
+          const u = String((s && (s.username || s.userId)) || "").toLowerCase();
+          const r = String((s && s.role) || "").toLowerCase();
+          const isJai = u.includes("jai") || u.includes("jp") || r.includes("सह-न्यासी") || r.includes("co-trustee");
+          activeUser = {
+            userId: (s && (s.username || s.userId)) || (isJai ? "jp_ct" : "deepak"),
+            fullName: (s && s.fullName) || (isJai ? "श्री जय प्रकाश" : "श्री दीपक शाक्य"),
+            role: (s && s.role) || (isJai ? "सह-न्यासी" : "प्रबंध न्यासी")
+          };
         }
-        session = {
-          userId: res.user.userId,
-          password: password,
-          fullName: res.user.fullName,
-          role: res.user.role
-        };
-        document.getElementById("loginView").style.display = "none";
-        document.getElementById("dashboardView").style.display = "block";
-        document.getElementById("activeUserBadge").textContent = `👤 ${session.fullName} (${session.role})`;
-        document.getElementById("entryLockNote").textContent = `🔒 यह एंट्री "${session.fullName}" के नाम से लॉक होगी`;
-        setTodayDate();
-        updateCategoryOptions();
-        await refreshData();
-      } catch (err) {
-        showAlert("loginAlert", err.message || "कनेक्शन में समस्या आई।");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "🔐 सुरक्षित लॉगिन करें";
-      }
+      } catch (e) {}
+      document.getElementById("userBadge").textContent = `👤 ${activeUser.fullName} (${activeUser.role})`;
+      document.getElementById("lockPill").textContent = `🔒 लॉक्ड: ${activeUser.fullName} (${activeUser.role})`;
     }
 
-    function logout() {
-      session = { userId: "", password: "", fullName: "", role: "" };
-      allEntries = [];
-      document.getElementById("loginPassword").value = "";
-      document.getElementById("dashboardView").style.display = "none";
-      document.getElementById("loginView").style.display = "flex";
-      hideAlert("loginAlert");
+    function updateCats() {
+      const t = document.getElementById("fType").value;
+      const list = t === "Income" ? INC_CATS : EXP_CATS;
+      document.getElementById("fCat").innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
     }
 
-    async function refreshData() {
-      const tbody = document.getElementById("ledgerBody");
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">डेटा लोड हो रहा है...</td></tr>`;
+    function setToday() {
+      document.getElementById("fDate").value = new Date().toISOString().split("T")[0];
+    }
+
+    function esc(v) {
+      return String(v || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function inr(n) {
+      return "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function showAlert(msg, ok) {
+      const el = document.getElementById("formAlert");
+      el.className = "alert " + (ok ? "alert-ok" : "alert-err");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function normalizeEntries(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      return rawList.map((r, idx) => ({
+        entryId: r.entryId || r.EntryID || ("ROW-" + (idx + 1)),
+        timestamp: r.timestamp || r.Timestamp || "",
+        date: r.date || r.Date || "",
+        type: r.type || r.Type || "Income",
+        partyName: r.partyName || r.PartyName || "",
+        category: r.category || r.Category || "अन्य",
+        paymentMode: r.paymentMode || r.PaymentMode || "",
+        amount: Number(r.amount ?? r.Amount ?? 0) || 0,
+        receiptNo: r.receiptNo || r.ReceiptNo || "",
+        remarks: r.remarks || r.Remarks || "",
+        enteredByName: r.enteredByName || r.EnteredByName || activeUser.fullName,
+        enteredByRole: r.enteredByRole || r.EnteredByRole || activeUser.role
+      }));
+    }
+
+    async function loadLedger() {
+      const statusEl = document.getElementById("syncStatus");
+      statusEl.textContent = "📡 शीट स्थिति: Google Sheet से डेटा लाया जा रहा है...";
       try {
-        const res = await callApi({ action: "getData", userId: session.userId, password: session.password });
-        if (!res.ok) {
-          alert(res.message || "सत्र समाप्त हो गया, कृपया दोबारा लॉगिन करें।");
-          logout();
-          return;
+        let parsed = null;
+        try {
+          const res = await fetch(API_URL, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "getData", userId: activeUser.userId })
+          });
+          parsed = JSON.parse(await res.text());
+        } catch (e) {}
+
+        if (!parsed || !Array.isArray(parsed.entries)) {
+          const sep = API_URL.includes("?") ? "&" : "?";
+          const gRes = await fetch(API_URL + sep + "action=getData", { redirect: "follow" });
+          parsed = JSON.parse(await gRes.text());
         }
-        allEntries = res.entries || [];
-        populateYearFilter();
-        applyFilters();
+
+        if (parsed && Array.isArray(parsed.entries)) {
+          rowsData = normalizeEntries(parsed.entries);
+          statusEl.textContent = `✅ शीट कनेक्टेड: ${rowsData.length} एंट्रियाँ लोड हुईं`;
+        } else {
+          rowsData = [];
+          statusEl.textContent = `⚠️ शीट से खाली/अमान्य रिस्पॉन्स: ${(parsed && parsed.message) || "Apps Script का New version Deploy जांचें"}`;
+        }
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--expense);">डेटा लोड करने में त्रुटि: ${err.message}</td></tr>`;
+        rowsData = [];
+        statusEl.textContent = `❌ कनेक्शन त्रुटि: ${err.message}`;
       }
+      renderAll();
     }
 
-    function formatINR(num) {
-      return "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
-    }
-
-    function parseEntryDate(val) {
-      if (!val) return null;
-      const s = String(val).trim();
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) return d;
-      return null;
-    }
-
-    function formatDateClean(val) {
-      const d = parseEntryDate(val);
-      if (d && (String(val).includes("GMT") || String(val).includes("T") || /^\d{4}-\d{2}-\d{2}$/.test(String(val).trim()))) {
-        const dd = String(d.getDate()).padStart(2, "0");
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const yyyy = d.getFullYear();
-        return `${dd}/${mm}/${yyyy}`;
-      }
-      return String(val || "");
-    }
-
-    function getEntryYearMonth(val) {
-      const d = parseEntryDate(val);
-      if (!d) return { year: "", month: "" };
-      return {
-        year: String(d.getFullYear()),
-        month: String(d.getMonth() + 1).padStart(2, "0")
-      };
-    }
-
-    function populateYearFilter() {
-      const sel = document.getElementById("filterYear");
-      const currentVal = sel.value || "ALL";
-      const years = new Set();
-      allEntries.forEach(e => {
-        const ym = getEntryYearMonth(e.date);
-        if (ym.year) years.add(ym.year);
-      });
-      const sortedYears = Array.from(years).sort((a, b) => b - a);
-      sel.innerHTML = `<option value="ALL">सभी साल (All Years)</option>` +
-        sortedYears.map(y => `<option value="${y}">${y}</option>`).join("");
-      if (sortedYears.includes(currentVal)) sel.value = currentVal;
-    }
-
-    function getFilteredEntries() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const fYear = document.getElementById("filterYear").value;
-      const fMonth = document.getElementById("filterMonth").value;
-      const fType = document.getElementById("filterType").value;
-      const fCat = document.getElementById("filterCategory").value;
-
-      return allEntries.filter(e => {
-        const ym = getEntryYearMonth(e.date);
-        if (fYear !== "ALL" && ym.year !== fYear) return false;
-        if (fMonth !== "ALL" && ym.month !== fMonth) return false;
-        if (fType !== "ALL" && e.type !== fType) return false;
-        if (fCat !== "ALL" && e.category !== fCat) return false;
+    function getFiltered() {
+      const q = document.getElementById("qSearch").value.trim().toLowerCase();
+      const t = document.getElementById("qType").value;
+      const c = document.getElementById("qCat").value;
+      return rowsData.filter(r => {
+        if (t !== "ALL" && r.type !== t) return false;
+        if (c !== "ALL" && r.category !== c) return false;
         if (q) {
-          const hay = `${e.entryId} ${e.partyName} ${e.category} ${e.receiptNo} ${e.remarks} ${e.enteredByName}`.toLowerCase();
+          const hay = `${r.entryId} ${r.partyName} ${r.category} ${r.receiptNo} ${r.remarks} ${r.enteredByName}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
     }
 
-    function applyFilters() {
-      const filtered = getFilteredEntries();
-      updateSummary(filtered);
-      renderTable(filtered);
-    }
-
-    function updateSummary(list) {
-      const source = Array.isArray(list) ? list : allEntries;
-      let totalInc = 0, totalExp = 0, incCount = 0, expCount = 0;
-      let vivahNet = 0, snehNet = 0;
-
-      source.forEach(e => {
-        const amt = Number(e.amount) || 0;
-        if (e.type === "Income") {
-          totalInc += amt;
-          incCount++;
-          if (e.category === "सामूहिक कन्या विवाह 2027") vivahNet += amt;
-          if (e.category === "स्नेह धाम") snehNet += amt;
+    function renderAll() {
+      const list = getFiltered();
+      let inc = 0, exp = 0, incC = 0, expC = 0, vivah = 0, sneh = 0;
+      list.forEach(r => {
+        const a = Number(r.amount) || 0;
+        if (r.type === "Income") {
+          inc += a; incC++;
+          if (r.category === "सामूहिक कन्या विवाह 2027") vivah += a;
+          if (r.category === "स्नेह धाम") sneh += a;
         } else {
-          totalExp += amt;
-          expCount++;
-          if (e.category === "सामूहिक कन्या विवाह 2027") vivahNet -= amt;
-          if (e.category === "स्नेह धाम") snehNet -= amt;
+          exp += a; expC++;
+          if (r.category === "सामूहिक कन्या विवाह 2027") vivah -= a;
+          if (r.category === "स्नेह धाम") sneh -= a;
         }
       });
+      document.getElementById("sumInc").textContent = inr(inc);
+      document.getElementById("cntInc").textContent = `${incC} आय एंट्री`;
+      document.getElementById("sumExp").textContent = inr(exp);
+      document.getElementById("cntExp").textContent = `${expC} खर्च एंट्री`;
+      document.getElementById("sumBal").textContent = inr(inc - exp);
+      document.getElementById("projSplit").innerHTML = `विवाह 2027: <strong>${inr(vivah)}</strong><br />स्नेह धाम: <strong>${inr(sneh)}</strong>`;
 
-      document.getElementById("sumIncome").textContent = formatINR(totalInc);
-      document.getElementById("countIncome").textContent = `${incCount} आय एंट्री`;
-      document.getElementById("sumExpense").textContent = formatINR(totalExp);
-      document.getElementById("countExpense").textContent = `${expCount} खर्च एंट्री`;
-      document.getElementById("sumBalance").textContent = formatINR(totalInc - totalExp);
-      document.getElementById("projectSplit").innerHTML =
-        `विवाह 2027: <strong>${formatINR(vivahNet)}</strong><br />स्नेह धाम: <strong>${formatINR(snehNet)}</strong>`;
-    }
-
-    function escapeHtml(text) {
-      return String(text || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderTable(list) {
-      const filtered = Array.isArray(list) ? list : getFilteredEntries();
-      const tbody = document.getElementById("ledgerBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted);">इस फ़िल्टर के लिए कोई रिकॉर्ड नहीं मिला।</td></tr>`;
+      const tbody = document.getElementById("ledgerTbody");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--muted);">कोई एंट्री नहीं मिली।</td></tr>`;
         return;
       }
-
-      tbody.innerHTML = filtered.map(e => `
+      tbody.innerHTML = list.map(r => `
         <tr>
-          <td><strong>${escapeHtml(formatDateClean(e.date))}</strong><span class="audit-time">${escapeHtml(e.entryId)}</span></td>
-          <td><span class="pill ${e.type === 'Income' ? 'pill-income' : 'pill-expense'}">${e.type === 'Income' ? '⬇ आय' : '⬆ खर्च'}</span></td>
-          <td><strong>${escapeHtml(e.partyName)}</strong></td>
-          <td>${escapeHtml(e.category)}<span class="audit-time">${escapeHtml(e.paymentMode)}</span></td>
-          <td style="text-align:right;font-weight:800;color:${e.type === 'Income' ? 'var(--income)' : 'var(--expense)'};">${formatINR(e.amount)}</td>
-          <td>${e.receiptNo ? `<strong>#${escapeHtml(e.receiptNo)}</strong> ` : ""}${escapeHtml(e.remarks || "-")}</td>
-          <td>
-            <span class="audit-tag">🔒 ${escapeHtml(e.enteredByName)}</span>
-            <span class="audit-time">${escapeHtml(e.enteredByRole)} • ${escapeHtml(e.timestamp)}</span>
-          </td>
+          <td><strong>${esc(r.date)}</strong><span class="sub-txt">${esc(r.entryId)}</span></td>
+          <td><span class="pill ${r.type === "Income" ? "pill-inc" : "pill-exp"}">${r.type === "Income" ? "⬇ आय" : "⬆ खर्च"}</span></td>
+          <td><strong>${esc(r.partyName)}</strong></td>
+          <td>${esc(r.category)}<span class="sub-txt">${esc(r.paymentMode)}</span></td>
+          <td style="text-align:right;font-weight:800;color:${r.type === "Income" ? "var(--income)" : "var(--expense)"};">${inr(r.amount)}</td>
+          <td>${r.receiptNo ? `<strong>#${esc(r.receiptNo)}</strong> ` : ""}${esc(r.remarks || "-")}</td>
+          <td><span class="tag-lock">🔒 ${esc(r.enteredByName)}</span><span class="sub-txt">${esc(r.enteredByRole)} • ${esc(r.timestamp)}</span></td>
         </tr>
       `).join("");
     }
 
-    async function submitEntry(e) {
+    async function saveEntry(e) {
       e.preventDefault();
-      hideAlert("entryAlert");
-      const btn = document.getElementById("saveEntryBtn");
+      const btn = document.getElementById("btnSave");
       btn.disabled = true;
-      btn.textContent = "सेव और लॉक हो रहा है...";
-
+      btn.textContent = "सेव हो रहा है...";
       const payload = {
         action: "addEntry",
-        userId: session.userId,
-        password: session.password,
-        type: document.getElementById("entryType").value,
-        date: document.getElementById("entryDate").value,
-        partyName: document.getElementById("entryParty").value.trim(),
-        category: document.getElementById("entryCategory").value,
-        paymentMode: document.getElementById("entryMode").value,
-        amount: document.getElementById("entryAmount").value,
-        receiptNo: document.getElementById("entryReceipt").value.trim(),
-        remarks: document.getElementById("entryRemarks").value.trim()
+        userId: activeUser.userId,
+        enteredByName: activeUser.fullName,
+        enteredByRole: activeUser.role,
+        enteredByUserId: activeUser.userId,
+        type: document.getElementById("fType").value,
+        date: document.getElementById("fDate").value,
+        partyName: document.getElementById("fParty").value.trim(),
+        category: document.getElementById("fCat").value,
+        paymentMode: document.getElementById("fMode").value,
+        amount: Number(document.getElementById("fAmt").value),
+        receiptNo: document.getElementById("fRec").value.trim(),
+        remarks: document.getElementById("fRem").value.trim()
       };
-
       try {
-        const res = await callApi(payload);
-        if (!res.ok) {
-          showAlert("entryAlert", res.message || "एंट्री सेव नहीं हो सकी।");
-          return;
-        }
-        showAlert("entryAlert", `✅ ${res.message} (ID: ${res.entryId})`, false);
-        document.getElementById("entryForm").reset();
-        setTodayDate();
-        updateCategoryOptions();
-        await refreshData();
-      } catch (err) {
-        showAlert("entryAlert", err.message || "सर्वर से संपर्क नहीं हो सका।");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "💾 पक्की एंट्री सेव और लॉक करें";
-      }
-    }
-
-    function openCredModal() {
-      hideAlert("credAlert");
-      document.getElementById("curPwd").value = "";
-      document.getElementById("newUid").value = session.userId;
-      document.getElementById("newPwd").value = "";
-      document.getElementById("credModal").style.display = "flex";
-    }
-
-    function closeCredModal() {
-      document.getElementById("credModal").style.display = "none";
-    }
-
-    async function handleChangeCreds(e) {
-      e.preventDefault();
-      hideAlert("credAlert");
-      const currentPassword = document.getElementById("curPwd").value.trim();
-      const newUserId = document.getElementById("newUid").value.trim();
-      const newPassword = document.getElementById("newPwd").value.trim();
-      const btn = document.getElementById("saveCredBtn");
-
-      btn.disabled = true;
-      btn.textContent = "अपडेट हो रहा है...";
-
-      try {
-        const res = await callApi({
-          action: "changeCredentials",
-          userId: session.userId,
-          currentPassword,
-          newUserId,
-          newPassword
+        const res = await fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
         });
-        if (!res.ok) {
-          showAlert("credAlert", res.message || "अपडेट विफल रहा।");
-          return;
+        const json = JSON.parse(await res.text());
+        if (json && json.ok) {
+          showAlert(`✅ एंट्री Google Sheet में सेव हो गई (ID: ${json.entryId || "OK"})`, true);
+          document.getElementById("entryForm").reset();
+          setToday();
+          updateCats();
+          await loadLedger();
+        } else {
+          showAlert(`❌ शीट में सेव नहीं हो सकी: ${(json && json.message) || "Apps Script जांचें"}`, false);
         }
-        session.userId = res.newUserId;
-        session.password = newPassword;
-        showAlert("credAlert", "✅ " + res.message, false);
-        setTimeout(closeCredModal, 1200);
       } catch (err) {
-        showAlert("credAlert", err.message || "कनेक्शन में त्रुटि।");
+        showAlert(`❌ नेटवर्क त्रुटि: ${err.message}`, false);
       } finally {
         btn.disabled = false;
-        btn.textContent = "अपडेट करें";
+        btn.textContent = "💾 पक्की एंट्री सेव करें";
       }
     }
 
-    function exportExcel() {
-      const list = getFilteredEntries();
-      if (!list.length) return alert("डाउनलोड करने के लिए कोई डेटा नहीं है।");
-
-      const fYear = document.getElementById("filterYear").value;
-      const fMonth = document.getElementById("filterMonth").value;
-      const suffix = `${fYear !== 'ALL' ? '_' + fYear : ''}${fMonth !== 'ALL' ? '_' + fMonth : ''}` || '_all';
-
-      let tableRows = list.map(e => `
-        <tr>
-          <td>${escapeHtml(e.entryId)}</td>
-          <td>${escapeHtml(e.timestamp)}</td>
-          <td>${escapeHtml(formatDateClean(e.date))}</td>
-          <td>${e.type === 'Income' ? 'आय (Income)' : 'खर्च (Expense)'}</td>
-          <td>${escapeHtml(e.partyName)}</td>
-          <td>${escapeHtml(e.category)}</td>
-          <td>${escapeHtml(e.paymentMode)}</td>
-          <td>${Number(e.amount) || 0}</td>
-          <td>${escapeHtml(e.receiptNo)}</td>
-          <td>${escapeHtml(e.remarks)}</td>
-          <td>${escapeHtml(e.enteredByName)}</td>
-          <td>${escapeHtml(e.enteredByRole)}</td>
-        </tr>`).join("");
-
-      const htmlDoc = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-        <head><meta charset="UTF-8"></head>
-        <body>
-          <table border="1">
-            <thead>
-              <tr style="background:#0f2c59;color:#ffffff;font-weight:bold;">
-                <th>Entry ID</th><th>Timestamp</th><th>Date</th><th>Type</th>
-                <th>Party Name</th><th>Category</th><th>Payment Mode</th>
-                <th>Amount (₹)</th><th>Receipt No</th><th>Remarks</th>
-                <th>Entered By</th><th>Role</th>
-              </tr>
-            </thead>
-            <tbody>${tableRows}</tbody>
-          </table>
-        </body></html>`;
-
-      const blob = new Blob(["\uFEFF" + htmlDoc], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
+    function exportSheetCsv() {
+      if (!rowsData.length) return alert("डाउनलोड करने के लिए डेटा नहीं है।");
+      const headers = ["EntryID","Timestamp","Date","Type","PartyName","Category","PaymentMode","Amount","ReceiptNo","Remarks","EnteredByName","EnteredByRole"];
+      const csv = [headers.join(",")]
+        .concat(rowsData.map(r => headers.map(h => {
+          const key = h.charAt(0).toLowerCase() + h.slice(1);
+          return `"${String(r[key] ?? "").replace(/"/g, '""')}"`;
+        }).join(",")))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `kriyansh_accounts${suffix}.xls`;
+      a.href = URL.createObjectURL(blob);
+      a.download = "kriyansh_account_ledger.csv";
       a.click();
-      URL.revokeObjectURL(url);
     }
+
+    function goAdmin() {
+      window.location.href = "admin.html";
+    }
+
+    detectUser();
+    setToday();
+    updateCats();
+    loadLedger();
   </script>
 </body>
 </html>

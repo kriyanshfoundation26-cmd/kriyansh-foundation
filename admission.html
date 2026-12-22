@@ -220,21 +220,6 @@
     .st-other { background: #f3e8ff; color: #6b21a8; }
     tr.row-exited { background: #f8fafc; opacity: 0.9; }
 
-    details.cred-box {
-      margin-top: 26px;
-      opacity: 0.78;
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: #f8fafc;
-    }
-    details.cred-box summary {
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #475569;
-    }
-
     /* Modals */
     .modal-bg {
       position: fixed;
@@ -592,7 +577,8 @@
     <div class="topbar">
       <h1>🏡 स्नेह धाम — वरिष्ठ नागरिक एडमिशन एवं ID कार्ड पोर्टल</h1>
       <div style="display:flex;gap:12px;align-items:center;">
-        <a href="index.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मुख्य वेबसाइट</a>
+        <a href="admin.html" style="color:#0f2c59;font-weight:700;text-decoration:none;">← मास्टर डैशबोर्ड</a>
+        <a href="index.html" style="color:#15803d;font-weight:700;text-decoration:none;">मुख्य वेबसाइट</a>
         <a href="appointment.html" style="color:#15803d;font-weight:700;text-decoration:none;">नियुक्ति पत्र</a>
         <button id="logoutBtn" class="danger" style="display:none;" onclick="logoutAdm()">लॉगआउट</button>
       </div>
@@ -639,12 +625,9 @@
               </div>
             </div>
             <div style="min-width:250px;max-width:340px;width:100%;background:#fff;border:1.5px solid #fcd34d;border-radius:10px;padding:10px 12px;">
-              <label class="flabel" style="color:#92400e;">✍️ अधिकृत कर्ता (पहले चुनें)</label>
-              <select id="aAuthBy">
-                <option value="दीपक शाक्य (प्रबंध न्यासी)">दीपक शाक्य (प्रबंध न्यासी)</option>
-                <option value="जय प्रकाश (सह-न्यासी)">जय प्रकाश (सह-न्यासी)</option>
-              </select>
-              <div style="font-size:0.75rem;color:#78350f;margin-top:5px;">चुने गए न्यासी के हस्ताक्षर व मोहर एडमिट कार्ड पर आएँगे।</div>
+              <label class="flabel" style="color:#92400e;">🔒 अधिकृत कर्ता (ऑटो-लॉक)</label>
+              <input type="text" id="aAuthBy" readonly style="background:#f1f5f9;color:#334155;font-weight:700;cursor:not-allowed;" />
+              <div style="font-size:0.75rem;color:#78350f;margin-top:5px;">लॉगिन न्यासी के हस्ताक्षर व मोहर अपने-आप एडमिट कार्ड पर आएँगे।</div>
             </div>
           </div>
         </div>
@@ -847,18 +830,6 @@
           </table>
         </div>
       </div>
-
-      <!-- De-highlighted Separate Credential Update -->
-      <details class="cred-box">
-        <summary>⚙️ एडमिशन पोर्टल का यूज़र आईडी / पासवर्ड बदलें (केवल ज़रूरत पड़ने पर खोलें)</summary>
-        <p style="font-size:0.82rem;color:#475569;margin:8px 0;">यह बदलाव केवल इस एडमिशन पोर्टल के लोकल एडमिन लॉगिन पर लागू होगा।</p>
-        <div class="grid">
-          <input type="text" id="newAdmUser" placeholder="नया यूज़रनेम" />
-          <input type="password" id="newAdmPass" placeholder="नया पासवर्ड" />
-          <button type="button" onclick="updateAdmCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
-        </div>
-        <div id="credMsg" class="msg"></div>
-      </details>
     </div>
   </div>
 
@@ -1040,6 +1011,116 @@
   </div>
 
   <script>
+
+    // === Dynamic SSO Authority Helper (IssuedBy / Stamp / Signature based on logged-in user) ===
+    const KF_AUTHORITIES = {
+      deepak: {
+        key: "deepak",
+        username: "admin",
+        fullName: "श्री दीपक शाक्य",
+        plainName: "दीपक शाक्य",
+        role: "प्रबंध न्यासी",
+        phone: "8181815802",
+        signUrl: "https://lh3.googleusercontent.com/d/1vU4MX8CXjVnONLUQZCFQ2isv3VDbNmel",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "दीपक शाक्य (प्रबंध न्यासी)"
+      },
+      jaiprakash: {
+        key: "jaiprakash",
+        username: "jaiprakash",
+        fullName: "श्री जय प्रकाश",
+        plainName: "जय प्रकाश",
+        role: "सह-न्यासी",
+        phone: "8090738083",
+        signUrl: "https://lh3.googleusercontent.com/d/1e6v-cHpE2NOOfr2Yo3orIKcc5qfDclsh",
+        stampUrl: "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg",
+        authLabel: "जय प्रकाश (सह-न्यासी)"
+      }
+    };
+
+    function getLoggedInAuthority() {
+      let saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem("kf_admin_session") || "null"); } catch (e) {}
+      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase();
+      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase();
+      if (u.includes("jai") || u.includes("jp") || nameHint.includes("जय") || nameHint.includes("सह-न्यासी") || nameHint.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      return KF_AUTHORITIES.deepak;
+    }
+
+    function applyAuthorityToDonorsReceipt() {
+      const auth = getLoggedInAuthority();
+      const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
+      if (!footRight) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footRight.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>${auth.role}: ${auth.fullName}</strong><br/>
+            <span style="font-size:0.75rem;">संपर्क: ${auth.phone} • क्रियांश फाउंडेशन</span>
+          </div>
+          <div style="width:54px;height:54px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToVivahSlip() {
+      const auth = getLoggedInAuthority();
+      const footer = document.getElementById("vOutAuthFooter");
+      if (!footer) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      footer.innerHTML = `
+        <div style="display:inline-flex;align-items:flex-end;gap:10px;justify-content:flex-end;">
+          <div style="text-align:center;">
+            <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:26px;max-width:106px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+            <strong>जारीकर्ता (${auth.role}): ${auth.fullName}</strong><br/>
+            <span style="font-size:0.74rem;">क्रियांश फाउंडेशन • ${auth.phone}</span>
+          </div>
+          <div style="width:50px;height:50px;border-radius:50%;border:1.5px dashed #000;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+            <img src="${stampUrl}" alt="मोहर" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none'" />
+          </div>
+        </div>
+      `;
+    }
+
+    function applyAuthorityToApptLetter() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#apptPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>स्वीकृतिकर्ता के हस्ताक्षर</strong><br/>मनोनीत पदाधिकारी</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
+    function applyAuthorityToAdmissionForm() {
+      const auth = getLoggedInAuthority();
+      const signs = document.querySelector("#admPrintArea .appt-signs");
+      if (!signs) return;
+      const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
+      const other = auth.key === "deepak" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      signs.innerHTML = `
+        <div><div class="appt-sign-line"><strong>वरिष्ठ नागरिक / अभिभावक</strong><br/>हस्ताक्षर</div></div>
+        <div><div class="appt-sign-line"><strong>${other.plainName}</strong><br/>${other.role} (${other.phone})<br/>क्रियांश फाउंडेशन</div></div>
+        <div style="position:relative;">
+          <img src="${auth.signUrl}" alt="हस्ताक्षर" style="height:28px;max-width:110px;object-fit:contain;display:block;margin:0 auto 2px;" onerror="this.style.display='none'" />
+          <div class="appt-sign-line"><strong>${auth.plainName}</strong><br/>${auth.role} (${auth.phone})<br/><span style="color:#15803d;font-weight:800;">अधिकृत जारीकर्ता</span></div>
+          <img src="${stampUrl}" alt="मोहर" style="position:absolute;right:4px;top:-14px;width:54px;height:54px;object-fit:contain;opacity:0.85;pointer-events:none;" onerror="this.style.display='none'" />
+        </div>
+      `;
+    }
+
     const DRIVE_ROUND_STAMP_URL = "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg";
     const DRIVE_SIGN_DEEPAK_URL = "https://lh3.googleusercontent.com/d/1vU4MX8CXjVnONLUQZCFQ2isv3VDbNmel";
     const DRIVE_SIGN_JAIPRAKASH_URL = "https://lh3.googleusercontent.com/d/1e6v-cHpE2NOOfr2Yo3orIKcc5qfDclsh";
@@ -1143,7 +1224,7 @@
 
     async function callApi(payload) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 15000);
+      const timer = setTimeout(() => controller.abort(), 60000);
       try {
         const res = await fetch(SHEET_API_URL, {
           method: "POST",
@@ -1183,16 +1264,21 @@
         return showMsg("loginMsg", data.error || "गलत यूज़रनेम या पासवर्ड। कृपया अपने असली एडमिन आईडी/पासवर्ड से लॉगिन करें।", false);
       }
 
+      try { sessionStorage.setItem('kf_admin_session', JSON.stringify(creds)); } catch (e) {}
       document.getElementById("loginSection").style.display = "none";
       document.getElementById("mainSection").style.display = "block";
       document.getElementById("logoutBtn").style.display = "inline-block";
       document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
+      const auth = getLoggedInAuthority();
+      const authEl = document.getElementById("aAuthBy");
+      if (authEl) authEl.value = auth.authLabel;
       loadAdmissions();
     }
 
     function logoutAdm() {
       creds = { username: "", password: "" };
       currentList = [];
+      try { sessionStorage.removeItem('kf_admin_session'); } catch (e) {}
       document.getElementById("mainSection").style.display = "none";
       document.getElementById("logoutBtn").style.display = "none";
       document.getElementById("loginSection").style.display = "block";
@@ -1340,7 +1426,7 @@
         diet: document.getElementById("aDiet").value,
         aids: document.getElementById("aAids").value,
         belongings: document.getElementById("aBelongings").value,
-        authorizedBy: document.getElementById("aAuthBy").value,
+        authorizedBy: (document.getElementById("aAuthBy") && document.getElementById("aAuthBy").value) || getLoggedInAuthority().authLabel,
         address: document.getElementById("aAddress").value.trim(),
         medical: document.getElementById("aMedical").value.trim(),
         photo: draftPhoto || ""
@@ -1384,6 +1470,9 @@
       document.getElementById("aRegNo").value = "30/2026";
       document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
       document.getElementById("aAdmissionNo").value = nextAdmissionNo();
+      const authAfterReset = getLoggedInAuthority();
+      const authElReset = document.getElementById("aAuthBy");
+      if (authElReset) authElReset.value = authAfterReset.authLabel;
       draftPhoto = "";
       document.getElementById("aPhotoPreview").style.display = "none";
       document.getElementById("aPhotoPlaceholder").style.display = "block";
@@ -1430,6 +1519,7 @@
       const ph = document.getElementById("adOutPhotoPlaceholder");
       if (a.photo) { img.src = a.photo; img.style.display = "block"; ph.style.display = "none"; }
       else { img.style.display = "none"; ph.style.display = "block"; }
+      applyAuthorityToAdmissionForm();
       document.getElementById("admModal").style.display = "flex";
     }
 
@@ -1453,7 +1543,7 @@
       document.getElementById("idMobile").textContent = a.mobile || "-";
       document.getElementById("idAddress").textContent = a.address || "-";
 
-      const authLabel = a.authorizedBy || "दीपक शाक्य (प्रबंध न्यासी)";
+      const _auth = getLoggedInAuthority(); const authLabel = _auth.authLabel;
       const authLblEl = document.getElementById("idAuthByLabel");
       if (authLblEl) authLblEl.textContent = authLabel;
 
@@ -1547,15 +1637,6 @@
       loadAdmissions();
     }
 
-    function updateAdmCredentials() {
-      const newUsername = document.getElementById("newAdmUser").value.trim();
-      const newPassword = document.getElementById("newAdmPass").value.trim();
-      if (!newUsername || !newPassword) return showMsg("credMsg", "नया यूज़रनेम और पासवर्ड दोनों भरें।", false);
-      saveLocalCreds({ username: newUsername, password: newPassword });
-      creds = { username: newUsername, password: newPassword };
-      showMsg("credMsg", "एडमिशन पोर्टल का नया यूज़रनेम व पासवर्ड अपडेट हो गया।", true);
-    }
-
     function printTarget(elementId, isIdCard) {
       document.querySelectorAll(".print-target").forEach(el => el.classList.remove("print-target", "id-print-mode"));
       const el = document.getElementById(elementId);
@@ -1567,6 +1648,35 @@
         el.classList.remove("print-target", "id-print-mode");
       }, 800);
     }
+
+    // Auto-login from admin.html sessionStorage (Single Sign-On)
+    (function autoLoginFromSession() {
+      try {
+        const saved = sessionStorage.getItem('kf_admin_session');
+        if (!saved) return;
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.username && parsed.password) {
+          creds = { username: parsed.username, password: parsed.password };
+          usingLocalFallback = false;
+          document.getElementById("loginSection").style.display = "none";
+          document.getElementById("mainSection").style.display = "block";
+          document.getElementById("logoutBtn").style.display = "inline-block";
+          document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
+
+          const authSel = document.getElementById("aAuthBy");
+          if (authSel) {
+            const uLower = String(parsed.username || "").toLowerCase();
+            const rStr = String(parsed.role || parsed.fullName || "").toLowerCase();
+            if (uLower.includes("jai") || uLower.includes("jp") || rStr.includes("जय")) {
+              authSel.value = "जय प्रकाश (सह-न्यासी)";
+            } else {
+              authSel.value = "दीपक शाक्य (प्रबंध न्यासी)";
+            }
+          }
+          loadAdmissions();
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
