@@ -1174,17 +1174,13 @@
       btn.disabled = false;
       btn.textContent = "लॉगिन करें";
 
-      const local = getLocalCreds();
       if (data.ok) {
         usingLocalFallback = false;
         creds = { username: u, password: p };
-      } else if (u === local.username && p === local.password) {
-        usingLocalFallback = true;
-        creds = { username: u, password: p };
       } else if (data.networkError) {
-        return showMsg("loginMsg", "सर्वर/नेटवर्क से कनेक्ट नहीं हो सका। कृपया इंटरनेट या Apps Script Deployment जांचें।", false);
+        return showMsg("loginMsg", "Google Sheet सर्वर से कनेक्ट नहीं हो सका। कृपया इंटरनेट या Apps Script Deployment जांचें।", false);
       } else {
-        return showMsg("loginMsg", data.error || "गलत यूज़रनेम या पासवर्ड।", false);
+        return showMsg("loginMsg", data.error || "गलत यूज़रनेम या पासवर्ड। कृपया अपने असली एडमिन आईडी/पासवर्ड से लॉगिन करें।", false);
       }
 
       document.getElementById("loginSection").style.display = "none";
@@ -1215,28 +1211,25 @@
 
     async function loadAdmissions() {
       const tbody = document.getElementById("admListBody");
-      tbody.innerHTML = '<tr><td colspan="6">लोड हो रहा है...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6">Google Sheet से लाइव डेटा लोड हो रहा है...</td></tr>';
 
-      if (!usingLocalFallback) {
-        const data = await callApi({
-          action: "getSnehAdmissions",
-          username: creds.username,
-          password: creds.password
-        });
-        if (data.ok && Array.isArray(data.admissions)) {
-          currentList = data.admissions.slice().reverse();
-          try { saveLocalList(currentList); } catch (e) {}
-          renderAdmTable();
-          const el = document.getElementById("aAdmissionNo");
-          if (el) el.value = nextAdmissionNo();
-          return;
-        }
+      const data = await callApi({
+        action: "getSnehAdmissions",
+        username: creds.username,
+        password: creds.password
+      });
+      if (data.ok && Array.isArray(data.admissions)) {
+        currentList = data.admissions.slice().reverse();
+        try { localStorage.removeItem(LOCAL_DATA_KEY); } catch (e) {}
+        renderAdmTable();
+        const el = document.getElementById("aAdmissionNo");
+        if (el) el.value = nextAdmissionNo();
+        return;
       }
 
-      currentList = getLocalList();
+      currentList = [];
+      tbody.innerHTML = `<tr><td colspan="6" style="color:#991b1b;font-weight:700;">Google Sheet से डेटा लोड नहीं हो सका: ${escapeHtml(data.error || "Apps Script में getSnehAdmissions फ़ंक्शन जांचें")}</td></tr>`;
       renderAdmTable();
-      const el = document.getElementById("aAdmissionNo");
-      if (el) el.value = nextAdmissionNo();
     }
 
     function getAdmissionStatus(a) {
@@ -1357,38 +1350,34 @@
       btn.disabled = true;
       btn.textContent = "Google Sheet व Drive में सेव हो रहा है...";
 
-      let sheetSaved = false;
-      if (!usingLocalFallback) {
-        const res = await callApi({
-          action: "saveSnehAdmission",
-          username: creds.username,
-          password: creds.password,
-          data: record
-        });
-        if (res.ok) {
-          sheetSaved = true;
-          if (res.admissionNo) record.admissionNo = res.admissionNo;
-          if (res.photoUrl) record.photo = res.photoUrl;
-        }
-      }
+      const res = await callApi({
+        action: "saveSnehAdmission",
+        username: creds.username,
+        password: creds.password,
+        data: record
+      });
 
       btn.disabled = false;
       btn.textContent = "✅ एडमिशन सेव करें और A4 PDF / ID कार्ड बनाएं";
 
-      currentList.unshift(record);
-      try {
-        saveLocalList(currentList);
-      } catch (err) {
-        record.photo = "";
-        try { saveLocalList(currentList); } catch (e2) {}
+      if (!res.ok) {
+        showMsg(
+          "admMsg",
+          `Google Sheet में सेव नहीं हो सका: ${res.error || "कृपया Apps Script में saveSnehAdmission जांचें।"}`,
+          false
+        );
+        return;
       }
+
+      if (res.admissionNo) record.admissionNo = res.admissionNo;
+      if (res.photoUrl) record.photo = res.photoUrl;
+
+      currentList.unshift(record);
       renderAdmTable();
       showMsg(
         "admMsg",
-        sheetSaved
-          ? `एडमिशन (${record.admissionNo}) Google Sheet और Drive में सेव हो गया।`
-          : `एडमिशन (${record.admissionNo}) लोकल में सेव हुआ (शीट सिंक लंबित)।`,
-        sheetSaved
+        `✅ एडमिशन (${record.admissionNo}) Google Sheet और Drive में सफलतापूर्वक सेव हो गया।`,
+        true
       );
 
       document.getElementById("admForm").reset();
@@ -1517,20 +1506,20 @@
       selectedAdm.exitDate = document.getElementById("exitDateInput").value || new Date().toISOString().slice(0, 10);
       selectedAdm.exitNote = document.getElementById("exitNoteInput").value.trim();
 
-      if (!usingLocalFallback) {
-        await callApi({
-          action: "updateSnehAdmissionStatus",
-          username: creds.username,
-          password: creds.password,
-          admissionNo: selectedAdm.admissionNo,
-          recordStatus: "Exited",
-          exitReason: selectedAdm.exitReason,
-          exitDate: selectedAdm.exitDate,
-          exitNote: selectedAdm.exitNote
-        });
+      const res = await callApi({
+        action: "updateSnehAdmissionStatus",
+        username: creds.username,
+        password: creds.password,
+        admissionNo: selectedAdm.admissionNo,
+        recordStatus: "Exited",
+        exitReason: selectedAdm.exitReason,
+        exitDate: selectedAdm.exitDate,
+        exitNote: selectedAdm.exitNote
+      });
+      if (!res.ok) {
+        alert("Google Sheet में स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
+        return;
       }
-
-      try { saveLocalList(currentList); } catch (e) {}
       document.getElementById("exitModal").style.display = "none";
       loadAdmissions();
     }
@@ -1541,20 +1530,20 @@
       if (!confirm("क्या आप इस रिकॉर्ड को फिर से Active करना चाहते हैं?")) return;
       a.recordStatus = "Active";
 
-      if (!usingLocalFallback) {
-        await callApi({
-          action: "updateSnehAdmissionStatus",
-          username: creds.username,
-          password: creds.password,
-          admissionNo: a.admissionNo,
-          recordStatus: "Active",
-          exitReason: "",
-          exitDate: "",
-          exitNote: ""
-        });
+      const res = await callApi({
+        action: "updateSnehAdmissionStatus",
+        username: creds.username,
+        password: creds.password,
+        admissionNo: a.admissionNo,
+        recordStatus: "Active",
+        exitReason: "",
+        exitDate: "",
+        exitNote: ""
+      });
+      if (!res.ok) {
+        alert("Google Sheet में स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
+        return;
       }
-
-      try { saveLocalList(currentList); } catch (e) {}
       loadAdmissions();
     }
 
