@@ -655,7 +655,7 @@
           <td>${escapeHtml(r.date)}</td>
           <td>${escapeHtml(r.name)}</td>
           <td style="text-align:right;font-weight:700;color:#166534;">₹${Number(r.amount || 0).toLocaleString('en-IN')}</td>
-          <td><button class="gold" onclick='openSavedReceipt(${JSON.stringify(r).replace(/'/g, "&#39;")})'>🧾 खोलें / PDF</button></td>
+          <td><button class="gold" data-rno="${escapeHtml(r.receiptNo)}" onclick="openSavedReceiptByNo(this.dataset.rno)">🧾 खोलें / PDF</button></td>
         </tr>`).join('');
     }
 
@@ -689,8 +689,6 @@
       const receiptData = {
         receiptNo: nextLocalNo, date: dateStr, donorId: donorRes.id || '',
         name, phone, city, purpose, amount, mode, status: FIXED_STATUS, chequeNo: refNo, autoSerial: true,
-        issuedBy: getLoggedInAuthority().fullName + ' (' + getLoggedInAuthority().role + ')',
-        authorizedBy: getLoggedInAuthority().authLabel,
         issuedBy: getLoggedInAuthority().fullName + ' (' + getLoggedInAuthority().role + ')',
         authorizedBy: getLoggedInAuthority().authLabel
       };
@@ -757,6 +755,10 @@
       document.getElementById('receiptModal').style.display = 'flex';
     }
 
+    function openSavedReceiptByNo(rNo) {
+      const r = currentReceipts.find(x => String(x.receiptNo || '').trim() === String(rNo || '').trim());
+      if (r) openSavedReceipt(r);
+    }
     function openSavedReceipt(r) {
       const mode = normalizeMode(r.mode);
       const refNo = String(r.chequeNo || '').trim();
