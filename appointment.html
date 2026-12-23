@@ -872,6 +872,18 @@
       return KF_AUTHORITIES.deepak;
     }
 
+    
+    function getAuthorityFromLabel(label) {
+      const s = String(label || "").toLowerCase();
+      if (s.includes("जय") || s.includes("jp") || s.includes("jai") || s.includes("सह-न्यासी") || s.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      if (s.includes("दीपक") || s.includes("deepak") || s.includes("प्रबंध न्यासी")) {
+        return KF_AUTHORITIES.deepak;
+      }
+      return getLoggedInAuthority();
+    }
+
     function applyAuthorityToDonorsReceipt() {
       const auth = getLoggedInAuthority();
       const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
@@ -910,8 +922,10 @@
       `;
     }
 
-    function applyAuthorityToApptLetter() {
-      const auth = getLoggedInAuthority();
+    function applyAuthorityToApptLetter(authLabelOverride) {
+      const auth = authLabelOverride
+        ? getAuthorityFromLabel(authLabelOverride)
+        : (selectedAppt && selectedAppt.authorizedBy ? getAuthorityFromLabel(selectedAppt.authorizedBy) : getLoggedInAuthority());
       const signs = document.querySelector("#apptPrintArea .appt-signs");
       if (!signs) return;
       const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
@@ -947,7 +961,7 @@
     const DRIVE_ROUND_STAMP_URL = "https://lh3.googleusercontent.com/d/1mUWfu9Hc9ASQPng_xCjvA9bgFS_Fshjg";
     const DRIVE_SIGN_DEEPAK_URL = "https://lh3.googleusercontent.com/d/1vU4MX8CXjVnONLUQZCFQ2isv3VDbNmel";
     const DRIVE_SIGN_JAIPRAKASH_URL = "https://lh3.googleusercontent.com/d/1e6v-cHpE2NOOfr2Yo3orIKcc5qfDclsh";
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxru7FBNLpHWEZZ7H42-sx7BSmlmU0AP3w8-N_cvZJVj_eFdQAt7kzRAAeZHsBslDl1/exec";
     const LOCAL_CREDS_KEY = "kf_appt_local_creds_v1";
     const LOCAL_DATA_KEY = "kf_appt_local_data_v1";
 
@@ -1294,7 +1308,7 @@
         apImg.style.display = "none";
         apPh.style.display = "block";
       }
-      applyAuthorityToApptLetter();
+      applyAuthorityToApptLetter(a.authorizedBy);
       document.getElementById("apptModal").style.display = "flex";
     }
 
@@ -1316,7 +1330,7 @@
       document.getElementById("idBlood").textContent = (a.bloodGroup && a.bloodGroup !== "अज्ञात / उपलब्ध नहीं") ? a.bloodGroup : "उपलब्ध नहीं";
       document.getElementById("idAddress").textContent = a.address || "-";
       document.getElementById("idCenter").textContent = a.center || "स्नेह धाम, छिबरामऊ";
-      const _auth = getLoggedInAuthority(); const authLabel = _auth.authLabel;
+      const _auth = a.authorizedBy ? getAuthorityFromLabel(a.authorizedBy) : getLoggedInAuthority(); const authLabel = a.authorizedBy || _auth.authLabel;
       document.getElementById("idAuthByLabel").textContent = authLabel;
       const stampUrl = localStorage.getItem("kf_round_stamp_url") || DRIVE_ROUND_STAMP_URL;
       const sWrap = document.getElementById("idRoundStamp");
@@ -1436,7 +1450,7 @@
     // Auto-login from admin.html sessionStorage (Single Sign-On)
     (function autoLoginFromSession() {
       try {
-        const saved = sessionStorage.getItem('kf_admin_session');
+        const saved = sessionStorage.getItem('kf_admin_session') || localStorage.getItem('kf_admin_session');
         if (!saved) return;
         const parsed = JSON.parse(saved);
         if (parsed && parsed.username && parsed.password) {

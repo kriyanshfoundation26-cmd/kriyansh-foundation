@@ -309,8 +309,8 @@
         const raw = sessionStorage.getItem("kf_admin_session") || localStorage.getItem("kf_admin_session") || "null";
         saved = JSON.parse(raw);
       } catch (e) {}
-      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase();
-      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase();
+      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase().trim();
+      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase().trim();
       const isJai = (
         u.includes("jai") ||
         u.includes("jp") ||
@@ -323,16 +323,6 @@
         nameHint.includes("co trustee")
       );
       if (isJai) {
-        return KF_AUTHORITIES.jaiprakash;
-      }
-      const isDeepak = (
-        u === "admin" ||
-        u.includes("deepak") ||
-        u.includes("managing") ||
-        nameHint.includes("दीपक") ||
-        nameHint.includes("प्रबंध")
-      );
-      if (!isDeepak) {
         return KF_AUTHORITIES.jaiprakash;
       }
       return KF_AUTHORITIES.deepak;
@@ -351,8 +341,50 @@
       }
     }
 
+    
+    const RECEIPT_ISSUER_LOCK_KEY = "kf_receipt_issuer_locks_v1";
+    function getReceiptIssuerLocks() {
+      try { return JSON.parse(localStorage.getItem(RECEIPT_ISSUER_LOCK_KEY) || "{}"); }
+      catch (e) { return {}; }
+    }
+    function saveReceiptIssuerLock(rNo, issuer) {
+      if (!rNo || !issuer) return;
+      const locks = getReceiptIssuerLocks();
+      if (!locks[rNo]) {
+        locks[rNo] = { key: issuer.key, fullName: issuer.fullName, role: issuer.role };
+        try { localStorage.setItem(RECEIPT_ISSUER_LOCK_KEY, JSON.stringify(locks)); } catch (e) {}
+      }
+    }
+    function getAuthorityFromLabel(label) {
+      const s = String(label || "").toLowerCase();
+      if (!s) return null;
+      if (s.includes("जय") || s.includes("jp") || s.includes("jai") || s.includes("सह-न्यासी") || s.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      if (s.includes("दीपक") || s.includes("deepak") || s.includes("प्रबंध")) {
+        return KF_AUTHORITIES.deepak;
+      }
+      return null;
+    }
+    function resolvePermanentIssuer(receipt) {
+      const rawLabel = receipt && (receipt.issuedBy || receipt.authorizedBy || receipt.issuer || receipt.by);
+      const fromRecord = getAuthorityFromLabel(rawLabel);
+      const rNo = receipt && (receipt.rNo || receipt.receiptNo);
+      const locks = getReceiptIssuerLocks();
+      if (fromRecord) {
+        if (rNo && !locks[rNo]) saveReceiptIssuerLock(rNo, fromRecord);
+        return fromRecord;
+      }
+      if (rNo && locks[rNo]) {
+        return locks[rNo].key === "jaiprakash" ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
+      }
+      return getLoggedInAuthority();
+    }
+
     function applyAuthorityToDonorsReceipt() {
-      const auth = getLoggedInAuthority();
+      const auth = (typeof activeReceipt !== "undefined" && activeReceipt && (activeReceipt.rNo || activeReceipt.receiptNo))
+        ? resolvePermanentIssuer(activeReceipt)
+        : getLoggedInAuthority();
       const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
       if (!footRight) return;
       const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
@@ -423,7 +455,7 @@
       `;
     }
 
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycby0CZK8LTX92Vf6mh6jPcP6JTmTm1uWnNoaqMxYTHxjhGLAldZ4LMWtnCGtIiD53p4B/exec";
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxru7FBNLpHWEZZ7H42-sx7BSmlmU0AP3w8-N_cvZJVj_eFdQAt7kzRAAeZHsBslDl1/exec";
     const FIXED_STATUS = "सत्यापित व रसीद जारी";
     const ALLOWED_MODES = ["UPI / QR Code", "नगद", "बैंक ट्रांसफर (NEFT/RTGS/IMPS)", "चेक"];
     let creds = { username: "", password: "" };
@@ -656,7 +688,11 @@
 
       const receiptData = {
         receiptNo: nextLocalNo, date: dateStr, donorId: donorRes.id || '',
-        name, phone, city, purpose, amount, mode, status: FIXED_STATUS, chequeNo: refNo, autoSerial: true
+        name, phone, city, purpose, amount, mode, status: FIXED_STATUS, chequeNo: refNo, autoSerial: true,
+        issuedBy: getLoggedInAuthority().fullName + ' (' + getLoggedInAuthority().role + ')',
+        authorizedBy: getLoggedInAuthority().authLabel,
+        issuedBy: getLoggedInAuthority().fullName + ' (' + getLoggedInAuthority().role + ')',
+        authorizedBy: getLoggedInAuthority().authLabel
       };
 
       const recRes = await callApi({
@@ -675,7 +711,8 @@
 
       await refreshAll();
 
-      activeReceipt = { ...receiptData, receiptNo: finalRNo, rNo: finalRNo, phone: phone || '-' };
+      const curAuth = getLoggedInAuthority();
+      activeReceipt = { ...receiptData, receiptNo: finalRNo, rNo: finalRNo, phone: phone || '-', issuedBy: curAuth.fullName + ' (' + curAuth.role + ')', authorizedBy: curAuth.authLabel };
       document.getElementById('rPhone').value = phone;
       document.getElementById('rMode').value = mode;
       toggleRefBox('r');
@@ -683,7 +720,8 @@
       document.getElementById('rNo').value = finalRNo;
       syncReceipt();
 
-      if (recRes.ok) {
+      saveReceiptIssuerLock(finalRNo, getLoggedInAuthority());
+        if (recRes.ok) {
         showMsg('donorMsg', `सहयोगी सूची में जुड़ गया और रसीद (${finalRNo}) Receipts टैब में सेव हो गई।`, true);
         showMsg('receiptSaveMsg', `रसीद ${finalRNo} Google Sheet के Receipts टैब में स्थायी रूप से सेव हो गई।`, true);
       } else {
@@ -725,7 +763,9 @@
       activeReceipt = {
         donorId: r.donorId || '', name: r.name || '-', phone: r.phone || '-', city: r.city || '-',
         purpose: r.purpose || '-', amount: Number(r.amount || 0), status: FIXED_STATUS,
-        mode, chequeNo: refNo, rNo: r.receiptNo || '-', date: r.date || '-'
+        mode, chequeNo: refNo, rNo: r.receiptNo || '-', date: r.date || '-',
+        issuedBy: r.issuedBy || r.authorizedBy || '',
+        authorizedBy: r.authorizedBy || r.issuedBy || ''
       };
       document.getElementById('rPhone').value = activeReceipt.phone === '-' ? '' : activeReceipt.phone;
       document.getElementById('rMode').value = mode;
