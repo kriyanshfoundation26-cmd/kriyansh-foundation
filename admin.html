@@ -184,7 +184,10 @@
         <summary>⚙️ एडमिन पासवर्ड / यूज़रनेम बदलें (केवल ज़रूरत पड़ने पर खोलें)</summary>
         <div class="grid" style="margin-top:10px;">
           <input type="text" id="newUser" placeholder="नया यूज़रनेम" />
-          <input type="password" id="newPass" placeholder="नया पासवर्ड" />
+          <div class="pw-wrap">
+            <input type="password" id="newPass" placeholder="नया पासवर्ड" />
+            <button type="button" class="pw-eye" id="toggleNewPassBtn" aria-label="नया पासवर्ड देखें या छुपाएं" onclick="toggleNewPasswordVisibility()">👁️</button>
+          </div>
           <button id="updateCredBtn" onclick="updateCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
         </div>
         <div id="credMsg" class="msg"></div>
@@ -234,6 +237,15 @@
     function togglePasswordVisibility() {
       const inp = document.getElementById('loginPass');
       const btn = document.getElementById('togglePassBtn');
+      const isHidden = inp.type === 'password';
+      inp.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+    }
+
+    function toggleNewPasswordVisibility() {
+      const inp = document.getElementById('newPass');
+      const btn = document.getElementById('toggleNewPassBtn');
+      if (!inp || !btn) return;
       const isHidden = inp.type === 'password';
       inp.type = isHidden ? 'text' : 'password';
       btn.textContent = isHidden ? '🙈' : '👁️';
@@ -375,7 +387,11 @@
       const badge = document.getElementById('userBadge');
       if (badge) badge.textContent = `👤 ${creds.fullName} (${creds.role})`;
       document.getElementById('newUser').value = '';
-      document.getElementById('newPass').value = '';
+      const newPassInp = document.getElementById('newPass');
+      newPassInp.value = '';
+      newPassInp.type = 'password';
+      const newPassBtn = document.getElementById('toggleNewPassBtn');
+      if (newPassBtn) newPassBtn.textContent = '👁️';
       showMsg('credMsg', '✅ नया यूज़रनेम और पासवर्ड सफलतापूर्वक अपडेट और सेव हो गया है।', true);
     }
 
