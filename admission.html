@@ -1064,6 +1064,18 @@
       return KF_AUTHORITIES.deepak;
     }
 
+    
+    function getAuthorityFromLabel(label) {
+      const s = String(label || "").toLowerCase();
+      if (s.includes("जय") || s.includes("jp") || s.includes("jai") || s.includes("सह-न्यासी") || s.includes("co-trustee")) {
+        return KF_AUTHORITIES.jaiprakash;
+      }
+      if (s.includes("दीपक") || s.includes("deepak") || s.includes("प्रबंध न्यासी")) {
+        return KF_AUTHORITIES.deepak;
+      }
+      return getLoggedInAuthority();
+    }
+
     function applyAuthorityToDonorsReceipt() {
       const auth = getLoggedInAuthority();
       const footRight = document.querySelector("#receiptPrintArea .receipt-foot > div:last-child");
@@ -1119,8 +1131,10 @@
       `;
     }
 
-    function applyAuthorityToAdmissionForm() {
-      const auth = getLoggedInAuthority();
+    function applyAuthorityToAdmissionForm(authLabelOverride) {
+      const auth = authLabelOverride
+        ? getAuthorityFromLabel(authLabelOverride)
+        : (selectedAdm && selectedAdm.authorizedBy ? getAuthorityFromLabel(selectedAdm.authorizedBy) : getLoggedInAuthority());
       const signs = document.querySelector("#admPrintArea .appt-signs");
       if (!signs) return;
       const stampUrl = localStorage.getItem("kf_round_stamp_url") || auth.stampUrl;
@@ -1542,7 +1556,7 @@
       const ph = document.getElementById("adOutPhotoPlaceholder");
       if (a.photo) { img.src = a.photo; img.style.display = "block"; ph.style.display = "none"; }
       else { img.style.display = "none"; ph.style.display = "block"; }
-      applyAuthorityToAdmissionForm();
+      applyAuthorityToAdmissionForm(a.authorizedBy);
       document.getElementById("admModal").style.display = "flex";
     }
 
@@ -1566,7 +1580,7 @@
       document.getElementById("idMobile").textContent = a.mobile || "-";
       document.getElementById("idAddress").textContent = a.address || "-";
 
-      const _auth = getLoggedInAuthority(); const authLabel = _auth.authLabel;
+      const _auth = a.authorizedBy ? getAuthorityFromLabel(a.authorizedBy) : getLoggedInAuthority(); const authLabel = a.authorizedBy || _auth.authLabel;
       const authLblEl = document.getElementById("idAuthByLabel");
       if (authLblEl) authLblEl.textContent = authLabel;
 
