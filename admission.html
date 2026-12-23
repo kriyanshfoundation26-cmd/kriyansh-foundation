@@ -573,7 +573,19 @@
   </style>
 </head>
 <body>
-  <div class="box">
+    <!-- Session Gate (Blocked if opened directly without admin.html login) -->
+  <div id="admSessionGate" style="display:none;min-height:80vh;align-items:center;justify-content:center;padding:24px;">
+    <div style="background:#fff;max-width:440px;width:100%;padding:28px;border-radius:14px;border:1px solid #cbd5e1;box-shadow:0 12px 30px rgba(15,44,89,0.12);text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:8px;">🔒</div>
+      <h2 style="color:#0f2c59;margin-bottom:8px;font-size:1.25rem;">लॉगिन आवश्यक है</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:18px;">
+        स्नेह धाम एडमिशन एवं ID कार्ड पोर्टल देखने या नई एंट्री करने के लिए पहले मास्टर डैशबोर्ड से लॉगिन करें।
+      </p>
+      <a href="admin.html" style="display:inline-flex;align-items:center;gap:6px;background:#0f2c59;color:#fff;padding:10px 20px;border-radius:9px;font-weight:700;text-decoration:none;font-size:0.95rem;">🔐 मास्टर लॉगिन पर जाएं</a>
+    </div>
+  </div>
+
+  <div class="box" id="admMainBox">
     <div class="topbar">
       <h1>🏡 स्नेह धाम — वरिष्ठ नागरिक एडमिशन एवं ID कार्ड पोर्टल</h1>
       <div style="display:flex;gap:12px;align-items:center;">
@@ -585,7 +597,7 @@
     </div>
 
     <!-- Admin Login Section -->
-    <div id="loginSection">
+    <div id="loginSection" style="display:none;">
       <p style="color:#475569;margin-bottom:12px;">
         केवल अधिकृत एडमिन के लिए — स्नेह धाम एडमिशन पोर्टल का <strong>यूज़र आईडी और पासवर्ड</strong> दर्ज करें।
       </p>
@@ -1040,7 +1052,10 @@
 
     function getLoggedInAuthority() {
       let saved = null;
-      try { saved = JSON.parse(sessionStorage.getItem("kf_admin_session") || "null"); } catch (e) {}
+      try {
+        const raw = sessionStorage.getItem("kf_admin_session") || localStorage.getItem("kf_admin_session") || "null";
+        saved = JSON.parse(raw);
+      } catch (e) {}
       const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase();
       const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase();
       if (u.includes("jai") || u.includes("jp") || nameHint.includes("जय") || nameHint.includes("सह-न्यासी") || nameHint.includes("co-trustee")) {
@@ -1279,10 +1294,8 @@
       creds = { username: "", password: "" };
       currentList = [];
       try { sessionStorage.removeItem('kf_admin_session'); } catch (e) {}
-      document.getElementById("mainSection").style.display = "none";
-      document.getElementById("logoutBtn").style.display = "none";
-      document.getElementById("loginSection").style.display = "block";
-      document.getElementById("loginPass").value = "";
+      try { localStorage.removeItem('kf_admin_session'); } catch (e) {}
+      window.location.href = "admin.html";
     }
 
     function nextAdmissionNo() {
@@ -1297,14 +1310,24 @@
 
     async function loadAdmissions() {
       const tbody = document.getElementById("admListBody");
-      tbody.innerHTML = '<tr><td colspan="6">Google Sheet से लाइव डेटा लोड हो रहा है...</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6">डेटा लोड हो रहा है...</td></tr>';
 
-      const data = await callApi({
+      let data = await callApi({
         action: "getSnehAdmissions",
         username: creds.username,
         password: creds.password
       });
-      if (data.ok && Array.isArray(data.admissions)) {
+      if (!data || !data.ok || !Array.isArray(data.admissions)) {
+        try {
+          const sep = SHEET_API_URL.includes("?") ? "&" : "?";
+          const gRes = await fetch(SHEET_API_URL + sep + "action=getSnehAdmissions&t=" + Date.now(), { redirect: "follow" });
+          const gJson = JSON.parse(await gRes.text());
+          if (gJson && Array.isArray(gJson.admissions)) {
+            data = { ok: true, admissions: gJson.admissions };
+          }
+        } catch (e) {}
+      }
+      if (data && data.ok && Array.isArray(data.admissions)) {
         currentList = data.admissions.slice().reverse();
         try { localStorage.removeItem(LOCAL_DATA_KEY); } catch (e) {}
         renderAdmTable();
@@ -1314,8 +1337,8 @@
       }
 
       currentList = [];
-      tbody.innerHTML = `<tr><td colspan="6" style="color:#991b1b;font-weight:700;">Google Sheet से डेटा लोड नहीं हो सका: ${escapeHtml(data.error || "Apps Script में getSnehAdmissions फ़ंक्शन जांचें")}</td></tr>`;
       renderAdmTable();
+      tbody.innerHTML = `<tr><td colspan="6" style="color:#991b1b;font-weight:700;">डेटा लोड नहीं हो सका: ${escapeHtml((data && data.error) || "कृपया दोबारा प्रयास करें")}</td></tr>`;
     }
 
     function getAdmissionStatus(a) {
@@ -1434,7 +1457,7 @@
 
       const btn = document.getElementById("aSubmitBtn");
       btn.disabled = true;
-      btn.textContent = "Google Sheet व Drive में सेव हो रहा है...";
+      btn.textContent = "सेव हो रहा है...";
 
       const res = await callApi({
         action: "saveSnehAdmission",
@@ -1449,7 +1472,7 @@
       if (!res.ok) {
         showMsg(
           "admMsg",
-          `Google Sheet में सेव नहीं हो सका: ${res.error || "कृपया Apps Script में saveSnehAdmission जांचें।"}`,
+          `एडमिशन सेव नहीं हो सका: ${res.error || "कृपया दोबारा प्रयास करें।"}`,
           false
         );
         return;
@@ -1462,7 +1485,7 @@
       renderAdmTable();
       showMsg(
         "admMsg",
-        `✅ एडमिशन (${record.admissionNo}) Google Sheet और Drive में सफलतापूर्वक सेव हो गया।`,
+        `✅ एडमिशन (${record.admissionNo}) सफलतापूर्वक सेव हो गया।`,
         true
       );
 
@@ -1607,7 +1630,7 @@
         exitNote: selectedAdm.exitNote
       });
       if (!res.ok) {
-        alert("Google Sheet में स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
+        alert("स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
         return;
       }
       document.getElementById("exitModal").style.display = "none";
@@ -1631,7 +1654,7 @@
         exitNote: ""
       });
       if (!res.ok) {
-        alert("Google Sheet में स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
+        alert("स्थिति अपडेट नहीं हो सकी: " + (res.error || "त्रुटि"));
         return;
       }
       loadAdmissions();
@@ -1649,33 +1672,39 @@
       }, 800);
     }
 
-    // Auto-login from admin.html sessionStorage (Single Sign-On)
+    // Auto-login from admin.html sessionStorage or localStorage (Single Sign-On)
     (function autoLoginFromSession() {
       try {
-        const saved = sessionStorage.getItem('kf_admin_session');
-        if (!saved) return;
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.username && parsed.password) {
-          creds = { username: parsed.username, password: parsed.password };
-          usingLocalFallback = false;
-          document.getElementById("loginSection").style.display = "none";
-          document.getElementById("mainSection").style.display = "block";
-          document.getElementById("logoutBtn").style.display = "inline-block";
-          document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
-
-          const authSel = document.getElementById("aAuthBy");
-          if (authSel) {
-            const uLower = String(parsed.username || "").toLowerCase();
-            const rStr = String(parsed.role || parsed.fullName || "").toLowerCase();
-            if (uLower.includes("jai") || uLower.includes("jp") || rStr.includes("जय")) {
-              authSel.value = "जय प्रकाश (सह-न्यासी)";
-            } else {
-              authSel.value = "दीपक शाक्य (प्रबंध न्यासी)";
-            }
-          }
-          loadAdmissions();
+        const saved = sessionStorage.getItem('kf_admin_session') || localStorage.getItem('kf_admin_session');
+        const parsed = saved ? JSON.parse(saved) : null;
+        if (!parsed || !(parsed.username || parsed.userId)) {
+          document.getElementById("admMainBox").style.display = "none";
+          document.getElementById("admSessionGate").style.display = "flex";
+          return;
         }
-      } catch (e) {}
+        try { sessionStorage.setItem('kf_admin_session', JSON.stringify(parsed)); } catch (e) {}
+        creds = {
+          username: parsed.username || parsed.userId || "",
+          password: parsed.password || "",
+          fullName: parsed.fullName || "",
+          role: parsed.role || ""
+        };
+        usingLocalFallback = false;
+        document.getElementById("admSessionGate").style.display = "none";
+        document.getElementById("admMainBox").style.display = "block";
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("mainSection").style.display = "block";
+        document.getElementById("logoutBtn").style.display = "inline-block";
+        document.getElementById("aDate").value = new Date().toISOString().slice(0, 10);
+
+        const auth = getLoggedInAuthority();
+        const authSel = document.getElementById("aAuthBy");
+        if (authSel) authSel.value = auth.authLabel;
+        loadAdmissions();
+      } catch (e) {
+        document.getElementById("admMainBox").style.display = "none";
+        document.getElementById("admSessionGate").style.display = "flex";
+      }
     })();
   </script>
 </body>
