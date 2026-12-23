@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>क्रियांश फाउंडेशन | नया अकाउंट लेज़र व शीट पोर्टल</title>
+  <title>क्रियांश फाउंडेशन | अकाउंट लेज़र पोर्टल</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="logo.png" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -203,24 +203,35 @@
       <div class="brand">
         <img src="logo.png" alt="Logo" onerror="this.style.display='none'" />
         <div>
-          <h1>क्रियांश फाउंडेशन — अकाउंट लेज़र व शीट (नया पोर्टल)</h1>
-          <span>सीधा Google Sheet (Transactions) सिंक • बिना पासवर्ड पॉपअप</span>
+          <h1>क्रियांश फाउंडेशन — अकाउंट लेज़र</h1>
         </div>
       </div>
       <div class="actions">
         <a href="admin.html" class="btn btn-outline">← मास्टर डैशबोर्ड</a>
         <a href="index.html" class="btn btn-outline">मुख्य वेबसाइट</a>
         <span class="badge-user" id="userBadge">👤 श्री दीपक शाक्य (प्रबंध न्यासी)</span>
-        <button type="button" class="btn btn-outline" onclick="loadLedger()">🔄 शीट रिफ्रेश</button>
+        <button type="button" class="btn btn-outline" onclick="loadLedger()">🔄 रिफ्रेश</button>
         <button type="button" class="btn btn-danger" onclick="goAdmin()">लॉगआउट</button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <div class="status-bar">
-      <div id="syncStatus">📡 शीट स्थिति: कनेक्ट हो रहा है...</div>
-      <div id="sheetInfo">शीट टैब: <strong>Transactions</strong></div>
+  <!-- Session Gate (Blocked if opened directly without admin.html login) -->
+  <div id="sessionGate" style="display:none;min-height:80vh;align-items:center;justify-content:center;padding:24px;">
+    <div style="background:#fff;max-width:440px;width:100%;padding:28px;border-radius:14px;border:1px solid #cbd5e1;box-shadow:0 12px 30px rgba(15,44,89,0.12);text-align:center;">
+      <div style="font-size:2.4rem;margin-bottom:8px;">🔒</div>
+      <h2 style="color:#0f2c59;margin-bottom:8px;font-size:1.25rem;">लॉगिन आवश्यक है</h2>
+      <p style="color:#475569;font-size:0.92rem;margin-bottom:18px;">
+        अकाउंट लेज़र देखने या नई एंट्री करने के लिए पहले मास्टर डैशबोर्ड से लॉगिन करें।
+      </p>
+      <a href="admin.html" class="btn btn-primary" style="padding:10px 20px;font-size:0.95rem;">🔐 मास्टर लॉगिन पर जाएं</a>
+    </div>
+  </div>
+
+  <main class="container" id="mainApp">
+    <div class="status-bar" style="display:none;">
+      <div id="syncStatus"></div>
+      <div id="sheetInfo"></div>
     </div>
 
     <section class="summary-grid">
@@ -249,7 +260,7 @@
 
     <section class="panel" id="entryPanel">
       <div class="panel-head">
-        <h2>➕ नई आय / खर्च एंट्री (सीधे Google Sheet में)</h2>
+        <h2>➕ नई आय / खर्च एंट्री</h2>
         <span class="lock-pill" id="lockPill">🔒 लॉक्ड: श्री दीपक शाक्य (प्रबंध न्यासी)</span>
       </div>
       <form id="entryForm" onsubmit="saveEntry(event)">
@@ -305,7 +316,7 @@
 
     <section class="panel">
       <div class="panel-head">
-        <h2>📋 अकाउंट लेज़र टेबल (Google Sheet Live View)</h2>
+        <h2>📋 अकाउंट लेज़र</h2>
         <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline" onclick="exportSheetCsv()">📥 CSV / Excel डाउनलोड</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ प्रिंट / PDF</button>
@@ -361,22 +372,35 @@
     const EXP_CATS = ["सामूहिक कन्या विवाह 2027", "स्नेह धाम", "प्रचार-प्रसार", "भोजन / चाय-नाश्ता", "ऑफिस / स्टेशनरी", "अन्य"];
 
     function detectUser() {
+      let validSession = false;
       try {
         const raw = sessionStorage.getItem("kf_admin_session");
         if (raw) {
           const s = JSON.parse(raw);
-          const u = String((s && (s.username || s.userId)) || "").toLowerCase();
-          const r = String((s && s.role) || "").toLowerCase();
-          const isJai = u.includes("jai") || u.includes("jp") || r.includes("सह-न्यासी") || r.includes("co-trustee");
-          activeUser = {
-            userId: (s && (s.username || s.userId)) || (isJai ? "jp_ct" : "deepak"),
-            fullName: (s && s.fullName) || (isJai ? "श्री जय प्रकाश" : "श्री दीपक शाक्य"),
-            role: (s && s.role) || (isJai ? "सह-न्यासी" : "प्रबंध न्यासी")
-          };
+          if (s && (s.username || s.userId)) {
+            validSession = true;
+            const u = String(s.username || s.userId || "").toLowerCase();
+            const r = String(s.role || "").toLowerCase();
+            const isJai = u.includes("jai") || u.includes("jp") || u.includes("co_trustee") || r.includes("सह-न्यासी") || r.includes("co-trustee");
+            activeUser = {
+              userId: s.username || s.userId || (isJai ? "jp_ct" : "deepak"),
+              fullName: s.fullName || (isJai ? "श्री जय प्रकाश" : "श्री दीपक शाक्य"),
+              role: s.role || (isJai ? "सह-न्यासी" : "प्रबंध न्यासी")
+            };
+          }
         }
       } catch (e) {}
+
+      if (!validSession) {
+        document.getElementById("mainApp").style.display = "none";
+        document.getElementById("sessionGate").style.display = "flex";
+        return false;
+      }
+      document.getElementById("mainApp").style.display = "block";
+      document.getElementById("sessionGate").style.display = "none";
       document.getElementById("userBadge").textContent = `👤 ${activeUser.fullName} (${activeUser.role})`;
       document.getElementById("lockPill").textContent = `🔒 लॉक्ड: ${activeUser.fullName} (${activeUser.role})`;
+      return true;
     }
 
     function updateCats() {
@@ -424,7 +448,7 @@
 
     async function loadLedger() {
       const statusEl = document.getElementById("syncStatus");
-      statusEl.textContent = "📡 शीट स्थिति: Google Sheet से डेटा लाया जा रहा है...";
+      statusEl.textContent = "डेटा लोड हो रहा है...";
       try {
         let parsed = null;
         try {
@@ -445,10 +469,10 @@
 
         if (parsed && Array.isArray(parsed.entries)) {
           rowsData = normalizeEntries(parsed.entries);
-          statusEl.textContent = `✅ शीट कनेक्टेड: ${rowsData.length} एंट्रियाँ लोड हुईं`;
+          statusEl.textContent = `${rowsData.length} एंट्रियाँ लोड हुईं`;
         } else {
           rowsData = [];
-          statusEl.textContent = `⚠️ शीट से खाली/अमान्य रिस्पॉन्स: ${(parsed && parsed.message) || "Apps Script का New version Deploy जांचें"}`;
+          statusEl.textContent = `डेटा लोड नहीं हो सका।`;
         }
       } catch (err) {
         rowsData = [];
@@ -541,13 +565,13 @@
         });
         const json = JSON.parse(await res.text());
         if (json && json.ok) {
-          showAlert(`✅ एंट्री Google Sheet में सेव हो गई (ID: ${json.entryId || "OK"})`, true);
+          showAlert(`✅ एंट्री सफलतापूर्वक सेव हो गई (ID: ${json.entryId || "OK"})`, true);
           document.getElementById("entryForm").reset();
           setToday();
           updateCats();
           await loadLedger();
         } else {
-          showAlert(`❌ शीट में सेव नहीं हो सकी: ${(json && json.message) || "Apps Script जांचें"}`, false);
+          showAlert(`❌ एंट्री सेव नहीं हो सकी: ${(json && json.message) || "कृपया दोबारा प्रयास करें"}`, false);
         }
       } catch (err) {
         showAlert(`❌ नेटवर्क त्रुटि: ${err.message}`, false);
@@ -577,10 +601,11 @@
       window.location.href = "admin.html";
     }
 
-    detectUser();
-    setToday();
-    updateCats();
-    loadLedger();
+    if (detectUser()) {
+      setToday();
+      updateCats();
+      loadLedger();
+    }
   </script>
 </body>
 </html>
