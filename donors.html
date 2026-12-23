@@ -309,8 +309,8 @@
         const raw = sessionStorage.getItem("kf_admin_session") || localStorage.getItem("kf_admin_session") || "null";
         saved = JSON.parse(raw);
       } catch (e) {}
-      const u = String((saved && saved.username) || (typeof creds !== "undefined" && creds && creds.username) || (typeof session !== "undefined" && session && session.userId) || "").toLowerCase().trim();
-      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || (typeof session !== "undefined" && (session.fullName || session.role)) || "").toLowerCase().trim();
+      const u = String((saved && (saved.username || saved.userId)) || (typeof creds !== "undefined" && creds && creds.username) || "").toLowerCase().trim();
+      const nameHint = String((saved && (saved.fullName || saved.role)) || (typeof creds !== "undefined" && (creds.fullName || creds.role)) || "").toLowerCase().trim();
       const isJai = (
         u.includes("jai") ||
         u.includes("jp") ||
@@ -322,10 +322,7 @@
         nameHint.includes("co-trustee") ||
         nameHint.includes("co trustee")
       );
-      if (isJai) {
-        return KF_AUTHORITIES.jaiprakash;
-      }
-      return KF_AUTHORITIES.deepak;
+      return isJai ? KF_AUTHORITIES.jaiprakash : KF_AUTHORITIES.deepak;
     }
 
     function syncDonorAuthorityBadge() {
@@ -356,12 +353,12 @@
       }
     }
     function getAuthorityFromLabel(label) {
-      const s = String(label || "").toLowerCase();
+      const s = String(label || "").toLowerCase().trim();
       if (!s) return null;
-      if (s.includes("जय") || s.includes("jp") || s.includes("jai") || s.includes("सह-न्यासी") || s.includes("co-trustee")) {
+      if (s.includes("जय") || s.includes("jp") || s.includes("jai") || s.includes("सह-न्यासी") || s.includes("सह न्यासी") || s.includes("co-trustee")) {
         return KF_AUTHORITIES.jaiprakash;
       }
-      if (s.includes("दीपक") || s.includes("deepak") || s.includes("प्रबंध")) {
+      if (s.includes("दीपक") || s.includes("deepak") || s.includes("प्रबंध") || s.includes("admin")) {
         return KF_AUTHORITIES.deepak;
       }
       return null;
@@ -369,7 +366,7 @@
     function resolvePermanentIssuer(receipt) {
       const rawLabel = receipt && (receipt.issuedBy || receipt.authorizedBy || receipt.issuer || receipt.by);
       const fromRecord = getAuthorityFromLabel(rawLabel);
-      const rNo = receipt && (receipt.rNo || receipt.receiptNo);
+      const rNo = String((receipt && (receipt.rNo || receipt.receiptNo)) || "").trim();
       const locks = getReceiptIssuerLocks();
       if (fromRecord) {
         if (rNo && !locks[rNo]) saveReceiptIssuerLock(rNo, fromRecord);
@@ -748,6 +745,11 @@
       toggleRefBox('r');
       document.getElementById('rRefNo').value = refNo;
       document.getElementById('rNo').value = activeReceipt.rNo;
+      const existing = currentReceipts.find(x => String(x.receiptNo || '').trim() === String(activeReceipt.rNo || '').trim());
+      if (existing) {
+        activeReceipt.issuedBy = existing.issuedBy || existing.authorizedBy || '';
+        activeReceipt.authorizedBy = existing.authorizedBy || existing.issuedBy || '';
+      }
       const issuer = resolvePermanentIssuer(activeReceipt);
       saveReceiptIssuerLock(activeReceipt.rNo, issuer);
       showMsg('receiptSaveMsg', `🔒 स्थायी लॉक: यह रसीद पहले "${issuer.fullName} (${issuer.role})" के नाम से बनी है — लॉगिन बदलने पर भी नहीं बदलेगी।`, true);
@@ -774,6 +776,8 @@
       toggleRefBox('r');
       document.getElementById('rRefNo').value = refNo;
       document.getElementById('rNo').value = activeReceipt.rNo;
+      const recIssuer = resolvePermanentIssuer(activeReceipt);
+      if (activeReceipt.rNo && activeReceipt.rNo !== '-') saveReceiptIssuerLock(activeReceipt.rNo, recIssuer);
       document.getElementById('receiptSaveMsg').style.display = 'none';
       syncReceipt();
       document.getElementById('receiptModal').style.display = 'flex';
