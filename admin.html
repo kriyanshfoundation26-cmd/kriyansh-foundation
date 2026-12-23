@@ -180,13 +180,14 @@
         </a>
       </div>
 
-      <details class="cred-box">
+      <details class="cred-box" open>
         <summary>⚙️ एडमिन पासवर्ड / यूज़रनेम बदलें (केवल ज़रूरत पड़ने पर खोलें)</summary>
         <div class="grid" style="margin-top:10px;">
           <input type="text" id="newUser" placeholder="नया यूज़रनेम" />
           <input type="password" id="newPass" placeholder="नया पासवर्ड" />
-          <button onclick="updateCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
+          <button id="updateCredBtn" onclick="updateCredentials()" style="background:#475569;">क्रेडेंशियल अपडेट करें</button>
         </div>
+        <div id="credMsg" class="msg"></div>
       </details>
     </div>
   </div>
@@ -327,13 +328,13 @@
         fullName: data.fullName || meta.fullName,
         role: data.role || meta.role
       };
-      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
+      try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {} try { localStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
       showDashboard();
     }
 
     function logoutAdmin() {
       creds = { username: "", password: "", fullName: "", role: "" };
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {} try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
       document.getElementById('dashboardSection').style.display = 'none';
       document.getElementById('logoutBtn').style.display = 'none';
       document.getElementById('whoBtn').style.display = 'none';
@@ -345,7 +346,11 @@
     async function updateCredentials() {
       const newUsername = document.getElementById('newUser').value.trim();
       const newPassword = document.getElementById('newPass').value.trim();
-      if (!newUsername || !newPassword) return showMsg('loginMsg', 'नया यूज़रनेम और पासवर्ड दोनों भरें।', false);
+      if (!newUsername || !newPassword) return showMsg('credMsg', 'नया यूज़रनेम और पासवर्ड दोनों भरें।', false);
+
+      const btn = document.getElementById('updateCredBtn');
+      if (btn) { btn.disabled = true; btn.textContent = 'अपडेट हो रहा है...'; }
+      showMsg('credMsg', 'क्रेडेंशियल अपडेट किए जा रहे हैं...', true);
 
       const data = await callApi({
         action: 'updateCredentials',
@@ -354,12 +359,24 @@
         newUsername,
         newPassword
       });
-      if (!data || !data.ok) return showMsg('loginMsg', (data && data.error) || 'अपडेट नहीं हो सका', false);
+
+      if (btn) { btn.disabled = false; btn.textContent = 'क्रेडेंशियल अपडेट करें'; }
+
+      if (!data || !data.ok) return showMsg('credMsg', (data && data.error) || 'अपडेट नहीं हो सका', false);
 
       creds.username = newUsername;
       creds.password = newPassword;
+      const meta = resolveUserMeta(newUsername);
+      creds.fullName = data.fullName || meta.fullName || creds.fullName;
+      creds.role = data.role || meta.role || creds.role;
       try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
-      showMsg('loginMsg', 'नया यूज़रनेम और पासवर्ड Google Sheet में सेव हो गया।', true);
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(creds)); } catch (e) {}
+
+      const badge = document.getElementById('userBadge');
+      if (badge) badge.textContent = `👤 ${creds.fullName} (${creds.role})`;
+      document.getElementById('newUser').value = '';
+      document.getElementById('newPass').value = '';
+      showMsg('credMsg', '✅ नया यूज़रनेम और पासवर्ड सफलतापूर्वक अपडेट और सेव हो गया है।', true);
     }
 
     document.getElementById('loginPass').addEventListener('keydown', function(e) {
